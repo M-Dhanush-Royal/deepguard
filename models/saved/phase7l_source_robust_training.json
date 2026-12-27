@@ -1,0 +1,48 @@
+{
+    "phase": "7L",
+    "model_name": "EfficientNetB0_DeepfakeDetector_Phase7L",
+    "best_model": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase7l_best.keras",
+    "final_model": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase7l_final.keras",
+    "dataset": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2",
+    "train_samples": 1068,
+    "validation_samples": 500,
+    "test_samples": 356,
+    "train_sources": [
+        "469",
+        "469_481",
+        "481",
+        "481_469",
+        "585",
+        "585_599",
+        "599",
+        "599_585",
+        "672",
+        "672_720",
+        "720",
+        "720_672"
+    ],
+    "source_balanced_sampling": true,
+    "augmentation": [
+        "horizontal_flip",
+        "rotation",
+        "zoom",
+        "translation",
+        "contrast"
+    ],
+    "head_epochs": 10,
+    "fine_tune_epochs": 15,
+    "head_learning_rate": 0.001,
+    "fine_learning_rate": 1e-05,
+    "validation_metrics": {
+        "accuracy": 0.5320000052452087,
+        "auc": 0.7303119897842407,
+        "loss": 1.1959587335586548,
+        "precision": 0.5165289044380188,
+        "recall": 1.0
+    },
+    "phase6j_modified": false,
+    "test_used_for_training": false,
+    "test_used_for_validation": false,
+    "test_used_for_threshold": false,
+    "dataset_modified": false
+}

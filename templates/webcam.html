@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+{% block title %}Live Webcam Analysis — DeepGuard{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/webcam.css') }}">
+
+<div class="webcam-workspace">
+    <!-- Header -->
+    <header class="webcam-header">
+        <div class="webcam-telemetry-badge" id="webcamSecurityStatusBadge">
+            <span class="badge-pulse-dot" id="webcamSecurityStatusDot"></span>
+            <span id="webcamSecurityStatusText">SECURITY NOMINAL</span>
+        </div>
+        <h1 class="webcam-title">LIVE WEBCAM ANALYSIS</h1>
+        <p class="webcam-subtitle">Real-time deepfake detection from your camera.</p>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <div class="webcam-grid">
+        <!-- Left: Live Camera Feed Centerpiece & Evidence / Alerts -->
+        <div class="webcam-feed-column">
+            <!-- Camera Feed Sensor Frame -->
+            <div class="webcam-sensor-frame">
+                <div class="video-container" id="videoContainer">
+                    <!-- Corner Brackets -->
+                    <div class="hud-corner tl"></div>
+                    <div class="hud-corner tr"></div>
+                    <div class="hud-corner bl"></div>
+                    <div class="hud-corner br"></div>
+
+                    <!-- Subtle Scanlines Overlay -->
+                    <div class="webcam-scanlines"></div>
+
+                    <!-- Live Elements -->
+                    <video id="webcamVideo" autoplay muted playsinline></video>
+                    <canvas id="overlayCanvas"></canvas>
+
+                    <!-- Live Floating Detection Badge -->
+                    <div class="detection-badge no-face" id="detectionBadge">
+                        <span class="badge-dot"></span>
+                        <span id="badgeText">Waiting for camera...</span>
+                    </div>
+                </div>
+
+                <!-- Camera Controls Bar -->
+                <div class="webcam-controls-bar">
+                    <div class="webcam-controls-group">
+                        <button class="btn-webcam-primary" id="startBtn" onclick="startDetection()">
+                            <span>▶</span> Start Detection
+                        </button>
+                        <button class="btn-webcam-danger" id="stopBtn" onclick="stopDetection()" disabled>
+                            <span>⏹</span> Stop Detection
+                        </button>
+                        <button class="btn-webcam-secondary" id="alarmToggleBtn" onclick="if(window.DeepGuardBuzzer) DeepGuardBuzzer.toggleMuteUI(this)" title="Toggle Security Buzzer Audio">
+                            <span class="alarm-icon">🔔</span>
+                            <span class="alarm-label">Alarm ON</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- High-Visibility Security Alert Banner (Rendered when deepfake/high risk occurs) -->
+            <div class="webcam-alert-banner" id="webcamAlertBanner">
+                <div class="hud-corner tl"></div>
+                <div class="hud-corner tr"></div>
+                <div class="hud-corner bl"></div>
+                <div class="hud-corner br"></div>
+                <div class="webcam-alert-content">
+                    <span class="webcam-alert-icon" id="webcamAlertIcon">⚠️</span>
+                    <div>
+                        <h4 class="webcam-alert-title" id="webcamAlertTitle">SECURITY ALERT</h4>
+                        <p class="webcam-alert-text" id="webcamAlertText">Elevated anomaly detected during live video session.</p>
+                    </div>
+                </div>
+                <div class="webcam-alert-meta" style="display: flex; align-items: center; gap: 12px;">
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--dg-text-white);" id="webcamAlertTime">
+                        --:--:--
+                    </div>
+                    <button type="button" class="btn-webcam-secondary alert-evidence-btn" id="webcamAlertEvidenceBtn" style="display: none; padding: 4px 10px; font-size: 11px;" onclick="document.getElementById('webcamEvidenceCard')?.scrollIntoView({behavior:'smooth', block:'start'})">
+                        <span>VIEW EVIDENCE ↓</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Forensic Evidence Section -->
+            <div class="webcam-card" id="webcamEvidenceCard">
+                <div class="evidence-header-block" style="margin-bottom: 12px;">
+                    <div class="evidence-title-row" style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3 class="webcam-card-title" style="margin-bottom: 0;">DETECTION EVIDENCE</h3>
+                        <span class="evidence-badge-count" id="webcamEvidenceCount" style="display: none;">0 FRAMES</span>
+                    </div>
+                    <div class="evidence-subtitle" style="font-size: 11px; color: var(--dg-text-tertiary); margin-top: 3px;">Visual evidence captured during deepfake analysis.</div>
+                </div>
+                <div class="evidence-container" id="webcamEvidenceList">
+                    <div class="evidence-empty-state" id="evidenceEmptyState">
+                        <div style="font-size: 20px; margin-bottom: 4px;">🛡️</div>
+                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--dg-text-white); margin-bottom: 2px;">NO EVIDENCE CAPTURED</div>
+                        <div style="font-size: 11px; color: var(--dg-text-tertiary);">No suspicious evidence frames are currently available.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Technical Analysis & Metrics Panels -->
+        <div class="webcam-sidebar">
+            <!-- Current Verdict & Fake Probability Gauge -->
+            <div class="webcam-card">
+                <h3 class="webcam-card-title">Live Detection Status</h3>
+
+                <!-- Three-Tier Verdict Panel -->
+                <div id="verdictPanel" style="margin-bottom: 16px;">
+                    <div class="verdict-header-row">
+                        <span data-verdict-label class="verdict-label verdict-real">IDLE</span>
+                    </div>
+                    <p data-verdict-reason class="verdict-reason">Sensor waiting for camera initialization.</p>
+                    <div data-verdict-flags class="verdict-flags-list"></div>
+                </div>
+
+                <!-- Probability Gauge -->
+                <div style="border-top: 1px solid var(--dg-border-dark); padding-top: 14px;">
+                    <div class="gauge-display-row">
+                        <span style="font-size: 12px; color: var(--dg-text-secondary); text-transform: uppercase; letter-spacing: 0.04em;">Fake Probability</span>
+                        <div class="gauge-value neutral" id="probValue">—</div>
+                    </div>
+                    <div class="gauge-track">
+                        <div class="gauge-fill low" id="probGauge" style="width: 0%"></div>
+                    </div>
+                    <div class="gauge-labels">
+                        <span>0% Real</span>
+                        <span>100% Fake</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detection Telemetry -->
+            <div class="webcam-card">
+                <h3 class="webcam-card-title">Detection Telemetry</h3>
+                <div class="telemetry-grid">
+                    <div class="telemetry-row">
+                        <span class="metric-name">Status</span>
+                        <span class="metric-value" id="statusText">Idle</span>
+                    </div>
+                    <div class="telemetry-row">
+                        <span class="metric-name">Faces Detected</span>
+                        <span class="metric-value" id="faceCount">0</span>
+                    </div>
+                    <div class="telemetry-row">
+                        <span class="metric-name">Model Confidence</span>
+                        <span class="metric-value" id="confidenceText">—</span>
+                    </div>
+                    <div class="telemetry-row">
+                        <span class="metric-name">Frames Analyzed</span>
+                        <span class="metric-value" id="frameCount">0</span>
+                    </div>
+                    <div class="telemetry-row">
+                        <span class="metric-name">Inference Mode</span>
+                        <span class="metric-value" id="modelMode">—</span>
+                    </div>
+                    <div class="telemetry-row">
+                        <span class="metric-name">Inference Latency</span>
+                        <span class="metric-value" id="latencyText">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Person Tracking / Multi-Person Panel -->
+            <div class="webcam-card" id="personTrackingPanel" style="display: none;">
+                <h3 class="webcam-card-title">
+                    <span>PERSON-SPECIFIC RESULTS</span>
+                    <span data-person-count class="badge-count">0</span>
+                </h3>
+                <div data-person-list class="person-track-list">
+                    <div class="dg-person-empty">
+                        <span>👤</span> NO FACE DETECTED
+                    </div>
+                </div>
+            </div>
+
+            <!-- Temporal Consistency Panel -->
+            <div class="webcam-card analysis-panel-card" id="temporalPanel" style="display: none;">
+                <div class="panel-header-row">
+                    <span class="panel-title-tag">TEMPORAL CONSISTENCY</span>
+                    <span data-temporal-score class="panel-score-val temporal-score-val">—</span>
+                </div>
+                <div class="panel-sub-label">Frame-to-frame consistency</div>
+                <div class="tech-bar-track temporal-track">
+                    <div data-temporal-bar class="tech-bar-fill temporal-bar" style="width: 0%;"></div>
+                </div>
+                <div class="temporal-micro-metrics">
+                    <div class="metric-col">
+                        <span class="metric-key">FLIP RATE</span>
+                        <span class="metric-val"><b data-flip-rate>—</b></span>
+                    </div>
+                    <div class="metric-col">
+                        <span class="metric-key">PROB VARIANCE</span>
+                        <span class="metric-val"><b data-prob-variance>—</b></span>
+                    </div>
+                    <div class="metric-col">
+                        <span class="metric-key">SAMPLES</span>
+                        <span class="metric-val"><b data-sample-count>—</b></span>
+                    </div>
+                </div>
+                <div class="relationship-hint">
+                    Temporal evidence &bull; Frame-to-frame consistency used in risk assessment
+                </div>
+            </div>
+
+            <!-- Risk Assessment Panel -->
+            <div class="webcam-card analysis-panel-card" id="riskPanel" style="display: none;">
+                <div class="panel-header-row">
+                    <span class="panel-title-tag">RISK ASSESSMENT</span>
+                    <span data-risk-level class="risk-level-badge risk-low">LOW</span>
+                </div>
+                <div class="risk-score-display">
+                    <span class="risk-score-label">RISK SCORE</span>
+                    <span data-risk-score class="panel-score-val risk-score-val">—</span>
+                </div>
+                <div class="tech-bar-track risk-track">
+                    <div data-risk-bar class="tech-bar-fill risk-bar" style="width: 0%;"></div>
+                </div>
+                <div class="relationship-hint">
+                    Multi-signal security assessment integrating model &amp; temporal consistency
+                </div>
+            </div>
+
+            <!-- Recent Detections Stream -->
+            <div class="webcam-card">
+                <h3 class="webcam-card-title">Recent Detections</h3>
+                <div id="recentDetections" class="recent-detections-list">
+                    <div class="evidence-empty-state">
+                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--dg-text-white); margin-bottom: 2px;">NO ACTIVE SECURITY EVENTS</div>
+                        <div style="font-size: 11px; color: var(--dg-text-tertiary);">Start detection to record frames</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORENSIC EVIDENCE INSPECTION MODAL -->
+    <div id="evidenceModal" class="dash-modal-overlay" style="display: none;">
+        <div class="dash-modal-card">
+            <div class="dash-modal-header">
+                <div>
+                    <h3 id="modalEvidenceTitle" class="dash-modal-title">DETECTION EVIDENCE</h3>
+                    <div class="evidence-modal-sub" style="font-size: 11px; color: var(--dg-text-tertiary); margin-top: 2px;">Visual evidence captured during deepfake analysis.</div>
+                </div>
+                <button type="button" class="dash-modal-close" onclick="closeEvidenceModal()" title="Close viewer">✕</button>
+            </div>
+            <div id="modalEvidenceBody">
+                <div class="dash-modal-img-wrapper">
+                    <img id="modalEvidenceImg" src="" alt="Forensic Evidence Frame" style="max-width:100%; max-height:460px; object-fit:contain;" />
+                </div>
+                <div id="modalEvidenceMeta" class="dash-modal-meta-grid">
+                    <!-- Populated dynamically -->
+                </div>
+                <div id="modalEvidenceReasoning" class="evidence-reasoning-box" style="display: none; margin-top: 14px;">
+                    <div class="evidence-reasoning-title" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--dg-ink-muted); text-transform: uppercase; margin-bottom: 4px;">DETECTION REASONING</div>
+                    <div id="modalEvidenceReasoningText" class="evidence-reasoning-text" style="font-size: 11px; font-family: 'JetBrains Mono', monospace; color: var(--dg-ink-body);"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/webcam.js') }}?t=1797370000"></script>
+{% endblock %}

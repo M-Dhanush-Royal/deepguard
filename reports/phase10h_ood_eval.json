@@ -1,0 +1,109 @@
+{
+  "phase": "10H",
+  "timestamp": "2026-10-06T17:42:24.171239",
+  "detector": "EnsembleDetector (orig10C + generalized, Phase 10D)",
+  "ood_correct": 6,
+  "ood_total": 6,
+  "real_correct": 2,
+  "real_total": 2,
+  "fake_correct": 4,
+  "fake_total": 4,
+  "videos": {
+    "253.mp4": {
+      "gt": "REAL",
+      "expected": "REAL",
+      "n_crops": 30,
+      "source": "pre-extracted",
+      "orig10c": {
+        "fp": 0.0012,
+        "verdict": "REAL",
+        "ok": true
+      },
+      "ensemble": {
+        "fp": 0.0012,
+        "verdict": "REAL",
+        "ok": true
+      }
+    },
+    "672.mp4": {
+      "gt": "REAL",
+      "expected": "REAL",
+      "n_crops": 30,
+      "source": "pre-extracted",
+      "orig10c": {
+        "fp": 0.0007,
+        "verdict": "REAL",
+        "ok": true
+      },
+      "ensemble": {
+        "fp": 0.0007,
+        "verdict": "REAL",
+        "ok": true
+      }
+    },
+    "183_253.mp4": {
+      "gt": "FAKE",
+      "expected": "DEEPFAKE",
+      "n_crops": 30,
+      "source": "pre-extracted",
+      "orig10c": {
+        "fp": 0.9989,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      },
+      "ensemble": {
+        "fp": 0.9989,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      }
+    },
+    "253_183.mp4": {
+      "gt": "FAKE",
+      "expected": "DEEPFAKE",
+      "n_crops": 30,
+      "source": "pre-extracted",
+      "orig10c": {
+        "fp": 0.9974,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      },
+      "ensemble": {
+        "fp": 0.9974,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      }
+    },
+    "585_599.mp4": {
+      "gt": "FAKE",
+      "expected": "DEEPFAKE",
+      "n_crops": 30,
+      "source": "pre-extracted",
+      "orig10c": {
+        "fp": 0.9988,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      },
+      "ensemble": {
+        "fp": 0.9988,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      }
+    },
+    "672_720.mp4": {
+      "gt": "FAKE",
+      "expected": "DEEPFAKE",
+      "n_crops": 30,
+      "source": "pre-extracted",
+      "orig10c": {
+        "fp": 0.9953,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      },
+      "ensemble": {
+        "fp": 0.9953,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      }
+    }
+  }
+}

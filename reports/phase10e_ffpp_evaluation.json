@@ -1,0 +1,260 @@
+{
+  "phase": "10E",
+  "timestamp": "2026-10-06T16:35:01.201406",
+  "models": {
+    "orig10c": "advanced_attention_best.keras",
+    "gen": "advanced_attention_generalized.keras",
+    "ffpp": "advanced_attention_ffpp.keras"
+  },
+  "scores": {
+    "orig": 7,
+    "gen": 6,
+    "ffpp": 6,
+    "ens2": 8,
+    "ens3": 7
+  },
+  "total": 8,
+  "recommendation": "KEEP current 2-model ensemble (orig+gen) \u2014 Phase 10D result",
+  "videos": {
+    "866.mp4": {
+      "gt": "REAL",
+      "expected": "REAL",
+      "n_crops": 30,
+      "orig10c": {
+        "fp": 0.1867,
+        "verdict": "REAL",
+        "ok": true
+      },
+      "gen": {
+        "fp": 0.4364,
+        "verdict": "REAL",
+        "ok": true
+      },
+      "ffpp": {
+        "fp": 0.3597,
+        "verdict": "REAL",
+        "ok": true
+      },
+      "ens2": {
+        "fp": 0.1867,
+        "verdict": "REAL",
+        "ok": true
+      },
+      "ens3": {
+        "fp": 0.1867,
+        "verdict": "REAL",
+        "ok": true
+      }
+    },
+    "878.mp4": {
+      "gt": "REAL",
+      "expected": "REAL",
+      "n_crops": 30,
+      "orig10c": {
+        "fp": 0.0018,
+        "verdict": "REAL",
+        "ok": true
+      },
+      "gen": {
+        "fp": 0.0716,
+        "verdict": "REAL",
+        "ok": true
+      },
+      "ffpp": {
+        "fp": 0.05,
+        "verdict": "REAL",
+        "ok": true
+      },
+      "ens2": {
+        "fp": 0.0018,
+        "verdict": "REAL",
+        "ok": true
+      },
+      "ens3": {
+        "fp": 0.0018,
+        "verdict": "REAL",
+        "ok": true
+      }
+    },
+    "481.mp4": {
+      "gt": "REAL",
+      "expected": "REAL",
+      "n_crops": 30,
+      "orig10c": {
+        "fp": 0.0006,
+        "verdict": "REAL",
+        "ok": true
+      },
+      "gen": {
+        "fp": 0.0018,
+        "verdict": "REAL",
+        "ok": true
+      },
+      "ffpp": {
+        "fp": 0.0032,
+        "verdict": "REAL",
+        "ok": true
+      },
+      "ens2": {
+        "fp": 0.0006,
+        "verdict": "REAL",
+        "ok": true
+      },
+      "ens3": {
+        "fp": 0.0006,
+        "verdict": "REAL",
+        "ok": true
+      }
+    },
+    "599.mp4": {
+      "gt": "REAL",
+      "expected": "REAL",
+      "n_crops": 30,
+      "orig10c": {
+        "fp": 0.0203,
+        "verdict": "REAL",
+        "ok": true
+      },
+      "gen": {
+        "fp": 0.004,
+        "verdict": "REAL",
+        "ok": true
+      },
+      "ffpp": {
+        "fp": 0.0027,
+        "verdict": "REAL",
+        "ok": true
+      },
+      "ens2": {
+        "fp": 0.0203,
+        "verdict": "REAL",
+        "ok": true
+      },
+      "ens3": {
+        "fp": 0.0203,
+        "verdict": "REAL",
+        "ok": true
+      }
+    },
+    "866_878.mp4": {
+      "gt": "FAKE",
+      "expected": "DEEPFAKE",
+      "n_crops": 30,
+      "orig10c": {
+        "fp": 0.9857,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      },
+      "gen": {
+        "fp": 0.8557,
+        "verdict": "REAL",
+        "ok": false
+      },
+      "ffpp": {
+        "fp": 0.8188,
+        "verdict": "REAL",
+        "ok": false
+      },
+      "ens2": {
+        "fp": 0.9857,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      },
+      "ens3": {
+        "fp": 0.9857,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      }
+    },
+    "878_866.mp4": {
+      "gt": "FAKE",
+      "expected": "DEEPFAKE",
+      "n_crops": 30,
+      "orig10c": {
+        "fp": 0.9951,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      },
+      "gen": {
+        "fp": 0.3035,
+        "verdict": "REAL",
+        "ok": false
+      },
+      "ffpp": {
+        "fp": 0.7519,
+        "verdict": "REAL",
+        "ok": false
+      },
+      "ens2": {
+        "fp": 0.9951,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      },
+      "ens3": {
+        "fp": 0.9951,
+        "verdict": "REAL",
+        "ok": false
+      }
+    },
+    "481_469.mp4": {
+      "gt": "FAKE",
+      "expected": "DEEPFAKE",
+      "n_crops": 30,
+      "orig10c": {
+        "fp": 0.9972,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      },
+      "gen": {
+        "fp": 0.9947,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      },
+      "ffpp": {
+        "fp": 0.9981,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      },
+      "ens2": {
+        "fp": 0.9972,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      },
+      "ens3": {
+        "fp": 0.9972,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      }
+    },
+    "599_585.mp4": {
+      "gt": "FAKE",
+      "expected": "DEEPFAKE",
+      "n_crops": 30,
+      "orig10c": {
+        "fp": 0.913,
+        "verdict": "REAL",
+        "ok": false
+      },
+      "gen": {
+        "fp": 0.9955,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      },
+      "ffpp": {
+        "fp": 0.9958,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      },
+      "ens2": {
+        "fp": 0.913,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      },
+      "ens3": {
+        "fp": 0.913,
+        "verdict": "DEEPFAKE",
+        "ok": true
+      }
+    }
+  }
+}

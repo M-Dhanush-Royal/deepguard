@@ -1,0 +1,200 @@
+{
+    "phase": "6Z",
+    "title": "Source / Dataset Split Leakage Audit",
+    "project_root": "D:\\royal\\my projects\\realtimedeepfake",
+    "dataset_root": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2",
+    "important_constraints": {
+        "training_performed": false,
+        "model_weights_modified": false,
+        "test_threshold_selected": false,
+        "dataset_modified": false
+    },
+    "dataset_counts": {
+        "train": 1068,
+        "validation": 500,
+        "test": 356
+    },
+    "class_counts": {
+        "train": {
+            "fake": 537,
+            "real": 531
+        },
+        "validation": {
+            "fake": 250,
+            "real": 250
+        },
+        "test": {
+            "fake": 177,
+            "real": 179
+        }
+    },
+    "source_summary": {
+        "train": {
+            "469": {
+                "real": 83,
+                "fake": 0,
+                "total": 83
+            },
+            "469_481": {
+                "real": 0,
+                "fake": 83,
+                "total": 83
+            },
+            "481": {
+                "real": 83,
+                "fake": 0,
+                "total": 83
+            },
+            "481_469": {
+                "real": 0,
+                "fake": 83,
+                "total": 83
+            },
+            "585": {
+                "real": 72,
+                "fake": 0,
+                "total": 72
+            },
+            "585_599": {
+                "real": 0,
+                "fake": 72,
+                "total": 72
+            },
+            "599": {
+                "real": 80,
+                "fake": 0,
+                "total": 80
+            },
+            "599_585": {
+                "real": 0,
+                "fake": 80,
+                "total": 80
+            },
+            "672": {
+                "real": 109,
+                "fake": 0,
+                "total": 109
+            },
+            "672_720": {
+                "real": 0,
+                "fake": 109,
+                "total": 109
+            },
+            "720": {
+                "real": 104,
+                "fake": 0,
+                "total": 104
+            },
+            "720_672": {
+                "real": 0,
+                "fake": 110,
+                "total": 110
+            }
+        },
+        "validation": {
+            "866": {
+                "real": 102,
+                "fake": 0,
+                "total": 102
+            },
+            "866_878": {
+                "real": 0,
+                "fake": 102,
+                "total": 102
+            },
+            "878": {
+                "real": 148,
+                "fake": 0,
+                "total": 148
+            },
+            "878_866": {
+                "real": 0,
+                "fake": 148,
+                "total": 148
+            }
+        },
+        "test": {
+            "183": {
+                "real": 78,
+                "fake": 0,
+                "total": 78
+            },
+            "183_253": {
+                "real": 0,
+                "fake": 76,
+                "total": 76
+            },
+            "253": {
+                "real": 101,
+                "fake": 0,
+                "total": 101
+            },
+            "253_183": {
+                "real": 0,
+                "fake": 101,
+                "total": 101
+            }
+        }
+    },
+    "mixed_sources": {
+        "train": {},
+        "validation": {},
+        "test": {}
+    },
+    "exact_source_overlap": {
+        "train_vs_validation": [],
+        "train_vs_test": [],
+        "validation_vs_test": []
+    },
+    "base_identity_overlap": {
+        "train_vs_validation": [],
+        "train_vs_test": [],
+        "validation_vs_test": []
+    },
+    "source_family_overlap": {
+        "train_vs_validation": [],
+        "train_vs_test": [],
+        "validation_vs_test": []
+    },
+    "paired_source_overlap": {
+        "train_vs_validation": [],
+        "train_vs_test": [],
+        "validation_vs_test": []
+    },
+    "exact_filename_overlap": {
+        "train_vs_validation": [],
+        "train_vs_test": [],
+        "validation_vs_test": []
+    },
+    "relative_path_overlap": {
+        "train_vs_validation": [],
+        "train_vs_test": [],
+        "validation_vs_test": []
+    },
+    "source_family_distribution": {
+        "train": {
+            "469": 83,
+            "469_481": 166,
+            "481": 83,
+            "585": 72,
+            "585_599": 152,
+            "599": 80,
+            "672": 109,
+            "672_720": 219,
+            "720": 104
+        },
+        "validation": {
+            "866": 102,
+            "866_878": 250,
+            "878": 148
+        },
+        "test": {
+            "183": 78,
+            "183_253": 177,
+            "253": 101
+        }
+    },
+    "cross_split_frame_overlap": [],
+    "potential_issues": [],
+    "verdict": "NO_OBVIOUS_SOURCE_LEAKAGE_DETECTED"
+}

@@ -1,0 +1,8 @@
+{
+  "phase": "10M",
+  "timestamp": "2026-10-24T06:15:30.168840",
+  "ftcn_weights": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\ftcn\\ftcn_deepfake.pth",
+  "clips_real": 100,
+  "clips_fake": 100,
+  "videos_per_class": 20
+}

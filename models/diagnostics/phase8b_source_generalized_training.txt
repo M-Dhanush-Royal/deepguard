@@ -1,0 +1,19 @@
+PHASE 8B — SOURCE-GENERALIZED TRAINING
+======================================================================
+
+Train count      : 1068
+Validation count : 500
+Test count       : 356
+Test used        : NO
+Dataset modified : NO
+
+VALIDATION METRICS
+----------------------------------------------------------------------
+accuracy            : 0.592000
+auc                 : 0.700664
+loss                : 0.681138
+pr_auc              : 0.741092
+
+MODEL
+Best : D:\royal\my projects\realtimedeepfake\models\saved\deepfake_efficientnetb0_phase8b_source_generalized_best.keras
+Final: D:\royal\my projects\realtimedeepfake\models\saved\deepfake_efficientnetb0_phase8b_source_generalized_final.keras

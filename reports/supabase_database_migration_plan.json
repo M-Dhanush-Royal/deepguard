@@ -1,0 +1,406 @@
+{
+  "project": "DeepGuard",
+  "title": "Real-Time Deepfake Detection for Secure Video Communication",
+  "migration_phase": "Phase 1 - Audit & Design Only",
+  "audit_date": "2026-09-05",
+  "status": "PASS",
+  "recommendation": "SAFE TO PROCEED",
+  "source_database": {
+    "engine": "MySQL 8.x / MariaDB",
+    "host": "localhost:3306",
+    "database": "deepguard",
+    "driver": "pymysql",
+    "active_tables_count": 9,
+    "total_rows": 1305,
+    "legacy_artifacts": [
+      {
+        "file": "deepguard.db",
+        "engine": "SQLite 3",
+        "status": "Archived development artifact (inactive)",
+        "action": "Retain intact, DO NOT DELETE"
+      }
+    ]
+  },
+  "target_database": {
+    "platform": "Supabase",
+    "engine": "PostgreSQL 15+",
+    "connection_type": "Direct / Transaction Pooler (PgBouncer)",
+    "storage": "Supabase Object Storage (S3-compatible API)",
+    "auth_bridge": "Hybrid Flask-Login Session + Optional Supabase Auth UUID Linkage"
+  },
+  "source_table_inventory": {
+    "users": {
+      "row_count": 52,
+      "primary_key": "id",
+      "foreign_keys": [],
+      "unique_constraints": ["username", "email"],
+      "status": "Active Core Entity"
+    },
+    "videos": {
+      "row_count": 82,
+      "primary_key": "id",
+      "foreign_keys": [
+        {"column": "user_id", "references": "users(id)", "on_delete": "NO ACTION"}
+      ],
+      "null_user_ids": 5,
+      "status": "Active Core Entity"
+    },
+    "detections": {
+      "row_count": 445,
+      "primary_key": "id",
+      "foreign_keys": [
+        {"column": "user_id", "references": "users(id)", "on_delete": "NO ACTION"}
+      ],
+      "null_user_ids": 5,
+      "status": "Active Core Entity"
+    },
+    "detection_results": {
+      "row_count": 466,
+      "primary_key": "id",
+      "foreign_keys": [
+        {"column": "detection_id", "references": "detections(id)", "on_delete": "NO ACTION"}
+      ],
+      "status": "Active Core Entity"
+    },
+    "evidence_frames": {
+      "row_count": 12,
+      "primary_key": "id",
+      "foreign_keys": [
+        {"column": "detection_id", "references": "detections(id)", "on_delete": "NO ACTION"}
+      ],
+      "status": "Active Core Entity"
+    },
+    "incident_reports": {
+      "row_count": 244,
+      "primary_key": "id",
+      "foreign_keys": [
+        {"column": "user_id", "references": "users(id)", "on_delete": "NO ACTION"},
+        {"column": "detection_id", "references": "detections(id)", "on_delete": "NO ACTION"}
+      ],
+      "null_user_ids": 3,
+      "null_detection_ids": 0,
+      "status": "Active Core Entity"
+    },
+    "call_history": {
+      "row_count": 4,
+      "primary_key": "id",
+      "foreign_keys": [
+        {"column": "host_id", "references": "users(id)", "on_delete": "NO ACTION"}
+      ],
+      "null_host_ids": 1,
+      "status": "Active Core Entity"
+    },
+    "reports": {
+      "row_count": 0,
+      "primary_key": "id",
+      "foreign_keys": [
+        {"column": "user_id", "references": "users(id)", "on_delete": "NO ACTION"}
+      ],
+      "status": "Legacy Table (superseded by incident_reports)"
+    },
+    "system_logs": {
+      "row_count": 0,
+      "primary_key": "id",
+      "foreign_keys": [],
+      "status": "Underutilized Table (application currently logs to disk/console)"
+    }
+  },
+  "schema_mappings": [
+    {
+      "source_table": "users",
+      "target_table": "users",
+      "action": "Preserve & Enhance",
+      "columns": [
+        {"source": "id", "target": "id", "type": "BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY"},
+        {"source": "auth_user_id", "target": "auth_user_id", "type": "UUID REFERENCES auth.users(id) ON DELETE SET NULL", "is_new": true},
+        {"source": "username", "target": "username", "type": "VARCHAR(30) UNIQUE NOT NULL"},
+        {"source": "email", "target": "email", "type": "VARCHAR(254) UNIQUE NOT NULL"},
+        {"source": "password_hash", "target": "password_hash", "type": "VARCHAR(255) NOT NULL"},
+        {"source": "avatar_color", "target": "avatar_color", "type": "VARCHAR(20) DEFAULT '#3498db'"},
+        {"source": "created_at", "target": "created_at", "type": "TIMESTAMPTZ DEFAULT NOW()"},
+        {"source": "last_login", "target": "last_login", "type": "TIMESTAMPTZ NULL"}
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_users_username ON users(username);",
+        "CREATE UNIQUE INDEX idx_users_email ON users(email);",
+        "CREATE INDEX idx_users_auth_id ON users(auth_user_id);"
+      ]
+    },
+    {
+      "source_table": "models",
+      "target_table": "models",
+      "action": "New Model Registry Entity",
+      "columns": [
+        {"target": "id", "type": "BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY"},
+        {"target": "model_name", "type": "VARCHAR(100) NOT NULL"},
+        {"target": "version_tag", "type": "VARCHAR(100) UNIQUE NOT NULL"},
+        {"target": "architecture", "type": "VARCHAR(100) NOT NULL"},
+        {"target": "weights_path", "type": "VARCHAR(255) NOT NULL"},
+        {"target": "sha256_hash", "type": "VARCHAR(64) NOT NULL"},
+        {"target": "threshold", "type": "DOUBLE PRECISION NOT NULL"},
+        {"target": "output_convention", "type": "VARCHAR(50) DEFAULT 'REAL_PROBABILITY'"},
+        {"target": "is_active", "type": "BOOLEAN DEFAULT TRUE"},
+        {"target": "created_at", "type": "TIMESTAMPTZ DEFAULT NOW()"}
+      ],
+      "seed_records": [
+        {
+          "model_name": "EfficientNetB0 + Multi-Scale CBAM Attention",
+          "version_tag": "advanced_attention_best",
+          "architecture": "EfficientNetB0 + Spatial/Channel Attention",
+          "weights_path": "models/saved/advanced/advanced_attention_best.keras",
+          "sha256_hash": "686ACD661ADE5CD6C80B9DDBE1D1B2D275090BAF5B8C3CA7922E365E51E05B79",
+          "threshold": 0.080,
+          "output_convention": "REAL_PROBABILITY",
+          "is_active": true
+        },
+        {
+          "model_name": "EfficientNetB0 Phase 8C Baseline",
+          "version_tag": "phase8c_source_generalized_fixed",
+          "architecture": "EfficientNetB0 Backbone",
+          "weights_path": "models/saved/deepfake_efficientnetb0_phase8c_source_generalized_fixed_best.keras",
+          "sha256_hash": "B790CB138B9217B0BDC2FAFD613D86333DA0F0A2F7CE59F985E4A34DEFCE7BF6",
+          "threshold": 0.034,
+          "output_convention": "REAL_PROBABILITY",
+          "is_active": false
+        }
+      ]
+    },
+    {
+      "source_table": "analysis_sessions",
+      "target_table": "analysis_sessions",
+      "action": "New Session Management Entity",
+      "columns": [
+        {"target": "id", "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()"},
+        {"target": "user_id", "type": "BIGINT REFERENCES users(id) ON DELETE SET NULL"},
+        {"target": "session_type", "type": "VARCHAR(50) NOT NULL"},
+        {"target": "model_id", "type": "BIGINT REFERENCES models(id) ON DELETE RESTRICT"},
+        {"target": "room_name", "type": "VARCHAR(100)"},
+        {"target": "start_time", "type": "TIMESTAMPTZ DEFAULT NOW()"},
+        {"target": "end_time", "type": "TIMESTAMPTZ"},
+        {"target": "frames_processed", "type": "INT DEFAULT 0"},
+        {"target": "max_risk_level", "type": "VARCHAR(20)"},
+        {"target": "overall_verdict", "type": "VARCHAR(50)"}
+      ]
+    },
+    {
+      "source_table": "videos",
+      "target_table": "videos",
+      "action": "Preserve & Enhance",
+      "columns": [
+        {"source": "id", "target": "id", "type": "BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY"},
+        {"source": "user_id", "target": "user_id", "type": "BIGINT REFERENCES users(id) ON DELETE SET NULL"},
+        {"source": "filename", "target": "filename", "type": "VARCHAR(255) NOT NULL"},
+        {"target": "storage_path", "type": "VARCHAR(512) NULL", "is_new": true},
+        {"source": "created_at", "target": "created_at", "type": "TIMESTAMPTZ DEFAULT NOW()"}
+      ],
+      "indexes": [
+        "CREATE INDEX idx_videos_user_id ON videos(user_id);",
+        "CREATE INDEX idx_videos_created_at ON videos(created_at DESC);"
+      ]
+    },
+    {
+      "source_table": "detections",
+      "target_table": "detections",
+      "action": "Preserve & Enhance",
+      "columns": [
+        {"source": "id", "target": "id", "type": "BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY"},
+        {"source": "user_id", "target": "user_id", "type": "BIGINT REFERENCES users(id) ON DELETE SET NULL"},
+        {"target": "session_id", "type": "UUID REFERENCES analysis_sessions(id) ON DELETE SET NULL", "is_new": true},
+        {"target": "model_id", "type": "BIGINT REFERENCES models(id) ON DELETE RESTRICT", "is_new": true},
+        {"source": "scan_type", "target": "scan_type", "type": "VARCHAR(50) NOT NULL"},
+        {"source": "label", "target": "label", "type": "VARCHAR(50) NOT NULL"},
+        {"source": "fake_probability", "target": "fake_probability", "type": "DOUBLE PRECISION NOT NULL"},
+        {"source": "confidence", "target": "confidence", "type": "DOUBLE PRECISION NOT NULL"},
+        {"source": "faces_detected", "target": "faces_detected", "type": "INT DEFAULT 0"},
+        {"source": "filename", "target": "filename", "type": "VARCHAR(255) NULL"},
+        {"source": "created_at", "target": "created_at", "type": "TIMESTAMPTZ DEFAULT NOW()"},
+        {"source": "risk_level", "target": "risk_level", "type": "VARCHAR(20) NULL"},
+        {"source": "risk_score", "target": "risk_score", "type": "DOUBLE PRECISION NULL"},
+        {"source": "temporal_consistency", "target": "temporal_consistency", "type": "DOUBLE PRECISION NULL"},
+        {"source": "verdict_reasoning", "target": "verdict_reasoning", "type": "TEXT NULL"},
+        {"source": "analysis_mode", "target": "analysis_mode", "type": "VARCHAR(20) DEFAULT 'standard'"}
+      ],
+      "indexes": [
+        "CREATE INDEX idx_detections_user_id ON detections(user_id);",
+        "CREATE INDEX idx_detections_created_at ON detections(created_at DESC);",
+        "CREATE INDEX idx_detections_label ON detections(label);",
+        "CREATE INDEX idx_detections_risk_level ON detections(risk_level);",
+        "CREATE INDEX idx_detections_model_id ON detections(model_id);"
+      ]
+    },
+    {
+      "source_table": "detection_results",
+      "target_table": "detection_results",
+      "action": "Preserve & Normalize",
+      "columns": [
+        {"source": "id", "target": "id", "type": "BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY"},
+        {"source": "detection_id", "target": "detection_id", "type": "BIGINT NOT NULL REFERENCES detections(id) ON DELETE CASCADE"},
+        {"source": "face_index", "target": "face_index", "type": "INT NOT NULL"},
+        {"target": "person_id", "type": "INT NULL", "is_new": true},
+        {"source": "bbox_x", "target": "bbox_x", "type": "INT NULL"},
+        {"source": "bbox_y", "target": "bbox_y", "type": "INT NULL"},
+        {"source": "bbox_w", "target": "bbox_w", "type": "INT NULL"},
+        {"source": "bbox_h", "target": "bbox_h", "type": "INT NULL"},
+        {"source": "label", "target": "label", "type": "VARCHAR(50) NOT NULL"},
+        {"source": "fake_probability", "target": "fake_probability", "type": "DOUBLE PRECISION NOT NULL"},
+        {"source": "confidence", "target": "confidence", "type": "DOUBLE PRECISION NOT NULL"}
+      ],
+      "indexes": [
+        "CREATE INDEX idx_detection_results_detection_id ON detection_results(detection_id);"
+      ]
+    },
+    {
+      "source_table": "evidence_frames",
+      "target_table": "evidence_frames",
+      "action": "Preserve & Cloud Enable",
+      "columns": [
+        {"source": "id", "target": "id", "type": "BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY"},
+        {"source": "detection_id", "target": "detection_id", "type": "BIGINT NOT NULL REFERENCES detections(id) ON DELETE CASCADE"},
+        {"source": "frame_number", "target": "frame_number", "type": "INT NOT NULL"},
+        {"source": "timestamp_seconds", "target": "timestamp_seconds", "type": "DOUBLE PRECISION NULL"},
+        {"source": "filepath", "target": "filepath", "type": "VARCHAR(512) NOT NULL"},
+        {"target": "storage_url", "type": "VARCHAR(1024) NULL", "is_new": true},
+        {"source": "fake_probability", "target": "fake_probability", "type": "DOUBLE PRECISION NOT NULL"},
+        {"source": "created_at", "target": "created_at", "type": "TIMESTAMPTZ DEFAULT NOW()"}
+      ],
+      "indexes": [
+        "CREATE INDEX idx_evidence_frames_detection_id ON evidence_frames(detection_id);"
+      ]
+    },
+    {
+      "source_table": "incident_reports",
+      "target_table": "incident_reports",
+      "action": "Preserve & Optimize with JSONB",
+      "columns": [
+        {"source": "id", "target": "id", "type": "BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY"},
+        {"source": "user_id", "target": "user_id", "type": "BIGINT REFERENCES users(id) ON DELETE SET NULL"},
+        {"source": "detection_id", "target": "detection_id", "type": "BIGINT REFERENCES detections(id) ON DELETE CASCADE"},
+        {"source": "report_type", "target": "report_type", "type": "VARCHAR(50) NOT NULL"},
+        {"source": "risk_level", "target": "risk_level", "type": "VARCHAR(20) NOT NULL"},
+        {"source": "verdict", "target": "verdict", "type": "VARCHAR(50) NOT NULL"},
+        {"source": "summary_json", "target": "summary_json", "type": "JSONB NOT NULL"},
+        {"source": "created_at", "target": "created_at", "type": "TIMESTAMPTZ DEFAULT NOW()"}
+      ],
+      "indexes": [
+        "CREATE INDEX idx_incident_reports_user_id ON incident_reports(user_id);",
+        "CREATE INDEX idx_incident_reports_detection_id ON incident_reports(detection_id);",
+        "CREATE INDEX idx_incident_reports_created_at ON incident_reports(created_at DESC);",
+        "CREATE INDEX idx_incident_reports_verdict ON incident_reports(verdict);",
+        "CREATE INDEX idx_incident_reports_risk_level ON incident_reports(risk_level);",
+        "CREATE INDEX idx_incident_reports_summary_gin ON incident_reports USING gin(summary_json);"
+      ]
+    },
+    {
+      "source_table": "call_history",
+      "target_table": "call_history",
+      "action": "Preserve & Enhance",
+      "columns": [
+        {"source": "id", "target": "id", "type": "BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY"},
+        {"source": "host_id", "target": "host_id", "type": "BIGINT REFERENCES users(id) ON DELETE SET NULL"},
+        {"source": "room_name", "target": "room_name", "type": "VARCHAR(100) NOT NULL"},
+        {"source": "start_time", "target": "start_time", "type": "TIMESTAMPTZ DEFAULT NOW()"},
+        {"source": "end_time", "target": "end_time", "type": "TIMESTAMPTZ NULL"},
+        {"source": "participant_count", "target": "participant_count", "type": "INT DEFAULT 1"},
+        {"source": "alert_count", "target": "alert_count", "type": "INT DEFAULT 0"},
+        {"source": "max_risk_level", "target": "max_risk_level", "type": "VARCHAR(20) NULL"}
+      ],
+      "indexes": [
+        "CREATE INDEX idx_call_history_host_id ON call_history(host_id);",
+        "CREATE INDEX idx_call_history_start_time ON call_history(start_time DESC);"
+      ]
+    },
+    {
+      "source_table": "reports",
+      "target_table": "reports",
+      "action": "Archive / Deprecate",
+      "recommendation": "Preserve definition in target schema for zero-breaking-change backwards compatibility, but mark deprecated in favor of incident_reports."
+    },
+    {
+      "source_table": "system_logs",
+      "target_table": "system_logs",
+      "action": "Activate Security Logging",
+      "recommendation": "Retain table in target PostgreSQL, augment with ip_address and details JSONB, and connect utils.security.log_security_event() asynchronously."
+    }
+  ],
+  "storage_architecture": {
+    "buckets": [
+      {
+        "name": "deepguard-evidence",
+        "public": false,
+        "allowed_mime_types": ["image/jpeg", "image/png", "image/webp"],
+        "max_file_size_bytes": 10485760,
+        "purpose": "Stores high-resolution annotated evidence bounding-box frames"
+      },
+      {
+        "name": "deepguard-videos",
+        "public": false,
+        "allowed_mime_types": ["video/mp4", "video/avi", "video/quicktime", "video/x-matroska", "video/webm"],
+        "max_file_size_bytes": 104857600,
+        "purpose": "Stores uploaded user videos during forensic processing"
+      },
+      {
+        "name": "deepguard-reports",
+        "public": false,
+        "allowed_mime_types": ["application/pdf", "application/json"],
+        "max_file_size_bytes": 10485760,
+        "purpose": "Stores exported forensic incident summary documents"
+      }
+    ]
+  },
+  "security_rls_strategy": {
+    "status": "Mandatory on All Tables",
+    "service_role_policy": "Full unrestricted access for DeepGuard Flask backend via SERVICE_ROLE_KEY",
+    "anon_policy": "Restricted insert for anonymous webcam scans with temporary session tokens",
+    "user_policy": "SELECT / UPDATE / DELETE restricted to user_id = auth.uid()"
+  },
+  "migration_phases": [
+    {
+      "phase": "1. Audit and Design",
+      "status": "COMPLETED",
+      "risk": "NONE (Read-Only)"
+    },
+    {
+      "phase": "2. MySQL Full Consistent Dump",
+      "status": "PENDING APPROVAL",
+      "command": "mysqldump --single-transaction --quick --routines --triggers -u root -p deepguard > deepguard_pre_migration_backup.sql"
+    },
+    {
+      "phase": "3. Supabase Schema DDL Provisioning",
+      "status": "PENDING APPROVAL",
+      "details": "Execute DDL creating all 11 tables, foreign keys with ON DELETE CASCADE, GIN indexes, and RLS policies"
+    },
+    {
+      "phase": "4. Data Transformation and Loading",
+      "status": "PENDING APPROVAL",
+      "details": "Extract from MySQL, cast TEXT JSON to native JSONB, preserve integer primary keys, backfill model_id"
+    },
+    {
+      "phase": "5. Row Count & Cryptographic Verification",
+      "status": "PENDING APPROVAL",
+      "target_counts": {
+        "users": 52,
+        "videos": 82,
+        "detections": 445,
+        "detection_results": 466,
+        "evidence_frames": 12,
+        "incident_reports": 244,
+        "call_history": 4,
+        "reports": 0,
+        "system_logs": 0
+      }
+    },
+    {
+      "phase": "6. Parallel Validation & 56-Test Suite Verification",
+      "status": "PENDING APPROVAL",
+      "gate": "56/56 tests passing against Supabase instance"
+    },
+    {
+      "phase": "7. Production Connection String Cutover",
+      "status": "PENDING APPROVAL",
+      "details": "Update SQLALCHEMY_DATABASE_URI in config.py / .env"
+    }
+  ],
+  "rollback_strategy": {
+    "zero_downtime_fallback": "Keep MySQL running concurrently during migration testing. Rollback is accomplished immediately by reverting SQLALCHEMY_DATABASE_URI to local MySQL connection string. MySQL data remains 100% untouched throughout the entire process."
+  }
+}

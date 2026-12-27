@@ -1,0 +1,13 @@
+Metric,Baseline,Advanced,Change,Winner
+ROC-AUC,0.894360,0.982136,+0.087776,Advanced
+PR-AUC,0.902084,0.982962,+0.080878,Advanced
+Accuracy,73.88%,85.67%,+11.80%,Advanced
+Balanced Accuracy,73.73%,85.59%,+11.86%,Advanced
+Specificity (Fake Detection),47.46%,71.19%,+23.73%,Advanced
+Recall (Real Detection),100.00%,100.00%,+0.00%,Baseline
+Precision,65.81%,77.83%,+12.02%,Advanced
+F1-Score,0.793792,0.875306,+0.081514,Advanced
+Fake->Real Errors (Missed Fakes),93,51,-42,Advanced
+Fake->Real Error Rate,52.54%,28.81%,-23.73%,Advanced
+Real->Fake Errors (False Alarms),0,0,+0,Baseline
+Real->Fake Error Rate,0.00%,0.00%,+0.00%,Baseline

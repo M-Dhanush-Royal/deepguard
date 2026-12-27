@@ -1,0 +1,1050 @@
+/* ==========================================================================
+   DeepGuard — Live Webcam Analysis Stylesheet
+   Strict Monochrome Cyber Defense Theme
+   Base: #000000, #070707, #0F0F10, #1D1D1F, #FFFFFF, #E5E5E5
+   Security States: Green (#10B981), Amber (#F59E0B), Red (#EF4444)
+   ========================================================================== */
+
+:root {
+    --dg-bg-root: #000000;
+    --dg-bg-surface: #070707;
+    --dg-bg-card: #0F0F10;
+    --dg-bg-card-hover: #141416;
+    --dg-border-dark: #1D1D1F;
+    --dg-border-subtle: #27272A;
+    --dg-border-accent: #3F3F46;
+
+    --dg-text-white: #FFFFFF;
+    --dg-text-muted: #E5E5E5;
+    --dg-text-secondary: #A1A1AA;
+    --dg-text-tertiary: #71717A;
+
+    --dg-real: #10B981;
+    --dg-real-bg: rgba(16, 185, 129, 0.12);
+    --dg-real-border: rgba(16, 185, 129, 0.35);
+
+    --dg-suspicious: #F59E0B;
+    --dg-suspicious-bg: rgba(245, 158, 11, 0.12);
+    --dg-suspicious-border: rgba(245, 158, 11, 0.35);
+
+    --dg-deepfake: #EF4444;
+    --dg-deepfake-bg: rgba(239, 68, 68, 0.14);
+    --dg-deepfake-border: rgba(239, 68, 68, 0.40);
+}
+
+/* ── Container Layout ───────────────────────────────────────────────────── */
+.webcam-workspace {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+    box-sizing: border-box;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.webcam-header {
+    margin-bottom: 28px;
+}
+
+.webcam-telemetry-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    background: var(--dg-bg-card);
+    border: 1px solid var(--dg-border-dark);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--dg-text-secondary);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.webcam-telemetry-badge .badge-pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--dg-real);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+    animation: dgPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.webcam-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--dg-text-white);
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+}
+
+.webcam-subtitle {
+    font-size: 14px;
+    color: var(--dg-text-secondary);
+    margin: 0;
+    font-weight: 400;
+}
+
+/* ── Main Layout Grid ───────────────────────────────────────────────────── */
+.webcam-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 1100px) {
+    .webcam-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Left Column: Live Camera Centerpiece ───────────────────────────────── */
+.webcam-feed-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.webcam-sensor-frame {
+    background: var(--dg-bg-surface);
+    border: 1px solid var(--dg-border-dark);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000000;
+    overflow: hidden;
+}
+
+#webcamVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #050505;
+}
+
+#overlayCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Corner Brackets for Video Frame */
+.hud-corner {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-color: rgba(255, 255, 255, 0.35);
+    border-style: solid;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.hud-corner.tl {
+    top: 12px;
+    left: 12px;
+    border-width: 2px 0 0 2px;
+}
+
+.hud-corner.tr {
+    top: 12px;
+    right: 12px;
+    border-width: 2px 2px 0 0;
+}
+
+.hud-corner.bl {
+    bottom: 12px;
+    left: 12px;
+    border-width: 0 0 2px 2px;
+}
+
+.hud-corner.br {
+    bottom: 12px;
+    right: 12px;
+    border-width: 0 2px 2px 0;
+}
+
+/* Subtle Technical Scanline Layer */
+.webcam-scanlines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.25) 50%
+    ), linear-gradient(
+        90deg,
+        rgba(255, 0, 0, 0.015),
+        rgba(0, 255, 0, 0.005),
+        rgba(0, 0, 255, 0.015)
+    );
+    background-size: 100% 4px, 6px 100%;
+    opacity: 0.4;
+    z-index: 4;
+}
+
+/* ── Live Detection Badge (Floating in Video) ───────────────────────────── */
+.detection-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(15, 15, 16, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--dg-border-dark);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--dg-text-white);
+    z-index: 6;
+    transition: all 0.25s ease;
+}
+
+.detection-badge .badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--dg-text-tertiary);
+}
+
+.detection-badge.real,
+.detection-badge.REAL {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: var(--dg-real-border);
+    color: var(--dg-real);
+}
+.detection-badge.real .badge-dot,
+.detection-badge.REAL .badge-dot {
+    background: var(--dg-real);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+}
+
+.detection-badge.suspicious,
+.detection-badge.SUSPICIOUS {
+    background: rgba(245, 158, 11, 0.15);
+    border-color: var(--dg-suspicious-border);
+    color: var(--dg-suspicious);
+}
+.detection-badge.suspicious .badge-dot,
+.detection-badge.SUSPICIOUS .badge-dot {
+    background: var(--dg-suspicious);
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+}
+
+.detection-badge.fake,
+.detection-badge.FAKE,
+.detection-badge.DEEPFAKE {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: var(--dg-deepfake-border);
+    color: var(--dg-deepfake);
+}
+.detection-badge.fake .badge-dot,
+.detection-badge.FAKE .badge-dot,
+.detection-badge.DEEPFAKE .badge-dot {
+    background: var(--dg-deepfake);
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+    animation: dgBlink 1s infinite alternate;
+}
+
+.detection-badge.no-face {
+    background: rgba(15, 15, 16, 0.85);
+    border-color: var(--dg-border-dark);
+    color: var(--dg-text-secondary);
+}
+
+/* ── Camera Controls Bar ────────────────────────────────────────────────── */
+.webcam-controls-bar {
+    padding: 16px 20px;
+    background: var(--dg-bg-card);
+    border-top: 1px solid var(--dg-border-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.webcam-controls-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-webcam-primary {
+    background: #FFFFFF;
+    color: #000000;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.15s ease, opacity 0.15s ease;
+}
+.btn-webcam-primary:hover:not(:disabled) {
+    background: #E5E5E5;
+}
+.btn-webcam-primary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-webcam-danger {
+    background: transparent;
+    color: var(--dg-deepfake);
+    border: 1px solid var(--dg-border-dark);
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s ease;
+}
+.btn-webcam-danger:hover:not(:disabled) {
+    background: var(--dg-deepfake-bg);
+    border-color: var(--dg-deepfake-border);
+}
+.btn-webcam-danger:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    border-color: var(--dg-border-dark);
+}
+
+.btn-webcam-secondary {
+    background: var(--dg-bg-surface);
+    color: var(--dg-text-white);
+    border: 1px solid var(--dg-border-dark);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s ease;
+}
+.btn-webcam-secondary:hover {
+    background: var(--dg-bg-card-hover);
+    border-color: var(--dg-border-subtle);
+}
+
+/* ── High Visibility Security Alert Banner ──────────────────────────────── */
+.webcam-alert-banner {
+    display: none;
+    position: relative;
+    background: #0F0F10;
+    border: 1px solid #1D1D1F;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-top: 16px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    animation: fadeInDown 0.25s ease-out;
+}
+.webcam-alert-banner.active {
+    display: flex;
+}
+.webcam-alert-banner.threat-state {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: #EF4444;
+    box-shadow: 0 0 16px rgba(239, 68, 68, 0.25);
+}
+.webcam-alert-banner.warning-state {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: #F59E0B;
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.2);
+}
+.webcam-alert-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.webcam-alert-icon {
+    font-size: 20px;
+}
+.webcam-alert-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--dg-text-white);
+    margin: 0 0 2px;
+    text-transform: uppercase;
+}
+.webcam-alert-text {
+    font-size: 12px;
+    color: var(--dg-text-secondary);
+    margin: 0;
+}
+
+/* Global Security Status Badge States */
+.webcam-telemetry-badge.status-nominal {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.35);
+    color: #10B981;
+}
+.webcam-telemetry-badge.status-suspicious {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.4);
+    color: #F59E0B;
+}
+.webcam-telemetry-badge.status-threat {
+    background: rgba(239, 68, 68, 0.14);
+    border-color: rgba(239, 68, 68, 0.5);
+    color: #EF4444;
+}
+
+/* Alarm button security response states */
+.btn-webcam-secondary.alarm-active {
+    background: rgba(239, 68, 68, 0.15) !important;
+    border-color: #EF4444 !important;
+    color: #EF4444 !important;
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.4) !important;
+}
+.btn-webcam-secondary.alarm-muted {
+    background: #070707;
+    border-color: #1D1D1F;
+    color: #71717A;
+}
+
+/* ── Right Column: Analysis Panels ──────────────────────────────────────── */
+.webcam-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.webcam-card {
+    background: var(--dg-bg-card);
+    border: 1px solid var(--dg-border-dark);
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-sizing: border-box;
+}
+
+.webcam-card-title {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--dg-text-secondary);
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ── Verdict Card ───────────────────────────────────────────────────────── */
+.verdict-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.verdict-label {
+    font-size: 15px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+    display: inline-block;
+}
+.verdict-deepfake   { background: var(--dg-deepfake-bg);   color: var(--dg-deepfake);   border: 1px solid var(--dg-deepfake-border); }
+.verdict-suspicious { background: var(--dg-suspicious-bg); color: var(--dg-suspicious); border: 1px solid var(--dg-suspicious-border); }
+.verdict-real       { background: var(--dg-real-bg);       color: var(--dg-real);       border: 1px solid var(--dg-real-border); }
+
+.verdict-reason {
+    font-size: 12px;
+    color: var(--dg-text-secondary);
+    margin: 0 0 10px;
+    line-height: 1.4;
+}
+
+.verdict-flags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.verdict-flag {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--dg-bg-surface);
+    border: 1px solid var(--dg-border-dark);
+    border-radius: 4px;
+    padding: 2px 6px;
+    color: var(--dg-text-secondary);
+}
+
+/* ── Fake Probability Gauge ─────────────────────────────────────────────── */
+.gauge-display-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+.gauge-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--dg-text-white);
+}
+.gauge-value.real { color: var(--dg-real); }
+.gauge-value.neutral { color: var(--dg-suspicious); }
+.gauge-value.fake { color: var(--dg-deepfake); }
+
+.gauge-track {
+    background: var(--dg-bg-surface);
+    border: 1px solid var(--dg-border-dark);
+    border-radius: 6px;
+    height: 8px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 8px;
+}
+.gauge-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 5px;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+.gauge-fill.low { background: var(--dg-real); }
+.gauge-fill.medium { background: var(--dg-suspicious); }
+.gauge-fill.high { background: var(--dg-deepfake); }
+
+.gauge-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--dg-text-tertiary);
+}
+
+/* ── Detection Telemetry Key-Value Grid ─────────────────────────────────── */
+.telemetry-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.telemetry-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+.telemetry-row .metric-name {
+    color: var(--dg-text-secondary);
+}
+.telemetry-row .metric-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--dg-text-white);
+}
+
+/* ── Person Tracking / Multi-Person Presentation ───────────────────────── */
+.badge-count {
+    font-size: 11px;
+    background: var(--dg-bg-surface);
+    border: 1px solid var(--dg-border-dark);
+    border-radius: 10px;
+    padding: 1px 8px;
+    color: var(--dg-text-muted);
+}
+
+.person-track-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Unified Person Card */
+.dg-person-card {
+    background: var(--dg-bg-surface);
+    border: 1px solid var(--dg-border-dark);
+    border-radius: 8px;
+    padding: 14px 16px;
+    box-sizing: border-box;
+    animation: dgPersonFadeIn 0.25s ease-out;
+}
+
+@keyframes dgPersonFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dg-person-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--dg-border-dark);
+}
+
+.dg-person-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dg-text-white);
+    letter-spacing: 0.04em;
+}
+
+.dg-person-verdict {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.dg-person-primary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.dg-person-key {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--dg-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.dg-person-risk {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.dg-person-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: var(--dg-bg-card);
+    border: 1px solid var(--dg-border-dark);
+    border-radius: 6px;
+    padding: 8px 10px;
+}
+
+.dg-person-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.dg-person-metric .dg-person-key {
+    font-size: 9px;
+    color: var(--dg-text-tertiary);
+}
+
+.dg-person-metric .dg-person-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--dg-text-muted);
+}
+
+.dg-person-empty {
+    padding: 16px 20px;
+    text-align: center;
+    color: var(--dg-text-tertiary);
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--dg-bg-surface);
+    border: 1px dashed var(--dg-border-dark);
+    border-radius: 6px;
+}
+
+/* Backwards-compatibility for existing elements */
+.person-track-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: var(--dg-bg-surface);
+    border: 1px solid var(--dg-border-dark);
+    border-radius: 6px;
+    font-size: 12px;
+}
+.person-track-empty {
+    font-size: 12px;
+    color: var(--dg-text-tertiary);
+    padding: 12px 0;
+    text-align: center;
+}
+
+/* ── Temporal Consistency & Risk Assessment Presentation ────────────────── */
+.panel-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.panel-title-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--dg-text-white);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.panel-score-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dg-text-white);
+}
+
+.panel-sub-label {
+    font-size: 11px;
+    color: var(--dg-text-tertiary);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.tech-bar-track,
+.temporal-track,
+.risk-track {
+    background: #070707;
+    border: 1px solid var(--dg-border-dark);
+    border-radius: 4px;
+    height: 8px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.tech-bar-fill,
+.temporal-bar,
+.risk-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+    background: var(--dg-real);
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.temporal-micro-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: #070707;
+    border: 1px solid var(--dg-border-dark);
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+}
+
+.temporal-micro-metrics .metric-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.temporal-micro-metrics .metric-key {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--dg-text-tertiary);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.temporal-micro-metrics .metric-val,
+.temporal-micro-metrics b {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--dg-text-white);
+}
+
+.risk-score-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 8px 0 10px;
+}
+
+.risk-score-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--dg-text-tertiary);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.risk-level-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+.risk-low      { background: var(--dg-real-bg);       color: var(--dg-real);       border: 1px solid var(--dg-real-border); }
+.risk-medium   { background: var(--dg-suspicious-bg); color: var(--dg-suspicious); border: 1px solid var(--dg-suspicious-border); }
+.risk-high     { background: var(--dg-deepfake-bg);   color: var(--dg-deepfake);   border: 1px solid var(--dg-deepfake-border); }
+.risk-critical { background: var(--dg-deepfake-bg);   color: var(--dg-deepfake);   border: 1px solid var(--dg-deepfake-border); }
+
+.relationship-hint {
+    font-size: 10px;
+    color: var(--dg-text-tertiary);
+    line-height: 1.4;
+    padding-top: 10px;
+    border-top: 1px dashed var(--dg-border-dark);
+    margin-top: auto;
+    letter-spacing: 0.02em;
+}
+
+/* ── Forensic Evidence Section ──────────────────────────────────────────── */
+.evidence-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.evidence-frame-box {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    background: var(--dg-bg-surface);
+    border: 1px solid var(--dg-border-dark);
+    border-radius: 6px;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.evidence-frame-box:hover {
+    border-color: #333333;
+    background: #121214;
+}
+.evidence-thumb {
+    width: 80px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid var(--dg-border-dark);
+    background: #000000;
+    flex-shrink: 0;
+}
+.evidence-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11px;
+    flex: 1;
+    min-width: 0;
+}
+.evidence-meta .person-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: var(--dg-text-white);
+    letter-spacing: 0.04em;
+}
+.evidence-timestamp {
+    color: var(--dg-text-tertiary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+}
+.evidence-empty-state {
+    text-align: center;
+    padding: 20px 10px;
+    background: #070707;
+    border: 1px dashed var(--dg-border-dark);
+    border-radius: 6px;
+    color: var(--dg-text-tertiary);
+    font-size: 12px;
+}
+
+/* ── Evidence Inspection Modal ──────────────────────────────────────────── */
+.dash-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(10px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.dash-modal-card {
+    max-width: 840px;
+    width: 100%;
+    background: #0F0F10;
+    border: 1px solid #1D1D1F;
+    border-radius: 8px;
+    padding: 24px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+
+.dash-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1D1D1F;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+}
+
+.dash-modal-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.dash-modal-close {
+    background: transparent;
+    border: 1px solid #1D1D1F;
+    color: #888888;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.15s ease;
+}
+
+.dash-modal-close:hover {
+    color: #FFFFFF;
+    border-color: #333333;
+    background: #141416;
+}
+
+.dash-modal-img-wrapper {
+    background: #000000;
+    border: 1px solid #1D1D1F;
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.dash-modal-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+}
+
+.dash-modal-meta-item {
+    background: #070707;
+    border: 1px solid #1D1D1F;
+    border-radius: 5px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.dash-modal-meta-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: #71717A;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+}
+
+.dash-modal-meta-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+/* ── Recent Detections Stream ───────────────────────────────────────────── */
+.recent-detections-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.recent-detection-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    background: var(--dg-bg-surface);
+    border: 1px solid var(--dg-border-dark);
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* ── Keyframe Animations ────────────────────────────────────────────────── */
+@keyframes dgPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.9); }
+}
+
+@keyframes dgBlink {
+    0% { opacity: 1; }
+    100% { opacity: 0.3; }
+}
+
+/* ── Responsive Refinements ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .webcam-workspace {
+        padding: 16px 12px 40px;
+    }
+    .webcam-title {
+        font-size: 22px;
+    }
+    .webcam-controls-bar {
+        padding: 12px 14px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .webcam-controls-group {
+        justify-content: stretch;
+    }
+    .btn-webcam-primary,
+    .btn-webcam-danger,
+    .btn-webcam-secondary {
+        flex: 1;
+        justify-content: center;
+    }
+}

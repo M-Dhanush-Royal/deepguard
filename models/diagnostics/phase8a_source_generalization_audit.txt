@@ -1,0 +1,23 @@
+PHASE 8A — SOURCE GENERALIZATION AUDIT
+==============================================================================
+
+NO TRAINING
+NO MODEL MODIFICATION
+NO DATASET MODIFICATION
+NO TEST PREDICTIONS
+NO THRESHOLD SELECTION
+
+Train records      : 1068
+Validation records : 500
+Test records       : 356
+
+Readiness verdict  : SOURCE_SPLIT_READY_FOR_PHASE_8
+
+SOURCE OVERLAP
+------------------------------------------------------------------------------
+train_validation: []
+train_test: []
+validation_test: []
+all_three: []
+
+REASONS

@@ -1,0 +1,217 @@
+
+==============================================================================
+CHECKING PATHS
+==============================================================================
+Project               : FOUND -> D:\royal\my projects\realtimedeepfake
+Dataset               : FOUND -> D:\royal\my projects\realtimedeepfake\dataset\split_v2
+Train                 : FOUND -> D:\royal\my projects\realtimedeepfake\dataset\split_v2\train
+Validation            : FOUND -> D:\royal\my projects\realtimedeepfake\dataset\split_v2\validation
+Test                  : FOUND -> D:\royal\my projects\realtimedeepfake\dataset\split_v2\test
+Phase 8C model        : FOUND -> D:\royal\my projects\realtimedeepfake\models\saved\deepfake_efficientnetb0_phase8c_source_generalized_fixed_best.keras
+Diagnostics           : FOUND -> D:\royal\my projects\realtimedeepfake\models\diagnostics
+
+==============================================================================
+TEST DATASET DISCOVERY
+==============================================================================
+Test images detected : 356
+EXPECTED TEST COUNT VERIFIED.
+
+==============================================================================
+BUILDING TEST RECORDS
+==============================================================================
+Test records : 356
+Parsing errors : 0
+
+==============================================================================
+TEST LABEL AUDIT
+==============================================================================
+FAKE = 0 : 177
+REAL = 1 : 179
+
+CONFIRMED LABEL CONVENTION:
+0 = FAKE
+1 = REAL
+
+==============================================================================
+TEST SOURCE AUDIT
+==============================================================================
+183                  N=  78 REAL= 78 FAKE=  0
+183_253              N=  76 REAL=  0 FAKE= 76
+253                  N= 101 REAL=101 FAKE=  0
+253_183              N= 101 REAL=  0 FAKE=101
+
+==============================================================================
+LOADING TEST DATA
+==============================================================================
+Test tensor shape : (356, 224, 224, 3)
+Test labels shape : (356,)
+External /255 normalization : NO
+
+==============================================================================
+LOADING FINAL PHASE 8C MODEL
+==============================================================================
+Model:
+D:\royal\my projects\realtimedeepfake\models\saved\deepfake_efficientnetb0_phase8c_source_generalized_fixed_best.keras
+Model loaded successfully.
+Parameters : 4,213,668
+
+MODEL CONVENTION:
+RAW OUTPUT = REAL PROBABILITY
+0.0 -> FAKE
+1.0 -> REAL
+
+==============================================================================
+GENERATING FINAL TEST PREDICTIONS
+==============================================================================
+This is the single frozen test prediction pass.
+Predictions generated : 356
+
+==============================================================================
+TEST PROBABILITY AUDIT
+==============================================================================
+REAL probability minimum : 0.000644184
+REAL probability maximum : 0.999519944
+REAL probability mean    : 0.563328445
+FAKE probability mean    : 0.436671555
+
+==============================================================================
+FINAL TEST RANKING
+==============================================================================
+ROC-AUC : 0.897421
+PR-AUC  : 0.907279
+
+==============================================================================
+FROZEN VALIDATION OPERATING POINT
+==============================================================================
+Threshold source:
+PHASE 8D VALIDATION ANALYSIS
+
+Frozen threshold : 0.034000
+
+IMPORTANT:
+The threshold is NOT being optimized using test data.
+
+==============================================================================
+FINAL TEST PERFORMANCE
+==============================================================================
+Threshold           : 0.034000
+Accuracy            : 0.747191
+Precision           : 0.665428
+Recall              : 1.000000
+Specificity         : 0.491525
+F1                  : 0.799107
+Balanced Accuracy   : 0.745763
+FPR                 : 0.508475
+FNR                 : 0.000000
+
+TN=87 FP=90 FN=0 TP=179
+
+==============================================================================
+FINAL CONFUSION MATRIX
+==============================================================================
+                    PREDICTED
+                 FAKE       REAL
+ACTUAL FAKE       87         90
+ACTUAL REAL        0        179
+
+==============================================================================
+CLASSIFICATION REPORT
+==============================================================================
+              precision    recall  f1-score   support
+
+        FAKE     1.0000    0.4915    0.6591       177
+        REAL     0.6654    1.0000    0.7991       179
+
+    accuracy                         0.7472       356
+   macro avg     0.8327    0.7458    0.7291       356
+weighted avg     0.8318    0.7472    0.7295       356
+
+
+==============================================================================
+CLASS PROBABILITY ANALYSIS
+==============================================================================
+REAL probability mean : 0.826876700
+FAKE probability mean : 0.296802133
+REAL probability median : 0.920100331
+FAKE probability median : 0.036127966
+Class probability gap : 0.530074567
+
+==============================================================================
+THRESHOLD MARGIN ANALYSIS
+==============================================================================
+Minimum margin : -0.033355817
+Maximum margin : 0.965519965
+Mean absolute margin : 0.542987466
+Within ±0.001 : 2
+Within ±0.002 : 2
+Within ±0.005 : 7
+Within ±0.010 : 13
+
+==============================================================================
+SOURCE-WISE TEST PERFORMANCE
+==============================================================================
+
+SOURCE: 183
+N : 78
+REAL : 78
+FAKE : 0
+Mean probability : 0.651344001
+Median probability : 0.679029763
+Accuracy : 1.000000
+
+SOURCE: 183_253
+N : 76
+REAL : 0
+FAKE : 76
+Mean probability : 0.671781719
+Median probability : 0.686256766
+Accuracy : 0.000000
+
+SOURCE: 253
+N : 101
+REAL : 101
+FAKE : 0
+Mean probability : 0.962436616
+Median probability : 0.977874637
+Accuracy : 1.000000
+
+SOURCE: 253_183
+N : 101
+REAL : 0
+FAKE : 101
+Mean probability : 0.014639226
+Median probability : 0.002466731
+Accuracy : 0.861386
+
+==============================================================================
+SOURCE GENERALIZATION
+==============================================================================
+Mean source accuracy : 0.715347
+Minimum source accuracy : 0.000000
+Maximum source accuracy : 1.000000
+Source accuracy std : 0.416864
+
+==============================================================================
+FINAL TEST VERDICT
+==============================================================================
+Ranking verdict : STRONG_TEST_DISCRIMINATION
+Accuracy verdict : GOOD
+ROC-AUC : 0.897421
+PR-AUC : 0.907279
+Accuracy : 0.747191
+Precision : 0.665428
+Recall : 1.000000
+Specificity : 0.491525
+F1 : 0.799107
+Balanced Accuracy : 0.745763
+
+FINAL VERDICT : PROMISING_SOURCE_GENERALIZED_MODEL
+
+==============================================================================
+FINAL SAFETY RECORD
+==============================================================================
+training_performed        : NO
+model_weights_modified    : NO
+dataset_modified          : NO
+threshold_optimized_test  : NO
+threshold_source          : VALIDATION

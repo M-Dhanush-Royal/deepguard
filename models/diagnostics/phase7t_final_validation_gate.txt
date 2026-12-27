@@ -1,0 +1,20 @@
+PHASE 7T — FINAL VALIDATION INTEGRITY GATE
+======================================================================
+
+Validation count: 500
+Fake count: 250
+Real count: 250
+ROC-AUC: 0.789632
+PR-AUC: 0.756504
+Accuracy: 0.710000
+Precision: 0.661538
+Recall: 0.860000
+Specificity: 0.560000
+F1: 0.747826
+Balanced Accuracy: 0.710000
+
+FINAL GATE: READY_FOR_FINAL_TEST_EVALUATION
+
+TEST DATA USED: NO
+TEST PREDICTIONS: NO
+TEST THRESHOLD SELECTED: NO

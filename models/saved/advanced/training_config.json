@@ -1,0 +1,20 @@
+{
+  "architecture": "EfficientNetB0 + MultiScale (block4c_add & top_activation) + Dual CBAM Attention",
+  "total_parameters": 4971986,
+  "stage1_trainable_params": 921775,
+  "stage2_trainable_params": 3430463,
+  "input_shape": [
+    224,
+    224,
+    3
+  ],
+  "output": "real_probability (in [0, 1])",
+  "loss": "BinaryCrossentropy",
+  "batch_size": 32,
+  "stage1_epochs_completed": 8,
+  "stage2_epochs_completed": 15,
+  "total_epochs": 23,
+  "training_duration_seconds": 5183.314536571503,
+  "model_path": "d:\\royal\\my projects\\realtimedeepfake\\models\\saved\\advanced\\advanced_attention_best.keras",
+  "model_sha256": "BC4D640EFEB133B3541B5AD3C25481E8292E274ECCB52098AAC029A5F6A36041"
+}

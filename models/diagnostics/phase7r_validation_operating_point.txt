@@ -1,0 +1,133 @@
+PHASE 7R — VALIDATION OPERATING-POINT ANALYSIS
+==============================================================================
+Prediction convention:
+RAW MODEL OUTPUT = FAKE PROBABILITY
+REAL PROBABILITY = 1 - RAW OUTPUT
+
+Validation images: 500
+Validation REAL: 250
+Validation FAKE: 250
+
+ROC-AUC: 0.787792
+PR-AUC: 0.758060
+
+BEST VALIDATION OPERATING POINTS
+------------------------------------------------------------------------------
+
+BEST_BALANCED_ACCURACY
+threshold             : 0.9895205354785919
+accuracy              : 0.726
+precision             : 0.6816720257234726
+recall                : 0.848
+specificity           : 0.604
+f1                    : 0.7557932263814616
+balanced_accuracy     : 0.726
+fpr                   : 0.396
+fnr                   : 0.152
+tn                    : 151
+fp                    : 99
+fn                    : 38
+tp                    : 212
+
+BEST_F1
+threshold             : 0.9878341848659515
+accuracy              : 0.712
+precision             : 0.6472222222222223
+recall                : 0.932
+specificity           : 0.492
+f1                    : 0.7639344262295082
+balanced_accuracy     : 0.712
+fpr                   : 0.508
+fnr                   : 0.068
+tn                    : 123
+fp                    : 127
+fn                    : 17
+tp                    : 233
+
+BEST_ACCURACY
+threshold             : 0.9895205354785919
+accuracy              : 0.726
+precision             : 0.6816720257234726
+recall                : 0.848
+specificity           : 0.604
+f1                    : 0.7557932263814616
+balanced_accuracy     : 0.726
+fpr                   : 0.396
+fnr                   : 0.152
+tn                    : 151
+fp                    : 99
+fn                    : 38
+tp                    : 212
+
+BEST_PRECISION
+threshold             : 0.9973500204658509
+accuracy              : 0.502
+precision             : 1.0
+recall                : 0.004
+specificity           : 1.0
+f1                    : 0.00796812749003984
+balanced_accuracy     : 0.502
+fpr                   : 0.0
+fnr                   : 0.996
+tn                    : 250
+fp                    : 0
+fn                    : 249
+tp                    : 1
+
+BEST_RECALL
+threshold             : 0.9397731924057007
+accuracy              : 0.5
+precision             : 0.5
+recall                : 1.0
+specificity           : 0.0
+f1                    : 0.6666666666666666
+balanced_accuracy     : 0.5
+fpr                   : 1.0
+fnr                   : 0.0
+tn                    : 0
+fp                    : 250
+fn                    : 0
+tp                    : 250
+
+BEST_SPECIFICITY
+threshold             : 0.9973500204658509
+accuracy              : 0.502
+precision             : 1.0
+recall                : 0.004
+specificity           : 1.0
+f1                    : 0.00796812749003984
+balanced_accuracy     : 0.502
+fpr                   : 0.0
+fnr                   : 0.996
+tn                    : 250
+fp                    : 0
+fn                    : 249
+tp                    : 1
+
+RECOMMENDED VALIDATION CANDIDATE
+------------------------------------------------------------------------------
+threshold             : 0.9895205354785919
+accuracy              : 0.726
+precision             : 0.6816720257234726
+recall                : 0.848
+specificity           : 0.604
+f1                    : 0.7557932263814616
+balanced_accuracy     : 0.726
+fpr                   : 0.396
+fnr                   : 0.152
+tn                    : 151
+fp                    : 99
+fn                    : 38
+tp                    : 212
+
+HIGH-CONFIDENCE CANDIDATES
+------------------------------------------------------------------------------
+NONE
+
+SAFETY:
+Test data loaded: NO
+Test predictions: NO
+Final test threshold selected: NO
+
+The reported threshold is a VALIDATION-ONLY CANDIDATE.
+It must not be treated as the final test threshold.

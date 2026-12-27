@@ -1,0 +1,59 @@
+{
+  "project": "DeepGuard",
+  "title": "Real-Time Deepfake Detection for Secure Video Communication",
+  "phase": "Phase 2C — Application Cutover to Supabase PostgreSQL",
+  "cutover_timestamp": "2026-09-05T16:50:00Z",
+  "active_database": {
+    "platform": "Supabase PostgreSQL 17.6 (via Supavisor Transaction Pooler)",
+    "connection_status": "CONNECTED (SSL/TLS)",
+    "connection_pooler_mode": "Transaction Mode (Port 6543) with NullPool",
+    "total_live_rows": 1339,
+    "table_counts": {
+      "users": 54,
+      "videos": 86,
+      "detections": 455,
+      "detection_results": 474,
+      "evidence_frames": 12,
+      "incident_reports": 254,
+      "call_history": 4,
+      "reports": 0,
+      "system_logs": 0
+    }
+  },
+  "rollback_database": {
+    "engine": "MySQL 8.x / MariaDB",
+    "host": "localhost:3306",
+    "database": "deepguard",
+    "status": "AVAILABLE & UNTOUCHED (Zero Data Loss)",
+    "rollback_switch": "Set USE_MYSQL=1 in .env or environment"
+  },
+  "validation_results": {
+    "primary_key_validation": "PASS (0 duplicates, exact MIN/MAX preserved)",
+    "foreign_key_validation": "PASS (0 orphans across all relationships)",
+    "identity_sequences": "PASS (All 7 sequences verified and aligned)",
+    "model_registry": "PASS (advanced_attention_best @ 0.080, phase8c @ 0.034)",
+    "storage_configuration": "PASS (deepguard-evidence, deepguard-videos, deepguard-reports)",
+    "rls_configuration": "PASS (Row Level Security enabled on public tables)",
+    "compileall": "0 errors",
+    "pytest": "56 passed (100% pass rate)",
+    "smoke_tests_14_points": {
+      "1_real_image_analysis": "PASS",
+      "2_deepfake_image_analysis": "PASS",
+      "3_real_video_upload": "PASS",
+      "4_deepfake_video_upload": "PASS",
+      "5_webcam_analysis": "PASS",
+      "6_multi_person_analysis": "PASS",
+      "7_temporal_analysis": "PASS",
+      "8_evidence_retrieval": "PASS",
+      "9_risk_assessment": "PASS",
+      "10_security_alert": "PASS",
+      "11_incident_creation": "PASS",
+      "12_dashboard_history_retrieval": "PASS",
+      "13_video_call_start_end": "PASS",
+      "14_authentication": "PASS"
+    }
+  },
+  "binary_file_status": "LOCAL STORAGE PRESERVED (Not deleted, not moved)",
+  "application_cutover": true,
+  "ready_for_production": true
+}

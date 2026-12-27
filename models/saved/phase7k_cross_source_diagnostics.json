@@ -1,0 +1,336 @@
+{
+    "phase": "7K",
+    "model": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase6j_best.keras",
+    "validation_directory": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation",
+    "phase7j_threshold": 0.785,
+    "validation_samples": 500,
+    "validation_real": 250,
+    "validation_fake": 250,
+    "sources": [
+        "866",
+        "866_878",
+        "878",
+        "878_866"
+    ],
+    "global": {
+        "roc_auc": 0.787744,
+        "average_precision": 0.7876928382607173,
+        "real_mean": 0.7897518501281738,
+        "fake_mean": 0.8627852351665497,
+        "separation": 0.07303338503837586
+    },
+    "source_results": {
+        "866": {
+            "samples": 102,
+            "real": {
+                "mean": 0.8537228721029618,
+                "median": 0.8667286038398743,
+                "std": 0.045928293483957924,
+                "min": 0.6997096538543701,
+                "max": 0.9200245141983032,
+                "percentiles": {
+                    "p01": 0.7197879064083099,
+                    "p05": 0.7505096912384033,
+                    "p10": 0.8014478862285614,
+                    "p25": 0.8298954665660858,
+                    "p50": 0.8667286038398743,
+                    "p75": 0.8870058655738831,
+                    "p90": 0.8992665112018585,
+                    "p95": 0.9059916049242019,
+                    "p99": 0.9135957902669907
+                }
+            },
+            "fake": null,
+            "overall": {
+                "mean": 0.8537228721029618,
+                "median": 0.8667286038398743,
+                "std": 0.045928293483957924,
+                "min": 0.6997096538543701,
+                "max": 0.9200245141983032,
+                "percentiles": {
+                    "p01": 0.7197879064083099,
+                    "p05": 0.7505096912384033,
+                    "p10": 0.8014478862285614,
+                    "p25": 0.8298954665660858,
+                    "p50": 0.8667286038398743,
+                    "p75": 0.8870058655738831,
+                    "p90": 0.8992665112018585,
+                    "p95": 0.9059916049242019,
+                    "p99": 0.9135957902669907
+                }
+            },
+            "separation": null,
+            "roc_auc": null,
+            "average_precision": null
+        },
+        "866_878": {
+            "samples": 102,
+            "real": null,
+            "fake": {
+                "mean": 0.9117319946195565,
+                "median": 0.9124018549919128,
+                "std": 0.014962517664025109,
+                "min": 0.8586276769638062,
+                "max": 0.9430946111679077,
+                "percentiles": {
+                    "p01": 0.8594130420684815,
+                    "p05": 0.884647685289383,
+                    "p10": 0.8941487371921539,
+                    "p25": 0.9051960706710815,
+                    "p50": 0.9124018549919128,
+                    "p75": 0.9208414554595947,
+                    "p90": 0.9287351846694947,
+                    "p95": 0.9327665358781815,
+                    "p99": 0.9371698957681656
+                }
+            },
+            "overall": {
+                "mean": 0.9117319946195565,
+                "median": 0.9124018549919128,
+                "std": 0.014962517664025109,
+                "min": 0.8586276769638062,
+                "max": 0.9430946111679077,
+                "percentiles": {
+                    "p01": 0.8594130420684815,
+                    "p05": 0.884647685289383,
+                    "p10": 0.8941487371921539,
+                    "p25": 0.9051960706710815,
+                    "p50": 0.9124018549919128,
+                    "p75": 0.9208414554595947,
+                    "p90": 0.9287351846694947,
+                    "p95": 0.9327665358781815,
+                    "p99": 0.9371698957681656
+                }
+            },
+            "separation": null,
+            "roc_auc": null,
+            "average_precision": null
+        },
+        "878": {
+            "samples": 148,
+            "real": {
+                "mean": 0.7456637133617658,
+                "median": 0.7476903796195984,
+                "std": 0.05151513134920004,
+                "min": 0.6237623691558838,
+                "max": 0.900587797164917,
+                "percentiles": {
+                    "p01": 0.631793259382248,
+                    "p05": 0.6585745185613632,
+                    "p10": 0.6726031184196473,
+                    "p25": 0.7177708595991135,
+                    "p50": 0.7476903796195984,
+                    "p75": 0.776662290096283,
+                    "p90": 0.8025168895721435,
+                    "p95": 0.8309264123439789,
+                    "p99": 0.8760365599393845
+                }
+            },
+            "fake": null,
+            "overall": {
+                "mean": 0.7456637133617658,
+                "median": 0.7476903796195984,
+                "std": 0.05151513134920004,
+                "min": 0.6237623691558838,
+                "max": 0.900587797164917,
+                "percentiles": {
+                    "p01": 0.631793259382248,
+                    "p05": 0.6585745185613632,
+                    "p10": 0.6726031184196473,
+                    "p25": 0.7177708595991135,
+                    "p50": 0.7476903796195984,
+                    "p75": 0.776662290096283,
+                    "p90": 0.8025168895721435,
+                    "p95": 0.8309264123439789,
+                    "p99": 0.8760365599393845
+                }
+            },
+            "separation": null,
+            "roc_auc": null,
+            "average_precision": null
+        },
+        "878_866": {
+            "samples": 148,
+            "real": null,
+            "fake": {
+                "mean": 0.8290516577056937,
+                "median": 0.8321431577205658,
+                "std": 0.033902549012571795,
+                "min": 0.6959362030029297,
+                "max": 0.8984931111335754,
+                "percentiles": {
+                    "p01": 0.735307942032814,
+                    "p05": 0.7721837908029556,
+                    "p10": 0.7825839042663574,
+                    "p25": 0.811390608549118,
+                    "p50": 0.8321431577205658,
+                    "p75": 0.8537380546331406,
+                    "p90": 0.866490787267685,
+                    "p95": 0.8773054897785187,
+                    "p99": 0.8864414763450622
+                }
+            },
+            "overall": {
+                "mean": 0.8290516577056937,
+                "median": 0.8321431577205658,
+                "std": 0.033902549012571795,
+                "min": 0.6959362030029297,
+                "max": 0.8984931111335754,
+                "percentiles": {
+                    "p01": 0.735307942032814,
+                    "p05": 0.7721837908029556,
+                    "p10": 0.7825839042663574,
+                    "p25": 0.811390608549118,
+                    "p50": 0.8321431577205658,
+                    "p75": 0.8537380546331406,
+                    "p90": 0.866490787267685,
+                    "p95": 0.8773054897785187,
+                    "p99": 0.8864414763450622
+                }
+            },
+            "separation": null,
+            "roc_auc": null,
+            "average_precision": null
+        }
+    },
+    "threshold_analysis": {
+        "0.75": [
+            {
+                "source": "866",
+                "real_predicted_fake_rate": 0.9509803921568627,
+                "fake_predicted_fake_rate": null
+            },
+            {
+                "source": "866_878",
+                "real_predicted_fake_rate": null,
+                "fake_predicted_fake_rate": 1.0
+            },
+            {
+                "source": "878",
+                "real_predicted_fake_rate": 0.4594594594594595,
+                "fake_predicted_fake_rate": null
+            },
+            {
+                "source": "878_866",
+                "real_predicted_fake_rate": null,
+                "fake_predicted_fake_rate": 0.972972972972973
+            }
+        ],
+        "0.78": [
+            {
+                "source": "866",
+                "real_predicted_fake_rate": 0.9117647058823529,
+                "fake_predicted_fake_rate": null
+            },
+            {
+                "source": "866_878",
+                "real_predicted_fake_rate": null,
+                "fake_predicted_fake_rate": 1.0
+            },
+            {
+                "source": "878",
+                "real_predicted_fake_rate": 0.22972972972972974,
+                "fake_predicted_fake_rate": null
+            },
+            {
+                "source": "878_866",
+                "real_predicted_fake_rate": null,
+                "fake_predicted_fake_rate": 0.9121621621621622
+            }
+        ],
+        "0.785": [
+            {
+                "source": "866",
+                "real_predicted_fake_rate": 0.9019607843137255,
+                "fake_predicted_fake_rate": null
+            },
+            {
+                "source": "866_878",
+                "real_predicted_fake_rate": null,
+                "fake_predicted_fake_rate": 1.0
+            },
+            {
+                "source": "878",
+                "real_predicted_fake_rate": 0.17567567567567569,
+                "fake_predicted_fake_rate": null
+            },
+            {
+                "source": "878_866",
+                "real_predicted_fake_rate": null,
+                "fake_predicted_fake_rate": 0.8851351351351351
+            }
+        ],
+        "0.815": [
+            {
+                "source": "866",
+                "real_predicted_fake_rate": 0.8529411764705882,
+                "fake_predicted_fake_rate": null
+            },
+            {
+                "source": "866_878",
+                "real_predicted_fake_rate": null,
+                "fake_predicted_fake_rate": 1.0
+            },
+            {
+                "source": "878",
+                "real_predicted_fake_rate": 0.08783783783783784,
+                "fake_predicted_fake_rate": null
+            },
+            {
+                "source": "878_866",
+                "real_predicted_fake_rate": null,
+                "fake_predicted_fake_rate": 0.7094594594594594
+            }
+        ]
+    },
+    "source_shift": {
+        "overall_source_mean_std": 0.059696508648354366,
+        "real_source_mean_std": 0.05402957937059799,
+        "fake_source_mean_std": 0.04134016845693139,
+        "source_gaps": {
+            "866": null,
+            "866_878": null,
+            "878": null,
+            "878_866": null
+        },
+        "gap_mean": null,
+        "gap_std": null,
+        "gap_min": null,
+        "gap_max": null
+    },
+    "overlap_analysis": {
+        "866": null,
+        "866_878": null,
+        "878": null,
+        "878_866": null
+    },
+    "source_ordering": [
+        {
+            "source": "878",
+            "mean": 0.7456637133617658
+        },
+        {
+            "source": "878_866",
+            "mean": 0.8290516577056937
+        },
+        {
+            "source": "866",
+            "mean": 0.8537228721029618
+        },
+        {
+            "source": "866_878",
+            "mean": 0.9117319946195565
+        }
+    ],
+    "domain_shift_indicators": [
+        "HIGH_OVERALL_SOURCE_PROBABILITY_SHIFT",
+        "HIGH_REAL_SOURCE_SHIFT",
+        "HIGH_FAKE_SOURCE_SHIFT"
+    ],
+    "diagnosis": "STRONG_SOURCE_DOMAIN_SHIFT_DETECTED",
+    "test_data_used": false,
+    "test_threshold_selected": false,
+    "training_performed": false,
+    "weights_modified": false,
+    "dataset_modified": false
+}

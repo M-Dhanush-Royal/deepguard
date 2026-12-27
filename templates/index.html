@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+{% block title %}DeepGuard — Real-Time Deepfake Detection for Secure Video Communication{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}?t=1797460000">
+{% endblock %}
+
+{% block content %}
+<div class="lp-wrapper">
+
+    <!-- ============================================================
+         SECTION 1 — HERO
+         ============================================================ -->
+    <section class="lp-hero-container" id="sec-hero">
+        <div class="lp-hero-canvas-wrap">
+            <canvas id="lpHeroCanvas"></canvas>
+            <div class="lpHeroScanline" id="heroScanline"></div>
+        </div>
+
+        <div class="lp-hero-content">
+            <div class="lp-hero-logo-badge hero-seq hero-seq-1">
+                <span>DEEPGUARD // REAL-TIME DEEPFAKE DETECTION</span>
+            </div>
+
+            <h1 class="lp-hero-title-main hero-seq hero-seq-2" aria-label="DEEPGUARD">
+                <span class="lp-char" style="--c-idx: 0">D</span>
+                <span class="lp-char" style="--c-idx: 1">E</span>
+                <span class="lp-char" style="--c-idx: 2">E</span>
+                <span class="lp-char" style="--c-idx: 3">P</span>
+                <span class="lp-char" style="--c-idx: 4">G</span>
+                <span class="lp-char" style="--c-idx: 5">U</span>
+                <span class="lp-char" style="--c-idx: 6">A</span>
+                <span class="lp-char" style="--c-idx: 7">R</span>
+                <span class="lp-char" style="--c-idx: 8">D</span>
+            </h1>
+
+            <h2 class="lp-hero-title-sub hero-seq hero-seq-3">
+                <div class="lp-title-mask">
+                    <span class="lp-title-line line-1">REAL-TIME DEEPFAKE DETECTION</span>
+                </div>
+                <div class="lp-title-mask">
+                    <span class="lp-title-line line-2">FOR SECURE VIDEO COMMUNICATION</span>
+                </div>
+            </h2>
+
+            <p class="lp-hero-desc hero-seq hero-seq-4">
+                Detect face manipulation across live webcams, uploaded videos, and peer-to-peer WebRTC calls using
+                OpenCV YuNet face detection, an EfficientNetB0 + CBAM ffpp + v3 weighted log-odds ensemble,
+                3D FTCN temporal scoring, and automated security alerts.
+            </p>
+
+            <div class="lp-hero-telemetry-bar hero-seq hero-seq-5">
+                <div class="lp-telemetry-item" style="--t-idx: 0">
+                    <span class="lp-telemetry-indicator real"></span>
+                    <span>ENSEMBLE: <strong>FFPP + V3 (60/40 LOGIT)</strong></span>
+                </div>
+                <div class="lp-telemetry-item" style="--t-idx: 1">
+                    <span class="lp-telemetry-indicator real"></span>
+                    <span>DETECTOR: <strong>OPENCV YUNET ONNX</strong></span>
+                </div>
+                <div class="lp-telemetry-item" style="--t-idx: 2">
+                    <span class="lp-telemetry-indicator suspicious"></span>
+                    <span>TEMPORAL: <strong>FTCN R3D-18</strong></span>
+                </div>
+                <div class="lp-telemetry-item" style="--t-idx: 3">
+                    <span class="lp-telemetry-indicator real"></span>
+                    <span>OOD AUC: <strong>0.9654</strong></span>
+                </div>
+            </div>
+
+            <div class="lp-hero-actions hero-seq hero-seq-6">
+                <a href="{% if current_user.is_authenticated %}/dashboard{% else %}/login{% endif %}" class="lp-btn lp-btn-primary">
+                    <span>{% if current_user.is_authenticated %}OPEN DASHBOARD{% else %}ENTER DEEPGUARD{% endif %}</span>
+                    <span style="font-size: 16px;">→</span>
+                </a>
+                <a href="#pipeline" class="lp-btn lp-btn-secondary" id="heroExploreBtn">
+                    <span>VIEW PIPELINE</span>
+                    <span style="font-size: 14px;">↓</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2 — IMPLEMENTED DETECTION PIPELINE (6 STAGES)
+         ============================================================ -->
+    <section class="lp-section-full lp-scroll-sec" id="pipeline" data-section="pipeline">
+        <div class="lp-section">
+            <div class="lp-header-block sec-header">
+                <div class="lp-tag">
+                    <span class="lp-tag-dot"></span>
+                    <span>DETECTION ARCHITECTURE</span>
+                </div>
+                <h2 class="lp-title">Implemented Detection Pipeline</h2>
+                <p class="lp-subtitle">
+                    Six stages actually running across webcam frames, uploaded videos, and video call streams.
+                </p>
+            </div>
+
+            <div class="lp-pipeline-container" id="pipelineStepsWrap">
+                <div class="lp-pipeline-step" data-step="0">
+                    <div class="lp-step-num">01 / INPUT</div>
+                    <div class="lp-step-title">Video Input</div>
+                    <p class="lp-step-desc">Live webcam frames, uploaded MP4/AVI/MOV/MKV/WebM videos, or WebRTC peer frames.</p>
+                </div>
+
+                <div class="lp-pipeline-step" data-step="1">
+                    <div class="lp-step-num">02 / DETECT</div>
+                    <div class="lp-step-title">YuNet Face Detection</div>
+                    <p class="lp-step-desc">OpenCV YuNet ONNX with 0.15 margin padding and dominant-face filtering against background noise.</p>
+                </div>
+
+                <div class="lp-pipeline-step" data-step="2">
+                    <div class="lp-step-num">03 / TRACK</div>
+                    <div class="lp-step-title">Person Tracking</div>
+                    <p class="lp-step-desc">FaceTracker and PersonTracker assign persistent per-subject IDs via IoU matching.</p>
+                </div>
+
+                <div class="lp-pipeline-step" data-step="3">
+                    <div class="lp-step-num">04 / INFERENCE</div>
+                    <div class="lp-step-title">Ensemble &amp; FTCN</div>
+                    <p class="lp-step-desc">60/40 ffpp + v3 weighted log-odds EfficientNetB0 + CBAM ensemble paired with advisory 3D FTCN clip scoring on uploads.</p>
+                </div>
+
+                <div class="lp-pipeline-step" data-step="4">
+                    <div class="lp-step-num">05 / VERDICT</div>
+                    <div class="lp-step-title">Temporal &amp; Verdict</div>
+                    <p class="lp-step-desc">Sliding-window consistency with 3-tier REAL, SUSPICIOUS, and DEEPFAKE risk decisions.</p>
+                </div>
+
+                <div class="lp-pipeline-step" data-step="5">
+                    <div class="lp-step-num">06 / LOG &amp; ALERT</div>
+                    <div class="lp-step-title">Alerts &amp; Evidence</div>
+                    <p class="lp-step-desc">Web Audio buzzer, SocketIO call alerts, saved evidence frames, and SQL history/reports.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3 — BUILT MODULES (6 MODULES)
+         ============================================================ -->
+    <section class="lp-section lp-scroll-sec" id="features" data-section="features">
+        <div class="lp-header-block sec-header">
+            <div class="lp-tag">
+                <span class="lp-tag-dot"></span>
+                <span>BUILT MODULES</span>
+            </div>
+            <h2 class="lp-title">Core Application Modules</h2>
+            <p class="lp-subtitle">
+                Every module linked below is implemented, integrated, and covered by automated tests.
+            </p>
+        </div>
+
+        <div class="lp-features-grid">
+            <div class="lp-feature-card" style="--card-idx: 0">
+                <div class="lp-card-header">
+                    <span class="lp-card-index">MODULE // 01</span>
+                </div>
+                <h3 class="lp-card-title">Live Webcam Scanner</h3>
+                <p class="lp-card-desc">Continuous frame checks on /api/analyze-frame with 60/40 ffpp + v3 weighted log-odds ensemble inference, Stage 5 batched jitter checks, and rolling stabilization.</p>
+                <div class="lp-card-meta">
+                    <span>ROUTE</span>
+                    <span style="color:var(--lp-real);">/webcam</span>
+                </div>
+            </div>
+
+            <div class="lp-feature-card" style="--card-idx: 1">
+                <div class="lp-card-header">
+                    <span class="lp-card-index">MODULE // 02</span>
+                </div>
+                <h3 class="lp-card-title">Video Upload Forensics</h3>
+                <p class="lp-card-desc">Per-person video analysis via analyze_video_v2 with adaptive frame sampling, dominant-face filtering, FTCN 3D advisory scores, and annotated evidence capture.</p>
+                <div class="lp-card-meta">
+                    <span>ROUTE</span>
+                    <span style="color:var(--lp-real);">/upload</span>
+                </div>
+            </div>
+
+            <div class="lp-feature-card" style="--card-idx: 2">
+                <div class="lp-card-header">
+                    <span class="lp-card-index">MODULE // 03</span>
+                </div>
+                <h3 class="lp-card-title">Real-Time Video Calls</h3>
+                <p class="lp-card-desc">WebRTC rooms with SocketIO signaling, isolated per-peer face and temporal trackers, call history logging, and instant security_alert notifications.</p>
+                <div class="lp-card-meta">
+                    <span>ROUTE</span>
+                    <span style="color:var(--lp-real);">/videocall</span>
+                </div>
+            </div>
+
+            <div class="lp-feature-card" style="--card-idx: 3">
+                <div class="lp-card-header">
+                    <span class="lp-card-index">MODULE // 04</span>
+                </div>
+                <h3 class="lp-card-title">Alerts &amp; Audible Buzzer</h3>
+                <p class="lp-card-desc">Synthesized Web Audio API warning tones (DeepGuardBuzzer) with navbar mute controls triggered alongside HIGH and DEEPFAKE risk verdicts.</p>
+                <div class="lp-card-meta">
+                    <span>AUDIO</span>
+                    <span style="color:var(--lp-suspicious);">WEB AUDIO API</span>
+                </div>
+            </div>
+
+            <div class="lp-feature-card" style="--card-idx: 4">
+                <div class="lp-card-header">
+                    <span class="lp-card-index">MODULE // 05</span>
+                </div>
+                <h3 class="lp-card-title">History, Reports &amp; Exports</h3>
+                <p class="lp-card-desc">Dashboard metrics, searchable detection ledger, formal incident reports with evidence frame inspection, and CSV export.</p>
+                <div class="lp-card-meta">
+                    <span>ROUTES</span>
+                    <span style="color:var(--lp-text-white);">/dashboard • /history • /reports</span>
+                </div>
+            </div>
+
+            <div class="lp-feature-card" style="--card-idx: 5">
+                <div class="lp-card-header">
+                    <span class="lp-card-index">MODULE // 06</span>
+                </div>
+                <h3 class="lp-card-title">Auth &amp; Resilient Database</h3>
+                <p class="lp-card-desc">Email/password auth with rate limiting and brute-force lockout, Google OAuth support, PostgreSQL primary support, and automatic SQLite fallback.</p>
+                <div class="lp-card-meta">
+                    <span>ROUTES</span>
+                    <span style="color:var(--lp-text-white);">/login • /register • /profile</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 4 — MEASURED EVALUATION RESULTS
+         ============================================================ -->
+    <section class="lp-section-full lp-scroll-sec" id="results" data-section="results">
+        <div class="lp-section">
+            <div class="lp-header-block sec-header">
+                <div class="lp-tag">
+                    <span class="lp-tag-dot"></span>
+                    <span>EVALUATED METRICS</span>
+                </div>
+                <h2 class="lp-title">Verified Model &amp; Test Results</h2>
+                <p class="lp-subtitle">
+                    Measured directly on identity-isolated datasets, baseline video clips, and automated suites using the active ffpp + v3 (60/40 log-odds) ensemble.
+                </p>
+            </div>
+
+            <div class="lp-results-grid">
+                <div class="lp-feature-card" style="--card-idx: 0">
+                    <div class="lp-card-header">
+                        <span class="lp-card-index">OOD TEST // 736 FRAMES (46 VIDS)</span>
+                    </div>
+                    <h3 class="lp-card-title" style="font-size: 28px; color: var(--lp-real);">0.9654 AUC</h3>
+                    <p class="lp-card-desc">vs 0.6843 orig baseline. False DEEPFAKE on real: 2.45%; false REAL on fake: 2.45%.</p>
+                </div>
+
+                <div class="lp-feature-card" style="--card-idx: 1">
+                    <div class="lp-card-header">
+                        <span class="lp-card-index">WEBCAM-SIM // 46 OOD VIDEOS</span>
+                    </div>
+                    <h3 class="lp-card-title" style="font-size: 28px; color: var(--lp-real);">0.9388 AUC</h3>
+                    <p class="lp-card-desc">89.1% video accuracy @fake&ge;0.55; real frame false DEEPFAKE cut from 20.4% to 10.9%.</p>
+                </div>
+
+                <div class="lp-feature-card" style="--card-idx: 2">
+                    <div class="lp-card-header">
+                        <span class="lp-card-index">UPLOAD &amp; RAW // 11 CLIPS</span>
+                    </div>
+                    <h3 class="lp-card-title" style="font-size: 28px; color: var(--lp-text-white);">11/11 Pass</h3>
+                    <p class="lp-card-desc">6/6 real clips verified REAL and 5/5 baseline deepfake swaps flagged DEEPFAKE (19/20 raw total; 8/8 protected).</p>
+                </div>
+
+                <div class="lp-feature-card" style="--card-idx: 3">
+                    <div class="lp-card-header">
+                        <span class="lp-card-index">AUTOMATED VERIFICATION</span>
+                    </div>
+                    <h3 class="lp-card-title" style="font-size: 28px; color: var(--lp-text-white);">98 Passed</h3>
+                    <p class="lp-card-desc">pytest (98 passed), webcam suite (12/12 PASS, 30/30 continuous), manifest (26/26 valid).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/landing.js') }}?t=1797460000"></script>
+{% endblock %}

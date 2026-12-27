@@ -1,0 +1,242 @@
+{
+  "benchmark_timestamp": "2026-09-05 14:06:50",
+  "hardware_environment": {
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13450HX (10 Cores, 16 Threads)",
+    "ram": "16 GB DDR5 (15.69 GB visible)",
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU / Intel UHD Graphics",
+    "os": "Microsoft Windows 11 Home 64-bit",
+    "python": "3.10.11"
+  },
+  "model_metadata": {
+    "model_path": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase8c_source_generalized_fixed_best.keras",
+    "architecture": "EfficientNetB0_DeepfakeDetector_Phase8C",
+    "frozen_threshold": 0.034,
+    "model_sha256": "B790CB138B9217B0BDC2FAFD613D86333DA0F0A2F7CE59F985E4A34DEFCE7BF6"
+  },
+  "benchmarks": [
+    {
+      "test_name": "LIVE_PHYSICAL_WEBCAM",
+      "source": "physical_webcam_0",
+      "duration_seconds": 4.0,
+      "frames_captured": 60,
+      "frames_analyzed": 0,
+      "average_processing_fps": 14.99,
+      "min_fps": 0.48,
+      "max_fps": 48.15,
+      "faces_detected": 0,
+      "max_simultaneous_faces": 0,
+      "real_count": 0,
+      "suspicious_count": 0,
+      "deepfake_count": 0,
+      "no_face_count": 60,
+      "risk_distribution": {
+        "LOW": 0,
+        "MEDIUM": 0,
+        "HIGH": 0,
+        "CRITICAL": 0
+      },
+      "alerts": 0,
+      "evidence_events": 0,
+      "notes": "Physical camera live session executed successfully across 60 frames."
+    },
+    {
+      "test_name": "REAL_VIDEO_183",
+      "source": "183.mp4",
+      "ground_truth": "REAL",
+      "resolution": "1280x720",
+      "source_fps": 30.0,
+      "video_duration_seconds": 13.0,
+      "total_video_frames": 390,
+      "sampled_frames_analyzed": 39,
+      "analysis_wall_time_seconds": 8.0,
+      "system_processing_rate": 4.88,
+      "faces_detected": 40,
+      "max_simultaneous_faces": 2,
+      "real_count": 0,
+      "suspicious_count": 21,
+      "deepfake_count": 18,
+      "risk_distribution": {
+        "LOW": 21,
+        "MEDIUM": 18,
+        "HIGH": 0,
+        "CRITICAL": 0
+      },
+      "alerts": 39,
+      "evidence_events": 39,
+      "final_verdict": "DEEPFAKE",
+      "mean_risk_score": 0.2035,
+      "notes": "Processed 39 frames in 8.00s (Processing rate: 4.88 fps)."
+    },
+    {
+      "test_name": "REAL_VIDEO_253",
+      "source": "253.mp4",
+      "ground_truth": "REAL",
+      "resolution": "1280x720",
+      "source_fps": 30.0,
+      "video_duration_seconds": 16.7,
+      "total_video_frames": 501,
+      "sampled_frames_analyzed": 51,
+      "analysis_wall_time_seconds": 6.93,
+      "system_processing_rate": 7.36,
+      "faces_detected": 51,
+      "max_simultaneous_faces": 1,
+      "real_count": 12,
+      "suspicious_count": 39,
+      "deepfake_count": 0,
+      "risk_distribution": {
+        "LOW": 51,
+        "MEDIUM": 0,
+        "HIGH": 0,
+        "CRITICAL": 0
+      },
+      "alerts": 39,
+      "evidence_events": 39,
+      "final_verdict": "SUSPICIOUS",
+      "mean_risk_score": 0.076,
+      "notes": "Processed 51 frames in 6.93s (Processing rate: 7.36 fps)."
+    },
+    {
+      "test_name": "DEEPFAKE_VIDEO_253_183",
+      "source": "253_183.mp4",
+      "ground_truth": "DEEPFAKE",
+      "resolution": "1280x720",
+      "source_fps": 30.0,
+      "video_duration_seconds": 16.7,
+      "total_video_frames": 501,
+      "sampled_frames_analyzed": 51,
+      "analysis_wall_time_seconds": 6.89,
+      "system_processing_rate": 7.4,
+      "faces_detected": 51,
+      "max_simultaneous_faces": 1,
+      "real_count": 0,
+      "suspicious_count": 0,
+      "deepfake_count": 51,
+      "risk_distribution": {
+        "LOW": 0,
+        "MEDIUM": 0,
+        "HIGH": 51,
+        "CRITICAL": 0
+      },
+      "alerts": 51,
+      "evidence_events": 51,
+      "final_verdict": "DEEPFAKE",
+      "mean_risk_score": 0.5251,
+      "notes": "Processed 51 frames in 6.89s (Processing rate: 7.4 fps)."
+    },
+    {
+      "test_name": "DEEPFAKE_VIDEO_183_253",
+      "source": "183_253.mp4",
+      "ground_truth": "DEEPFAKE",
+      "resolution": "1280x720",
+      "source_fps": 30.0,
+      "video_duration_seconds": 13.0,
+      "total_video_frames": 390,
+      "sampled_frames_analyzed": 39,
+      "analysis_wall_time_seconds": 6.45,
+      "system_processing_rate": 6.05,
+      "faces_detected": 35,
+      "max_simultaneous_faces": 1,
+      "real_count": 0,
+      "suspicious_count": 25,
+      "deepfake_count": 10,
+      "risk_distribution": {
+        "LOW": 25,
+        "MEDIUM": 10,
+        "HIGH": 0,
+        "CRITICAL": 0
+      },
+      "alerts": 35,
+      "evidence_events": 35,
+      "final_verdict": "DEEPFAKE",
+      "mean_risk_score": 0.169,
+      "notes": "Processed 39 frames in 6.45s (Processing rate: 6.05 fps)."
+    }
+  ],
+  "multi_person_validation": [
+    {
+      "test_name": "ZERO_PERSON_FRAME",
+      "faces_detected": 0,
+      "verdict": "NO_FACE",
+      "notes": "Verified that zero-face frames return NO_FACE status without fabricating synthetic face cards."
+    },
+    {
+      "test_name": "MULTI_PERSON_FRAME",
+      "faces_detected": 2,
+      "tracked_persons": 2,
+      "person_ids": [
+        0,
+        1
+      ],
+      "person_verdicts": [
+        "DEEPFAKE",
+        "DEEPFAKE"
+      ],
+      "notes": "Detected 2 simultaneous faces; tracked as separate person IDs [0, 1]."
+    }
+  ],
+  "latency_summary_ms": {
+    "frame_capture_ms": {
+      "mean": 15.34,
+      "median": 11.32,
+      "min": 0.65,
+      "max": 279.2,
+      "std": 34.95
+    },
+    "face_detection_ms": {
+      "mean": 49.37,
+      "median": 37.54,
+      "min": 16.36,
+      "max": 1787.94,
+      "std": 114.33
+    },
+    "face_preprocessing_ms": {
+      "mean": 0.96,
+      "median": 0.95,
+      "min": 0.29,
+      "max": 2.88,
+      "std": 0.23
+    },
+    "model_inference_ms": {
+      "mean": 71.05,
+      "median": 64.7,
+      "min": 61.26,
+      "max": 1074.54,
+      "std": 75.69
+    },
+    "face_tracking_ms": {
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "std": 0.0
+    },
+    "temporal_aggregation_ms": {
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "std": 0.0
+    },
+    "verdict_processing_ms": {
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "std": 0.0
+    },
+    "risk_assessment_ms": {
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "std": 0.0
+    },
+    "end_to_end_frame_ms": {
+      "mean": 66.72,
+      "median": 31.73,
+      "min": 20.77,
+      "max": 2067.16,
+      "std": 260.6
+    }
+  }
+}

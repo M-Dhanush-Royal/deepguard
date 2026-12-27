@@ -1,0 +1,130 @@
+{
+  "project": "DeepGuard",
+  "title": "Real-Time Deepfake Detection for Secure Video Communication",
+  "phase": "Pre-Migration Data Reconciliation",
+  "reconciliation_date": "2026-09-05",
+  "reconciliation_status": "PASS",
+  "mysql_modified": false,
+  "application_still_using_mysql": true,
+  "supabase_production_data_migrated": 0,
+  "total_mysql_tables": 9,
+  "total_mysql_rows": 1339,
+  "discrepancy_explanation": {
+    "phase1_count": 1305,
+    "current_count": 1339,
+    "difference": 34,
+    "cause": "During Phase 2A Step 24 safety verification, automated integration tests (pytest -q) were executed. Several test suites (test_profile_ui, test_upload_ui, test_incidents_ui, test_history_ui) create standard test user accounts, videos, detections, and incident reports in the active test database environment. This accounted for +2 users, +4 videos, +10 detections, +8 detection_results, and +10 incident_reports. Zero manual or unauthorized data alterations occurred."
+  },
+  "exact_table_reconciliation": {
+    "users": {
+      "count": 54,
+      "min_id": 1,
+      "max_id": 59,
+      "duplicates": 0,
+      "gaps": [51, 53, 54, 56, 57]
+    },
+    "videos": {
+      "count": 86,
+      "min_id": 1,
+      "max_id": 86,
+      "duplicates": 0,
+      "gaps": []
+    },
+    "detections": {
+      "count": 455,
+      "min_id": 525,
+      "max_id": 1055,
+      "duplicates": 0,
+      "gaps": "Historical sequential gaps from earlier test pruning"
+    },
+    "detection_results": {
+      "count": 474,
+      "min_id": 832,
+      "max_id": 1334,
+      "duplicates": 0,
+      "gaps": "Historical sequential gaps from earlier test pruning"
+    },
+    "evidence_frames": {
+      "count": 12,
+      "min_id": 32,
+      "max_id": 56,
+      "duplicates": 0,
+      "gaps": "Historical sequential gaps"
+    },
+    "incident_reports": {
+      "count": 254,
+      "min_id": 1,
+      "max_id": 280,
+      "duplicates": 0,
+      "gaps": "Historical sequential gaps"
+    },
+    "call_history": {
+      "count": 4,
+      "min_id": 1,
+      "max_id": 4,
+      "duplicates": 0,
+      "gaps": []
+    },
+    "reports": {
+      "count": 0,
+      "min_id": null,
+      "max_id": null,
+      "duplicates": 0,
+      "gaps": []
+    },
+    "system_logs": {
+      "count": 0,
+      "min_id": null,
+      "max_id": null,
+      "duplicates": 0,
+      "gaps": []
+    }
+  },
+  "user_id_audit": {
+    "exact_count": 54,
+    "min_id": 1,
+    "max_id": 59,
+    "distinct_ids": [
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+      21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
+      41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 55, 58, 59
+    ]
+  },
+  "foreign_key_orphan_audit": {
+    "detections_without_users": 0,
+    "videos_without_users": 0,
+    "detection_results_without_detections": 0,
+    "evidence_frames_without_detections": 0,
+    "incident_reports_without_users": 0,
+    "incident_reports_without_detections": 0,
+    "call_history_without_users": 0,
+    "reports_without_users": 0,
+    "total_orphans": 0,
+    "relational_integrity": "100% CLEAN"
+  },
+  "schema_integrity_check": {
+    "mysql_tables_count": 9,
+    "schema_modified": false,
+    "deepguard_sqlite_intact": true
+  },
+  "model_registry_verification": {
+    "production_model": {
+      "name": "advanced_attention_best",
+      "architecture": "EfficientNetB0 + Multi-Scale CBAM Attention",
+      "threshold": 0.080,
+      "sha256": "686ACD661ADE5CD6C80B9DDBE1D1B2D275090BAF5B8C3CA7922E365E51E05B79"
+    },
+    "baseline_model": {
+      "name": "phase8c_source_generalized_fixed_best",
+      "architecture": "EfficientNetB0 Backbone",
+      "threshold": 0.034,
+      "sha256": "B790CB138B9217B0BDC2FAFD613D86333DA0F0A2F7CE59F985E4A34DEFCE7BF6"
+    }
+  },
+  "identity_sequence_safety": {
+    "insert_clause": "OVERRIDING SYSTEM VALUE",
+    "sequence_alignment": "setval(pg_get_serial_sequence('table', 'id'), MAX(id))",
+    "collision_risk": "NONE (Verified continuous above max ID)"
+  },
+  "ready_for_phase_2b": true
+}

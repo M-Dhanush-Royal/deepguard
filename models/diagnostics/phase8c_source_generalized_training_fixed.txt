@@ -1,0 +1,15 @@
+PHASE 8C — SOURCE-GENERALIZED TRAINING — FIXED
+======================================================================
+
+Train records: 1068
+Validation records: 500
+Batch size: 32
+Physical duplication: NO
+Steps per epoch: 34
+
+ROC-AUC: 0.715088
+PR-AUC: 0.765332
+Accuracy: 0.500000
+
+NO TEST DATA USED.
+NO TEST THRESHOLD SELECTED.

@@ -1,0 +1,26 @@
+{
+  "description": "Permanently protected regression test set - never use for training or validation",
+  "version": "2.0",
+  "last_updated": "2026-10-06",
+  "eval_protocol": "Face crops from dataset/faces/real|fake/ (max 30 per video). REAL if mean_real_prob >= 0.080.",
+  "current_best": {"phase": "10D", "score": "8/8", "detector": "EnsembleDetector (orig10C + generalized)"},
+  "protected_identity_ids": [
+    "866", "878", "481", "469", "599", "585"
+  ],
+  "protected_video_filenames": [
+    "866.mp4", "878.mp4", "481.mp4", "599.mp4",
+    "866_878.mp4", "878_866.mp4", "481_469.mp4", "599_585.mp4"
+  ],
+  "videos": {
+    "866.mp4":     {"gt": "REAL", "phase_10b2": "DEEPFAKE", "phase_10d": "REAL", "note": "Was FP (identity overfit). Fixed by Phase 10C fine-tuning."},
+    "878.mp4":     {"gt": "REAL", "phase_10b2": "REAL",     "phase_10d": "REAL", "note": "Stable across all phases."},
+    "481.mp4":     {"gt": "REAL", "phase_10b2": "REAL",     "phase_10d": "REAL", "note": "Stable. p_orig very high (>0.99)."},
+    "599.mp4":     {"gt": "REAL", "phase_10b2": "REAL",     "phase_10d": "REAL", "note": "Stable."},
+    "866_878.mp4": {"gt": "FAKE", "phase_10b2": "DEEPFAKE", "phase_10d": "DEEPFAKE", "note": "Same-subject swap. Strong fake signal (fp~0.986)."},
+    "878_866.mp4": {"gt": "FAKE", "phase_10b2": "DEEPFAKE", "phase_10d": "DEEPFAKE", "note": "Same-subject swap. Strong fake signal (fp~0.995)."},
+    "481_469.mp4": {"gt": "FAKE", "phase_10b2": "DEEPFAKE", "phase_10d": "DEEPFAKE", "note": "Stable. fp~0.997."},
+    "599_585.mp4": {"gt": "FAKE", "phase_10b2": "DEEPFAKE", "phase_10d": "DEEPFAKE",
+                    "near_miss": true,
+                    "note": "NEAR-MISS: orig10C mean_real=0.087 (threshold=0.08). Single-model barely passes as REAL. Ensemble frame-level voting correctly gives DEEPFAKE. Monitor closely in future retrains."}
+  }
+}

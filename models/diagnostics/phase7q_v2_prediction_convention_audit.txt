@@ -1,0 +1,273 @@
+
+==============================================================================
+PHASE 7Q v2 — PREDICTION CONVENTION / PREPROCESSING AUDIT
+==============================================================================
+Purpose:
+Determine why previous validation diagnostics reported different ROC-AUC values for the same Phase 7P model.
+
+This audit tests:
+1. Original model output as REAL probability
+2. Inverted model output as REAL probability
+3. Exact validation labels
+4. Model preprocessing / input expectations
+5. Source-wise probability behavior
+
+NO TRAINING
+NO MODEL WEIGHT MODIFICATION
+NO DATASET MODIFICATION
+NO TEST DATA
+NO TEST THRESHOLD
+
+==============================================================================
+CHECKING PATHS
+==============================================================================
+Project           : FOUND -> D:\royal\my projects\realtimedeepfake
+Dataset           : FOUND -> D:\royal\my projects\realtimedeepfake\dataset\split_v2
+Train             : FOUND -> D:\royal\my projects\realtimedeepfake\dataset\split_v2\train
+Validation        : FOUND -> D:\royal\my projects\realtimedeepfake\dataset\split_v2\validation
+Test              : FOUND -> D:\royal\my projects\realtimedeepfake\dataset\split_v2\test
+Model             : FOUND -> D:\royal\my projects\realtimedeepfake\models\saved\deepfake_efficientnetb0_phase7p_best.keras
+
+==============================================================================
+TEST DATA SAFETY CHECK
+==============================================================================
+Test images detected : 356
+Test data loaded     : NO
+Test predictions     : NO
+Test labels used     : NO
+
+==============================================================================
+LOADING VALIDATION RECORDS
+==============================================================================
+Validation records: 500
+
+==============================================================================
+VALIDATION LABEL AUDIT
+==============================================================================
+FAKE = 0 : 250
+REAL = 1 : 250
+
+CONFIRMED LABEL CONVENTION:
+0 = FAKE
+1 = REAL
+
+==============================================================================
+VALIDATION SOURCE AUDIT
+==============================================================================
+866             N=102 REAL=102 FAKE=  0
+866_878         N=102 REAL=  0 FAKE=102
+878             N=148 REAL=148 FAKE=  0
+878_866         N=148 REAL=  0 FAKE=148
+
+Validation source identities VERIFIED.
+
+==============================================================================
+BUILDING VALIDATION DATASET
+==============================================================================
+Validation tensor shape: (500, 224, 224, 3)
+Validation labels: (500,)
+Validation REAL: 250
+Validation FAKE: 250
+
+==============================================================================
+LOADING PHASE 7P BEST MODEL
+==============================================================================
+Model: D:\royal\my projects\realtimedeepfake\models\saved\deepfake_efficientnetb0_phase7p_best.keras
+Model loaded successfully.
+Parameters: 4213668
+
+==============================================================================
+MODEL OUTPUT INSPECTION
+==============================================================================
+Model name       : EfficientNetB0_DeepfakeDetector_Phase7P
+Input shape      : (None, 224, 224, 3)
+Output shape     : (None, 1)
+Parameters       : 4213668
+
+FINAL LAYERS
+------------------------------------------------------------------------------
+block7a_project_conv               (None, 7, 7, 320)             Conv2D
+block7a_project_bn                 (None, 7, 7, 320)             BatchNormalization
+top_conv                           (None, 7, 7, 1280)            Conv2D
+top_bn                             (None, 7, 7, 1280)            BatchNormalization
+top_activation                     (None, 7, 7, 1280)            Activation
+global_average_pooling2d           (None, 1280)                  GlobalAveragePooling2D
+dropout                            (None, 1280)                  Dropout
+representation                     (None, 128)                   Dense
+dropout_1                          (None, 128)                   Dropout
+deepfake_probability               (None, 1)                     Dense
+
+Final activation : sigmoid
+
+Model output tensor : <KerasTensor shape=(None, 1), dtype=float32, sparse=False, ragged=False, name=keras_tensor_508>
+
+==============================================================================
+MODEL PREPROCESSING / INPUT EXPECTATION
+==============================================================================
+Checking model layers for preprocessing operations.
+Detected preprocessing-related layers:
+  rescaling                           Rescaling
+  normalization                       Normalization
+  rescaling_1                         Rescaling
+  stem_bn                             BatchNormalization
+  block1a_bn                          BatchNormalization
+  block1a_project_bn                  BatchNormalization
+  block2a_expand_bn                   BatchNormalization
+  block2a_bn                          BatchNormalization
+  block2a_project_bn                  BatchNormalization
+  block2b_expand_bn                   BatchNormalization
+  block2b_bn                          BatchNormalization
+  block2b_project_bn                  BatchNormalization
+  block3a_expand_bn                   BatchNormalization
+  block3a_bn                          BatchNormalization
+  block3a_project_bn                  BatchNormalization
+  block3b_expand_bn                   BatchNormalization
+  block3b_bn                          BatchNormalization
+  block3b_project_bn                  BatchNormalization
+  block4a_expand_bn                   BatchNormalization
+  block4a_bn                          BatchNormalization
+  block4a_project_bn                  BatchNormalization
+  block4b_expand_bn                   BatchNormalization
+  block4b_bn                          BatchNormalization
+  block4b_project_bn                  BatchNormalization
+  block4c_expand_bn                   BatchNormalization
+  block4c_bn                          BatchNormalization
+  block4c_project_bn                  BatchNormalization
+  block5a_expand_bn                   BatchNormalization
+  block5a_bn                          BatchNormalization
+  block5a_project_bn                  BatchNormalization
+  block5b_expand_bn                   BatchNormalization
+  block5b_bn                          BatchNormalization
+  block5b_project_bn                  BatchNormalization
+  block5c_expand_bn                   BatchNormalization
+  block5c_bn                          BatchNormalization
+  block5c_project_bn                  BatchNormalization
+  block6a_expand_bn                   BatchNormalization
+  block6a_bn                          BatchNormalization
+  block6a_project_bn                  BatchNormalization
+  block6b_expand_bn                   BatchNormalization
+  block6b_bn                          BatchNormalization
+  block6b_project_bn                  BatchNormalization
+  block6c_expand_bn                   BatchNormalization
+  block6c_bn                          BatchNormalization
+  block6c_project_bn                  BatchNormalization
+  block6d_expand_bn                   BatchNormalization
+  block6d_bn                          BatchNormalization
+  block6d_project_bn                  BatchNormalization
+  block7a_expand_bn                   BatchNormalization
+  block7a_bn                          BatchNormalization
+  block7a_project_bn                  BatchNormalization
+  top_bn                              BatchNormalization
+
+Input images are supplied as float32 RGB pixel values in the 0-255 range.
+No external /255 scaling is applied.
+
+==============================================================================
+GENERATING VALIDATION PREDICTIONS
+==============================================================================
+Predictions generated: 500
+Raw prediction minimum: 0.002153958892
+Raw prediction maximum: 0.048508722335
+Raw prediction mean: 0.010276798159
+Raw prediction median: 0.008604557253
+
+==============================================================================
+PREDICTION CONVENTION ANALYSIS
+==============================================================================
+
+CONVENTION A — MODEL OUTPUT = REAL PROBABILITY
+ROC-AUC       : 0.210368
+PR-AUC        : 0.350205
+Accuracy      : 0.500000
+Precision     : 0.000000
+Recall        : 0.000000
+Specificity   : 1.000000
+F1            : 0.000000
+
+CONVENTION B — MODEL OUTPUT = FAKE PROBABILITY
+Using 1 - model_output as REAL probability.
+ROC-AUC       : 0.789632
+PR-AUC        : 0.756504
+Accuracy      : 0.500000
+Precision     : 0.500000
+Recall        : 1.000000
+Specificity   : 0.000000
+F1            : 0.666667
+
+==============================================================================
+CLASS-WISE PROBABILITY ANALYSIS
+==============================================================================
+RAW MODEL OUTPUT
+REAL mean   : 0.007322049234
+FAKE mean   : 0.013231544755
+REAL median : 0.006681733765
+FAKE median : 0.011617131531
+REAL min    : 0.002153958892
+REAL max    : 0.048508722335
+FAKE min    : 0.002367274603
+FAKE max    : 0.033933006227
+REAL - FAKE raw gap: -0.005909495521
+
+INVERTED MODEL OUTPUT
+REAL mean   : 0.992677986622
+FAKE mean   : 0.986768424511
+REAL median : 0.993318319321
+FAKE median : 0.988382875919
+REAL - FAKE inverted gap: 0.005909562111
+
+==============================================================================
+SOURCE-WISE PROBABILITY ANALYSIS
+==============================================================================
+SOURCE              N        REAL μ        FAKE μ          MEAN           MIN           MAX
+------------------------------------------------------------------------------
+866               1020.005749748038201064          None      0.005750      0.002154      0.048509
+866_878           102          None0.00883928011399785      0.008839      0.003073      0.015781
+878               1480.008405662170057563          None      0.008406      0.003375      0.019480
+878_866           148          None0.016258647906077974      0.016259      0.002367      0.033933
+
+==============================================================================
+SOURCE PROBABILITY SHIFT
+==============================================================================
+Source mean std   : 0.003904648613
+Source mean range : 0.010508899868
+
+==============================================================================
+COMPARISON WITH PREVIOUS REPORTED VALUES
+==============================================================================
+Current A ROC-AUC (raw = REAL): 0.210368
+Current B ROC-AUC (1-raw = REAL): 0.789632
+
+Phase 7P v2 validation diagnostic         reported=0.787792 | diff(raw)=0.577424 | diff(inverted)=0.001840
+Phase 7Q validation calibration           reported=0.210368 | diff(raw)=0.000000 | diff(inverted)=0.579264
+
+==============================================================================
+AUTOMATIC DIAGNOSIS
+==============================================================================
+Raw-output ROC-AUC      : 0.210368
+Inverted-output ROC-AUC : 0.789632
+Raw REAL-FAKE gap       : -0.005909
+Inverted REAL-FAKE gap  : 0.005910
+
+DIAGNOSIS:
+The inverted model output is more consistent with the confirmed label convention 0=FAKE, 1=REAL.
+Interpretation: raw model output behaves more like FAKE probability.
+
+REAL/FAKE probability separation is very small.
+
+==============================================================================
+PHASE 7Q v2 — FINAL AUDIT SUMMARY
+==============================================================================
+Selected prediction convention: RAW_OUTPUT_IS_FAKE_PROBABILITY
+
+Raw-output ROC-AUC: 0.210368
+Inverted-output ROC-AUC: 0.789632
+
+NO TRAINING.
+NO MODEL WEIGHT MODIFICATION.
+NO DATASET MODIFICATION.
+NO TEST DATA USED.
+NO TEST THRESHOLD SELECTED.
+
+==============================================================================
+SAVING AUDIT REPORTS
+==============================================================================

@@ -1,0 +1,473 @@
+{
+    "phase": "6T",
+    "image_size": [
+        224,
+        224
+    ],
+    "batch_size": 32,
+    "class_names": [
+        "real",
+        "fake"
+    ],
+    "validation": {
+        "split": "VALIDATION",
+        "samples_checked": 20,
+        "mean_pixel_difference": 0.0,
+        "max_pixel_difference": 0.0,
+        "verdict": "TENSOR_PIPELINE_MATCH",
+        "comparisons": [
+            {
+                "index": 0,
+                "filename": "face_866_frame_0000.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 1,
+                "filename": "face_866_frame_0005.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 2,
+                "filename": "face_866_frame_0010.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 3,
+                "filename": "face_866_frame_0015.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 4,
+                "filename": "face_866_frame_0020.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 5,
+                "filename": "face_866_frame_0025.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 6,
+                "filename": "face_866_frame_0030.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 7,
+                "filename": "face_866_frame_0035.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 8,
+                "filename": "face_866_frame_0040.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 9,
+                "filename": "face_866_frame_0045.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 10,
+                "filename": "face_866_frame_0050.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 11,
+                "filename": "face_866_frame_0055.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 12,
+                "filename": "face_866_frame_0060.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 13,
+                "filename": "face_866_frame_0065.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 14,
+                "filename": "face_866_frame_0070.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 15,
+                "filename": "face_866_frame_0075.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 16,
+                "filename": "face_866_frame_0080.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 17,
+                "filename": "face_866_frame_0085.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 18,
+                "filename": "face_866_frame_0090.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 19,
+                "filename": "face_866_frame_0095.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            }
+        ]
+    },
+    "test": {
+        "split": "TEST",
+        "samples_checked": 20,
+        "mean_pixel_difference": 0.0,
+        "max_pixel_difference": 0.0,
+        "verdict": "TENSOR_PIPELINE_MATCH",
+        "comparisons": [
+            {
+                "index": 0,
+                "filename": "face_183_frame_0000.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 252.0,
+                "manual_min": 0.0,
+                "manual_max": 252.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 1,
+                "filename": "face_183_frame_0005.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 253.0,
+                "manual_min": 0.0,
+                "manual_max": 253.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 2,
+                "filename": "face_183_frame_0010.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 254.0,
+                "manual_min": 0.0,
+                "manual_max": 254.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 3,
+                "filename": "face_183_frame_0015.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 4,
+                "filename": "face_183_frame_0020.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 5,
+                "filename": "face_183_frame_0025.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 6,
+                "filename": "face_183_frame_0030.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 7,
+                "filename": "face_183_frame_0035.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 8,
+                "filename": "face_183_frame_0040.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 9,
+                "filename": "face_183_frame_0045.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 10,
+                "filename": "face_183_frame_0050.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 11,
+                "filename": "face_183_frame_0055.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 12,
+                "filename": "face_183_frame_0060.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 13,
+                "filename": "face_183_frame_0065.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 14,
+                "filename": "face_183_frame_0070.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 15,
+                "filename": "face_183_frame_0075.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 16,
+                "filename": "face_183_frame_0080.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 17,
+                "filename": "face_183_frame_0085.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 18,
+                "filename": "face_183_frame_0090.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            },
+            {
+                "index": 19,
+                "filename": "face_183_frame_0095.jpg",
+                "label": 0,
+                "dataset_min": 0.0,
+                "dataset_max": 255.0,
+                "manual_min": 0.0,
+                "manual_max": 255.0,
+                "mean_pixel_difference": 0.0,
+                "max_pixel_difference": 0.0
+            }
+        ]
+    },
+    "final_verdict": {
+        "status": "INPUT_PIPELINE_CONFIRMED"
+    }
+}

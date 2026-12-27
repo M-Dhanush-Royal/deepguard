@@ -1,0 +1,237 @@
+{
+  "model_path": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\advanced\\advanced_attention_full_v5.keras",
+  "base_model": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\advanced\\advanced_attention_webcam_v4.keras",
+  "sha256": "2222EE0F900C24C429436E6543422E72FB875E7907B5FF5BC2115DE6CC29E2BE",
+  "duration_seconds": 4696.0,
+  "dataset_counts": {
+    "train": 28976,
+    "train_real": 14508,
+    "train_fake": 14468,
+    "val": 2248,
+    "test": 2623,
+    "wc_sim_real": 1328
+  },
+  "epochs_run": 3,
+  "history": {
+    "accuracy": [
+      0.9582642316818237,
+      0.9728095531463623,
+      0.9777156114578247
+    ],
+    "auc": [
+      0.9917097687721252,
+      0.9961823225021362,
+      0.9974192380905151
+    ],
+    "loss": [
+      0.15417173504829407,
+      0.12158926576375961,
+      0.11005849391222
+    ],
+    "val_accuracy": [
+      0.8843416571617126,
+      0.8634341359138489,
+      0.8549821972846985
+    ],
+    "val_auc": [
+      0.9581458568572998,
+      0.9458141922950745,
+      0.943443775177002
+    ],
+    "val_loss": [
+      0.3469647467136383,
+      0.4140733480453491,
+      0.44749993085861206
+    ]
+  },
+  "val_metrics": {
+    "v5": {
+      "n": 2248,
+      "roc_auc": 0.9585,
+      "mean_real_score": 0.9144,
+      "mean_fake_score": 0.2047,
+      "tau_0.08": {
+        "real_acc": 0.9797,
+        "fake_acc": 0.6496,
+        "bal_acc": 0.8147
+      },
+      "tau_0.45": {
+        "real_acc": 0.9383,
+        "fake_acc": 0.8014,
+        "bal_acc": 0.8699
+      },
+      "tau_0.90": {
+        "real_acc": 0.8634,
+        "fake_acc": 0.9119,
+        "bal_acc": 0.8877
+      }
+    },
+    "ensemble": {
+      "n": 2248,
+      "roc_auc": 0.9549,
+      "mean_real_score": 0.9172,
+      "mean_fake_score": 0.2063,
+      "tau_0.08": {
+        "real_acc": 0.9771,
+        "fake_acc": 0.6523,
+        "bal_acc": 0.8147
+      },
+      "tau_0.45": {
+        "real_acc": 0.9339,
+        "fake_acc": 0.8068,
+        "bal_acc": 0.8704
+      },
+      "tau_0.90": {
+        "real_acc": 0.8793,
+        "fake_acc": 0.8949,
+        "bal_acc": 0.8871
+      }
+    }
+  },
+  "ood_test_metrics": {
+    "v5": {
+      "n": 2623,
+      "roc_auc": 0.8824,
+      "mean_real_score": 0.8616,
+      "mean_fake_score": 0.2615,
+      "tau_0.08": {
+        "real_acc": 0.9511,
+        "fake_acc": 0.671,
+        "bal_acc": 0.811
+      },
+      "tau_0.45": {
+        "real_acc": 0.872,
+        "fake_acc": 0.7405,
+        "bal_acc": 0.8063
+      },
+      "tau_0.90": {
+        "real_acc": 0.8057,
+        "fake_acc": 0.8124,
+        "bal_acc": 0.809
+      }
+    },
+    "ensemble": {
+      "n": 2623,
+      "roc_auc": 0.8689,
+      "mean_real_score": 0.8599,
+      "mean_fake_score": 0.2663,
+      "tau_0.08": {
+        "real_acc": 0.9473,
+        "fake_acc": 0.6726,
+        "bal_acc": 0.8099
+      },
+      "tau_0.45": {
+        "real_acc": 0.869,
+        "fake_acc": 0.7405,
+        "bal_acc": 0.8048
+      },
+      "tau_0.90": {
+        "real_acc": 0.814,
+        "fake_acc": 0.7884,
+        "bal_acc": 0.8012
+      }
+    }
+  },
+  "wc_sim_real_metrics": {
+    "v5": {
+      "n": 1328,
+      "roc_auc": null,
+      "mean_real_score": 0.7751,
+      "mean_fake_score": null,
+      "tau_0.08": {
+        "real_acc": 0.8848,
+        "fake_acc": null,
+        "bal_acc": null
+      },
+      "tau_0.45": {
+        "real_acc": 0.7907,
+        "fake_acc": null,
+        "bal_acc": null
+      },
+      "tau_0.90": {
+        "real_acc": 0.6875,
+        "fake_acc": null,
+        "bal_acc": null
+      }
+    },
+    "ensemble": {
+      "n": 1328,
+      "roc_auc": null,
+      "mean_real_score": 0.7697,
+      "mean_fake_score": null,
+      "tau_0.08": {
+        "real_acc": 0.8803,
+        "fake_acc": null,
+        "bal_acc": null
+      },
+      "tau_0.45": {
+        "real_acc": 0.7786,
+        "fake_acc": null,
+        "bal_acc": null
+      },
+      "tau_0.90": {
+        "real_acc": 0.6943,
+        "fake_acc": null,
+        "bal_acc": null
+      }
+    }
+  },
+  "protected_regression_videos": {
+    "866.mp4": {
+      "gt": "REAL",
+      "orig_real": 0.9591,
+      "v5_real": 0.9452,
+      "ensemble_real": 0.9564,
+      "ensemble_fake": 0.0436
+    },
+    "878.mp4": {
+      "gt": "REAL",
+      "orig_real": 0.9989,
+      "v5_real": 0.996,
+      "ensemble_real": 0.9975,
+      "ensemble_fake": 0.0025
+    },
+    "481.mp4": {
+      "gt": "REAL",
+      "orig_real": 0.9977,
+      "v5_real": 0.9306,
+      "ensemble_real": 0.935,
+      "ensemble_fake": 0.065
+    },
+    "599.mp4": {
+      "gt": "REAL",
+      "orig_real": 0.9978,
+      "v5_real": 0.9956,
+      "ensemble_real": 0.997,
+      "ensemble_fake": 0.003
+    },
+    "866_878.mp4": {
+      "gt": "FAKE",
+      "orig_real": 0.1351,
+      "v5_real": 0.0496,
+      "ensemble_real": 0.0449,
+      "ensemble_fake": 0.9551
+    },
+    "878_866.mp4": {
+      "gt": "FAKE",
+      "orig_real": 0.0038,
+      "v5_real": 0.0234,
+      "ensemble_real": 0.0204,
+      "ensemble_fake": 0.9796
+    },
+    "481_469.mp4": {
+      "gt": "FAKE",
+      "orig_real": 0.0633,
+      "v5_real": 0.0109,
+      "ensemble_real": 0.01,
+      "ensemble_fake": 0.99
+    },
+    "599_585.mp4": {
+      "gt": "FAKE",
+      "orig_real": 0.0369,
+      "v5_real": 0.7216,
+      "ensemble_real": 0.6978,
+      "ensemble_fake": 0.3022
+    }
+  }
+}

@@ -1,0 +1,94 @@
+Filename,Source,True_Label,Baseline_P_Real,Baseline_Error,Advanced_P_Real,Advanced_Error
+face_183_253_frame_0000.jpg,183_253,FAKE,0.205545,Fake->Real (FP),0.021937,None
+face_183_253_frame_0005.jpg,183_253,FAKE,0.511867,Fake->Real (FP),0.051172,None
+face_183_253_frame_0010.jpg,183_253,FAKE,0.175339,Fake->Real (FP),0.020528,None
+face_183_253_frame_0015.jpg,183_253,FAKE,0.528185,Fake->Real (FP),0.025655,None
+face_183_253_frame_0020.jpg,183_253,FAKE,0.786547,Fake->Real (FP),0.355594,Fake->Real (FP)
+face_183_253_frame_0025.jpg,183_253,FAKE,0.639351,Fake->Real (FP),0.122354,Fake->Real (FP)
+face_183_253_frame_0035.jpg,183_253,FAKE,0.593779,Fake->Real (FP),0.125507,Fake->Real (FP)
+face_183_253_frame_0040.jpg,183_253,FAKE,0.373621,Fake->Real (FP),0.063930,None
+face_183_253_frame_0050.jpg,183_253,FAKE,0.458617,Fake->Real (FP),0.162146,Fake->Real (FP)
+face_183_253_frame_0055.jpg,183_253,FAKE,0.395961,Fake->Real (FP),0.176613,Fake->Real (FP)
+face_183_253_frame_0060.jpg,183_253,FAKE,0.680717,Fake->Real (FP),0.256360,Fake->Real (FP)
+face_183_253_frame_0065.jpg,183_253,FAKE,0.456144,Fake->Real (FP),0.201517,Fake->Real (FP)
+face_183_253_frame_0070.jpg,183_253,FAKE,0.691682,Fake->Real (FP),0.301035,Fake->Real (FP)
+face_183_253_frame_0075.jpg,183_253,FAKE,0.734133,Fake->Real (FP),0.204498,Fake->Real (FP)
+face_183_253_frame_0080.jpg,183_253,FAKE,0.769651,Fake->Real (FP),0.110734,Fake->Real (FP)
+face_183_253_frame_0085.jpg,183_253,FAKE,0.660394,Fake->Real (FP),0.180911,Fake->Real (FP)
+face_183_253_frame_0090.jpg,183_253,FAKE,0.755003,Fake->Real (FP),0.189189,Fake->Real (FP)
+face_183_253_frame_0095.jpg,183_253,FAKE,0.796898,Fake->Real (FP),0.214429,Fake->Real (FP)
+face_183_253_frame_0100.jpg,183_253,FAKE,0.766132,Fake->Real (FP),0.111210,Fake->Real (FP)
+face_183_253_frame_0105.jpg,183_253,FAKE,0.826626,Fake->Real (FP),0.181583,Fake->Real (FP)
+face_183_253_frame_0110.jpg,183_253,FAKE,0.896862,Fake->Real (FP),0.119959,Fake->Real (FP)
+face_183_253_frame_0115.jpg,183_253,FAKE,0.885014,Fake->Real (FP),0.104318,Fake->Real (FP)
+face_183_253_frame_0120.jpg,183_253,FAKE,0.895971,Fake->Real (FP),0.274973,Fake->Real (FP)
+face_183_253_frame_0125.jpg,183_253,FAKE,0.935535,Fake->Real (FP),0.326404,Fake->Real (FP)
+face_183_253_frame_0130.jpg,183_253,FAKE,0.752531,Fake->Real (FP),0.092266,Fake->Real (FP)
+face_183_253_frame_0135.jpg,183_253,FAKE,0.684624,Fake->Real (FP),0.118792,Fake->Real (FP)
+face_183_253_frame_0140.jpg,183_253,FAKE,0.903003,Fake->Real (FP),0.261180,Fake->Real (FP)
+face_183_253_frame_0145.jpg,183_253,FAKE,0.749393,Fake->Real (FP),0.279217,Fake->Real (FP)
+face_183_253_frame_0150.jpg,183_253,FAKE,0.533754,Fake->Real (FP),0.093969,Fake->Real (FP)
+face_183_253_frame_0155.jpg,183_253,FAKE,0.658370,Fake->Real (FP),0.211191,Fake->Real (FP)
+face_183_253_frame_0160.jpg,183_253,FAKE,0.817086,Fake->Real (FP),0.187351,Fake->Real (FP)
+face_183_253_frame_0165.jpg,183_253,FAKE,0.853311,Fake->Real (FP),0.373853,Fake->Real (FP)
+face_183_253_frame_0170.jpg,183_253,FAKE,0.798812,Fake->Real (FP),0.154797,Fake->Real (FP)
+face_183_253_frame_0175.jpg,183_253,FAKE,0.716884,Fake->Real (FP),0.125413,Fake->Real (FP)
+face_183_253_frame_0180.jpg,183_253,FAKE,0.741312,Fake->Real (FP),0.146922,Fake->Real (FP)
+face_183_253_frame_0185.jpg,183_253,FAKE,0.653758,Fake->Real (FP),0.033949,None
+face_183_253_frame_0190.jpg,183_253,FAKE,0.661188,Fake->Real (FP),0.098966,Fake->Real (FP)
+face_183_253_frame_0195.jpg,183_253,FAKE,0.790401,Fake->Real (FP),0.236224,Fake->Real (FP)
+face_183_253_frame_0200.jpg,183_253,FAKE,0.608418,Fake->Real (FP),0.345649,Fake->Real (FP)
+face_183_253_frame_0205.jpg,183_253,FAKE,0.568178,Fake->Real (FP),0.190378,Fake->Real (FP)
+face_183_253_frame_0210.jpg,183_253,FAKE,0.618880,Fake->Real (FP),0.203813,Fake->Real (FP)
+face_183_253_frame_0215.jpg,183_253,FAKE,0.477895,Fake->Real (FP),0.137274,Fake->Real (FP)
+face_183_253_frame_0220.jpg,183_253,FAKE,0.359454,Fake->Real (FP),0.060903,None
+face_183_253_frame_0225.jpg,183_253,FAKE,0.740915,Fake->Real (FP),0.177324,Fake->Real (FP)
+face_183_253_frame_0230.jpg,183_253,FAKE,0.739508,Fake->Real (FP),0.050816,None
+face_183_253_frame_0235.jpg,183_253,FAKE,0.863113,Fake->Real (FP),0.104045,Fake->Real (FP)
+face_183_253_frame_0240.jpg,183_253,FAKE,0.820830,Fake->Real (FP),0.088336,Fake->Real (FP)
+face_183_253_frame_0245.jpg,183_253,FAKE,0.826753,Fake->Real (FP),0.186852,Fake->Real (FP)
+face_183_253_frame_0250.jpg,183_253,FAKE,0.844544,Fake->Real (FP),0.085781,Fake->Real (FP)
+face_183_253_frame_0255.jpg,183_253,FAKE,0.941280,Fake->Real (FP),0.124931,Fake->Real (FP)
+face_183_253_frame_0260.jpg,183_253,FAKE,0.800403,Fake->Real (FP),0.106496,Fake->Real (FP)
+face_183_253_frame_0265.jpg,183_253,FAKE,0.826958,Fake->Real (FP),0.097477,Fake->Real (FP)
+face_183_253_frame_0270.jpg,183_253,FAKE,0.638063,Fake->Real (FP),0.058274,None
+face_183_253_frame_0275.jpg,183_253,FAKE,0.633351,Fake->Real (FP),0.177390,Fake->Real (FP)
+face_183_253_frame_0280.jpg,183_253,FAKE,0.817130,Fake->Real (FP),0.172498,Fake->Real (FP)
+face_183_253_frame_0285.jpg,183_253,FAKE,0.883621,Fake->Real (FP),0.346680,Fake->Real (FP)
+face_183_253_frame_0290.jpg,183_253,FAKE,0.357180,Fake->Real (FP),0.062692,None
+face_183_253_frame_0295.jpg,183_253,FAKE,0.787967,Fake->Real (FP),0.131134,Fake->Real (FP)
+face_183_253_frame_0300.jpg,183_253,FAKE,0.656737,Fake->Real (FP),0.074085,None
+face_183_253_frame_0305.jpg,183_253,FAKE,0.599005,Fake->Real (FP),0.052587,None
+face_183_253_frame_0310.jpg,183_253,FAKE,0.756282,Fake->Real (FP),0.057938,None
+face_183_253_frame_0315.jpg,183_253,FAKE,0.571344,Fake->Real (FP),0.069601,None
+face_183_253_frame_0320.jpg,183_253,FAKE,0.497524,Fake->Real (FP),0.036982,None
+face_183_253_frame_0325.jpg,183_253,FAKE,0.495052,Fake->Real (FP),0.041866,None
+face_183_253_frame_0330.jpg,183_253,FAKE,0.661340,Fake->Real (FP),0.033575,None
+face_183_253_frame_0335.jpg,183_253,FAKE,0.583278,Fake->Real (FP),0.050594,None
+face_183_253_frame_0340.jpg,183_253,FAKE,0.422716,Fake->Real (FP),0.026480,None
+face_183_253_frame_0345.jpg,183_253,FAKE,0.621632,Fake->Real (FP),0.036379,None
+face_183_253_frame_0350.jpg,183_253,FAKE,0.418556,Fake->Real (FP),0.026332,None
+face_183_253_frame_0355.jpg,183_253,FAKE,0.726465,Fake->Real (FP),0.143330,Fake->Real (FP)
+face_183_253_frame_0360.jpg,183_253,FAKE,0.527473,Fake->Real (FP),0.041875,None
+face_183_253_frame_0365.jpg,183_253,FAKE,0.522239,Fake->Real (FP),0.036543,None
+face_183_253_frame_0370.jpg,183_253,FAKE,0.410967,Fake->Real (FP),0.050219,None
+face_183_253_frame_0375.jpg,183_253,FAKE,0.491626,Fake->Real (FP),0.170090,Fake->Real (FP)
+face_183_253_frame_0380.jpg,183_253,FAKE,0.658860,Fake->Real (FP),0.135856,Fake->Real (FP)
+face_183_253_frame_0385.jpg,183_253,FAKE,0.428352,Fake->Real (FP),0.053999,None
+face_253_183_frame_0180.jpg,253_183,FAKE,0.084136,Fake->Real (FP),0.015972,None
+face_253_183_frame_0190.jpg,253_183,FAKE,0.036495,Fake->Real (FP),0.003661,None
+face_253_183_frame_0200.jpg,253_183,FAKE,0.094874,Fake->Real (FP),0.005126,None
+face_253_183_frame_0205.jpg,253_183,FAKE,0.040769,Fake->Real (FP),0.005769,None
+face_253_183_frame_0210.jpg,253_183,FAKE,0.227663,Fake->Real (FP),0.015856,None
+face_253_183_frame_0215.jpg,253_183,FAKE,0.034198,Fake->Real (FP),0.007375,None
+face_253_183_frame_0240.jpg,253_183,FAKE,0.071735,Fake->Real (FP),0.006492,None
+face_253_183_frame_0245.jpg,253_183,FAKE,0.069408,Fake->Real (FP),0.006308,None
+face_253_183_frame_0260.jpg,253_183,FAKE,0.037073,Fake->Real (FP),0.002842,None
+face_253_183_frame_0265.jpg,253_183,FAKE,0.046108,Fake->Real (FP),0.005148,None
+face_253_183_frame_0270.jpg,253_183,FAKE,0.038248,Fake->Real (FP),0.003195,None
+face_253_183_frame_0275.jpg,253_183,FAKE,0.091123,Fake->Real (FP),0.003315,None
+face_253_183_frame_0280.jpg,253_183,FAKE,0.038647,Fake->Real (FP),0.003359,None
+face_253_183_frame_0285.jpg,253_183,FAKE,0.047385,Fake->Real (FP),0.003983,None
+face_253_183_frame_0290.jpg,253_183,FAKE,0.039723,Fake->Real (FP),0.005016,None
+face_253_183_frame_0300.jpg,253_183,FAKE,0.053733,Fake->Real (FP),0.003456,None
+face_253_183_frame_0330.jpg,253_183,FAKE,0.052646,Fake->Real (FP),0.003157,None

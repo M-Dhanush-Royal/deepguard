@@ -1,0 +1,318 @@
+{% extends "base.html" %}
+
+{% block title %}Security Dashboard{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+<script defer src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-root">
+    <div class="dashboard-container">
+
+        <!-- =========================================================
+             PAGE HEADER
+        ========================================================== -->
+        <header class="dashboard-header">
+            <div class="dashboard-header-text">
+                <div class="dashboard-badge">
+                    <span class="pulse-dot"></span>
+                    <span>DeepGuard Telemetry Active</span>
+                </div>
+                <h1 class="dashboard-title">SECURITY DASHBOARD</h1>
+                <p class="dashboard-subtitle">
+                    Real-time deepfake detection and video communication security
+                </p>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="dashboard-header-actions">
+                <a href="/api/history/export" class="dash-btn" id="exportBtn" title="Export detection history to CSV">
+                    <span>📥</span> Export CSV
+                </a>
+                <button type="button" class="dash-btn" id="exportJsonBtn" onclick="exportDashboardJSON()" title="Export dashboard telemetry as JSON">
+                    <span>📄</span> Export JSON
+                </button>
+                <button type="button" class="dash-btn" id="refreshBtn" onclick="refreshDashboard(true)" title="Refresh telemetry">
+                    <span>🔄</span> Refresh
+                </button>
+                <button type="button" class="dash-btn dash-btn-danger" id="clearBtn" onclick="clearHistory()" title="Clear history logs">
+                    <span>🗑</span> Clear Logs
+                </button>
+            </div>
+        </header>
+
+        <!-- =========================================================
+             OVERVIEW / STATUS SUMMARY CARDS
+        ========================================================== -->
+        <section class="dash-stats-grid" aria-label="Detection Overview">
+
+            <!-- Total Scans -->
+            <div class="dash-stat-card">
+                <div class="dg-kpi-row">
+                    <span class="dg-kpi-icon tone-indigo" aria-hidden="true">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </span>
+                    <span class="dg-kpi-chip tone-indigo">Total</span>
+                </div>
+                <span class="dash-stat-label">Total Detections</span>
+                <div class="dash-stat-value animated-counter" id="totalScans" data-target="0">0</div>
+                <div class="dash-stat-meta">Lifetime scans logged</div>
+                <div class="dg-kpi-bar tone-indigo"><span></span></div>
+            </div>
+
+            <!-- Verified Real -->
+            <div class="dash-stat-card">
+                <div class="dg-kpi-row">
+                    <span class="dg-kpi-icon tone-green" aria-hidden="true">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </span>
+                    <span class="dg-kpi-chip tone-green">Authentic</span>
+                </div>
+                <span class="dash-stat-label">Verified Real</span>
+                <div class="dash-stat-value animated-counter" id="realDetected" data-target="0">0</div>
+                <div class="dash-stat-meta" style="color: #10B981;">Authentic video feeds</div>
+                <div class="dg-kpi-bar tone-green"><span></span></div>
+            </div>
+
+            <!-- Suspicious -->
+            <div class="dash-stat-card">
+                <div class="dg-kpi-row">
+                    <span class="dg-kpi-icon tone-amber" aria-hidden="true">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+                    </span>
+                    <span class="dg-kpi-chip tone-amber">Review</span>
+                </div>
+                <span class="dash-stat-label">Suspicious</span>
+                <div class="dash-stat-value animated-counter" id="suspiciousDetected" data-target="0">0</div>
+                <div class="dash-stat-meta" style="color: #F59E0B;">Medium risk anomalies</div>
+                <div class="dg-kpi-bar tone-amber"><span></span></div>
+            </div>
+
+            <!-- Threats Detected -->
+            <div class="dash-stat-card">
+                <div class="dg-kpi-row">
+                    <span class="dg-kpi-icon tone-red" aria-hidden="true">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                    </span>
+                    <span class="dg-kpi-chip tone-red">Flagged</span>
+                </div>
+                <span class="dash-stat-label">Threats Detected</span>
+                <div class="dash-stat-value animated-counter" id="threatsDetected" data-target="0">0</div>
+                <div class="dash-stat-meta" style="color: #EF4444;">Deepfakes flagged</div>
+                <div class="dg-kpi-bar tone-red"><span></span></div>
+            </div>
+
+            <!-- Average Confidence -->
+            <div class="dash-stat-card">
+                <div class="dg-kpi-row">
+                    <span class="dg-kpi-icon tone-cyan" aria-hidden="true">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    </span>
+                    <span class="dg-kpi-chip tone-cyan">Model</span>
+                </div>
+                <span class="dash-stat-label">Avg Confidence</span>
+                <div class="dash-stat-value" id="avgConfidence">0.0%</div>
+                <div class="dash-stat-meta">Inference certainty</div>
+                <div class="dg-kpi-bar tone-cyan"><span></span></div>
+            </div>
+
+        </section>
+
+        <!-- =========================================================
+             SECURITY ACTIVITY & ANALYTICS CHARTS
+        ========================================================== -->
+        <section class="dash-analytics-grid">
+
+            <!-- Distribution Chart -->
+            <div class="dash-panel">
+                <div class="dash-panel-header">
+                    <h2 class="dash-panel-title">
+                        <span>📊</span> Detection Distribution
+                    </h2>
+                    <span class="dash-panel-meta">REAL vs DEEPFAKE</span>
+                </div>
+                <div class="dash-chart-container">
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Confidence Timeline Chart -->
+            <div class="dash-panel">
+                <div class="dash-panel-header">
+                    <h2 class="dash-panel-title">
+                        <span>📈</span> Confidence Timeline
+                    </h2>
+                    <span class="dash-panel-meta">Last 30 Events</span>
+                </div>
+                <div class="dash-chart-container">
+                    <canvas id="timelineChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =========================================================
+             DATA CENTER: TABS & TABLES
+        ========================================================== -->
+        <section class="dash-table-section">
+
+            <div class="dash-tabs-toolbar">
+                <div class="dash-tabs-group" id="dashTabs" role="tablist">
+                    <button type="button" class="tab-btn active" data-tab="history" role="tab" onclick="switchTab('history')">
+                        <span>⏱</span> Detection History
+                    </button>
+                    <button type="button" class="tab-btn" data-tab="incidents" role="tab" onclick="switchTab('incidents')">
+                        <span>🚨</span> Security Incidents
+                    </button>
+                    <button type="button" class="tab-btn" data-tab="calls" role="tab" onclick="switchTab('calls')">
+                        <span>📞</span> Call History
+                    </button>
+                </div>
+
+                <div class="dash-filter-bar" id="dashFilterBar">
+                    <input
+                        type="text"
+                        id="dashSearchInput"
+                        class="dash-filter-input"
+                        placeholder="Filter by file, notes, verdict..."
+                        autocomplete="off"
+                    />
+                    <select id="dashSourceFilter" class="dash-filter-select" aria-label="Filter by source">
+                        <option value="ALL">All Sources</option>
+                        <option value="webcam">Webcam</option>
+                        <option value="upload">Upload</option>
+                        <option value="videocall">Video Call</option>
+                    </select>
+                    <select id="dashVerdictFilter" class="dash-filter-select" aria-label="Filter by verdict">
+                        <option value="ALL">All Verdicts</option>
+                        <option value="REAL">Real</option>
+                        <option value="SUSPICIOUS">Suspicious</option>
+                        <option value="DEEPFAKE">Deepfake</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 1. DETECTION HISTORY TAB -->
+            <div id="tabHistory" class="tab-content active" role="tabpanel">
+                <div class="dash-table-wrapper">
+                    <table class="dash-data-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Source</th>
+                                <th>Verdict</th>
+                                <th>Risk Level</th>
+                                <th>Fake Prob</th>
+                                <th>Temporal</th>
+                                <th>Faces</th>
+                                <th>File / Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTable">
+                            <tr>
+                                <td colspan="8">
+                                    <div class="dash-empty-state">
+                                        <span class="empty-icon">📊</span>
+                                        <h3>No Detection History</h3>
+                                        <p>Start scanning with webcam or upload a video to populate telemetry.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2. SECURITY INCIDENTS TAB -->
+            <div id="tabIncidents" class="tab-content" role="tabpanel" style="display:none;">
+                <div class="dash-table-wrapper">
+                    <table class="dash-data-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Source</th>
+                                <th>Incident Threat</th>
+                                <th>Risk Level &amp; Score</th>
+                                <th>Reasoning / Flags</th>
+                                <th>Faces</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="incidentsTable">
+                            <tr>
+                                <td colspan="7">
+                                    <div class="dash-empty-state">
+                                        <span class="empty-icon">🛡️</span>
+                                        <h3>Zero Critical Incidents Recorded</h3>
+                                        <p>DeepGuard has not flagged any high-risk deepfakes or critical breaches.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3. CALL HISTORY TAB -->
+            <div id="tabCalls" class="tab-content" role="tabpanel" style="display:none;">
+                <div class="dash-table-wrapper">
+                    <table class="dash-data-table">
+                        <thead>
+                            <tr>
+                                <th>Room Code</th>
+                                <th>Started</th>
+                                <th>Ended</th>
+                                <th>Participants</th>
+                                <th>Deepfake Alerts</th>
+                            </tr>
+                        </thead>
+                        <tbody id="callHistoryTable">
+                            <tr>
+                                <td colspan="5">
+                                    <div class="dash-empty-state">
+                                        <span class="empty-icon">📞</span>
+                                        <h3>No Call History</h3>
+                                        <p>Participate in or host a secure video call to inspect session records.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =========================================================
+             FORENSIC EVIDENCE INSPECTION MODAL
+        ========================================================== -->
+        <div id="evidenceModal" class="dash-modal-overlay" style="display:none;">
+            <div class="dash-modal-card">
+                <div class="dash-modal-header">
+                    <div>
+                        <h3 id="modalEvidenceTitle" class="dash-modal-title">DETECTION EVIDENCE</h3>
+                        <div class="evidence-modal-sub" style="font-size: 11px; color: #8E8E93; margin-top: 2px;">Visual evidence captured during deepfake analysis.</div>
+                    </div>
+                    <button type="button" class="dash-modal-close" onclick="closeEvidenceModal()" title="Close modal">✕</button>
+                </div>
+
+                <div id="modalEvidenceBody">
+                    <div class="dash-modal-img-wrapper">
+                        <img id="modalEvidenceImg" src="" alt="Forensic Evidence" style="max-width:100%; max-height:380px; object-fit:contain;" />
+                    </div>
+                    <div id="modalEvidenceMeta" class="dash-modal-meta-grid">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/dashboard.js') }}?t=1797410000"></script>
+{% endblock %}

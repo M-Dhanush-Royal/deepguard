@@ -1,0 +1,144 @@
+{
+  "phase": "7Q_v2",
+  "purpose": "Prediction convention and preprocessing audit",
+  "safety": {
+    "training": false,
+    "model_weight_modification": false,
+    "dataset_modification": false,
+    "test_data_loaded": false,
+    "test_predictions": false,
+    "test_threshold_selected": false
+  },
+  "paths": {
+    "project": "D:\\royal\\my projects\\realtimedeepfake",
+    "dataset": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2",
+    "validation": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation",
+    "test": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test",
+    "model": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase7p_best.keras"
+  },
+  "validation": {
+    "records": 500,
+    "real": 250,
+    "fake": 250
+  },
+  "source_counts": {
+    "866_878": {
+      "n": 102,
+      "real": 0,
+      "fake": 102
+    },
+    "878_866": {
+      "n": 148,
+      "real": 0,
+      "fake": 148
+    },
+    "866": {
+      "n": 102,
+      "real": 102,
+      "fake": 0
+    },
+    "878": {
+      "n": 148,
+      "real": 148,
+      "fake": 0
+    }
+  },
+  "model": {
+    "name": "EfficientNetB0_DeepfakeDetector_Phase7P",
+    "input_shape": "(None, 224, 224, 3)",
+    "output_shape": "(None, 1)",
+    "parameters": 4213668
+  },
+  "raw_prediction_statistics": {
+    "min": 0.0021539588924497366,
+    "max": 0.048508722335100174,
+    "mean": 0.010276798158884048,
+    "median": 0.008604557253420353,
+    "std": 0.0063285548239946365
+  },
+  "convention_metrics": {
+    "output_as_real_probability": {
+      "roc_auc": 0.21036800000000003,
+      "pr_auc": 0.35020453543498986,
+      "accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "f1": 0.0,
+      "threshold": 0.5,
+      "tn": 250,
+      "fp": 0,
+      "fn": 250,
+      "tp": 0
+    },
+    "output_as_fake_probability": {
+      "roc_auc": 0.789632,
+      "pr_auc": 0.7565037151255123,
+      "accuracy": 0.5,
+      "precision": 0.5,
+      "recall": 1.0,
+      "specificity": 0.0,
+      "f1": 0.6666666666666666,
+      "threshold": 0.5,
+      "tn": 0,
+      "fp": 250,
+      "fn": 0,
+      "tp": 250
+    }
+  },
+  "class_probability_analysis": {
+    "raw": {
+      "real_mean": 0.007322049234062433,
+      "fake_mean": 0.013231544755399227,
+      "real_median": 0.006681733764708042,
+      "fake_median": 0.011617131531238556,
+      "gap": -0.005909495521336794
+    },
+    "inverted": {
+      "real_mean": 0.9926779866218567,
+      "fake_mean": 0.9867684245109558,
+      "real_median": 0.9933183193206787,
+      "fake_median": 0.988382875919342,
+      "gap": 0.005909562110900879
+    }
+  },
+  "source_probability_analysis": {
+    "866": {
+      "n": 102,
+      "real_mean": 0.005749748038201064,
+      "fake_mean": null,
+      "mean": 0.005749748038201064,
+      "min": 0.0021539588924497366,
+      "max": 0.048508722335100174
+    },
+    "866_878": {
+      "n": 102,
+      "real_mean": null,
+      "fake_mean": 0.00883928011399785,
+      "mean": 0.00883928011399785,
+      "min": 0.0030732129234820604,
+      "max": 0.015781434252858162
+    },
+    "878": {
+      "n": 148,
+      "real_mean": 0.008405662170057563,
+      "fake_mean": null,
+      "mean": 0.008405662170057563,
+      "min": 0.003375351196154952,
+      "max": 0.019479718059301376
+    },
+    "878_866": {
+      "n": 148,
+      "real_mean": null,
+      "fake_mean": 0.016258647906077974,
+      "mean": 0.016258647906077974,
+      "min": 0.0023672746028751135,
+      "max": 0.03393300622701645
+    }
+  },
+  "source_shift": {
+    "source_mean_std": 0.0039046486132064315,
+    "source_mean_range": 0.010508899867876911
+  },
+  "selected_convention": "RAW_OUTPUT_IS_FAKE_PROBABILITY"
+}

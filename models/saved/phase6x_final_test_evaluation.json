@@ -1,0 +1,104 @@
+{
+    "phase": "6X",
+    "description": "Final held-out test evaluation",
+    "model": {
+        "name": "EfficientNetB0_DeepfakeDetector",
+        "path": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase6j_best.keras",
+        "input_shape": "(None, 224, 224, 3)",
+        "output_shape": "(None, 1)",
+        "parameters": 4213668,
+        "output_activation": "sigmoid"
+    },
+    "class_mapping": {
+        "0": "REAL",
+        "1": "FAKE"
+    },
+    "pipeline": {
+        "loader": "image_dataset_from_directory",
+        "class_names": [
+            "real",
+            "fake"
+        ],
+        "image_size": [
+            224,
+            224
+        ],
+        "batch_size": 32,
+        "shuffle": false,
+        "raw_pixel_range": "0-255",
+        "manual_normalization": false,
+        "internal_efficientnet_preprocessing": true
+    },
+    "threshold": {
+        "value": 0.78,
+        "source": "Phase 6U validation only",
+        "test_used_for_selection": false
+    },
+    "dataset": {
+        "total": 356,
+        "real": 179,
+        "fake": 177
+    },
+    "probability_analysis": {
+        "min": 0.023470863699913025,
+        "max": 0.9009596109390259,
+        "mean": 0.40865635871887207,
+        "std": 0.256072998046875,
+        "real_mean": 0.19676651060581207,
+        "fake_mean": 0.6229404211044312,
+        "fake_minus_real": 0.4261739104986191
+    },
+    "metrics": {
+        "accuracy": 0.5561797752808989,
+        "precision": 1.0,
+        "recall": 0.10734463276836158,
+        "sensitivity": 0.10734463276836158,
+        "specificity": 1.0,
+        "f1": 0.19387755102040816,
+        "balanced_accuracy": 0.5536723163841808,
+        "roc_auc": 0.9758229965596692,
+        "average_precision": 0.9711992251290463,
+        "brier_score": 0.11032363453300803,
+        "mcc": 0.23878208076315272
+    },
+    "confusion_matrix": {
+        "TN": 179,
+        "FP": 0,
+        "FN": 158,
+        "TP": 19
+    },
+    "errors": {
+        "false_positives": 0,
+        "false_negatives": 158,
+        "total": 158
+    },
+    "source_results": {
+        "face_183": {
+            "frames": 78,
+            "mean_probability": 0.35209422291089326,
+            "accuracy": 1.0
+        },
+        "face_183_253": {
+            "frames": 76,
+            "mean_probability": 0.5102568429551626,
+            "accuracy": 0.0
+        },
+        "face_253": {
+            "frames": 101,
+            "mean_probability": 0.07681047259876043,
+            "accuracy": 1.0
+        },
+        "face_253_183": {
+            "frames": 101,
+            "mean_probability": 0.707732083773849,
+            "accuracy": 0.18811881188118812
+        }
+    },
+    "deployment_status": "NOT_READY_FOR_DEPLOYMENT",
+    "safety": {
+        "training": false,
+        "weights_modified": false,
+        "test_threshold_selected": false,
+        "test_used_only_for_evaluation": true
+    }
+}

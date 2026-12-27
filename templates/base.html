@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="DeepGuard — AI-Powered Real-Time Deepfake Detection Platform for secure video communication">
+    <title>{% block title %}DeepGuard{% endblock %} — Deepfake Detection</title>
+
+    <!-- Google Fonts: Inter + JetBrains Mono (non-blocking) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+
+    <!-- Restore sidebar collapse state before paint -->
+    <script>
+        (function () {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            try {
+                if (localStorage.getItem('deepguard_sidebar_collapsed') === '1') {
+                    document.documentElement.classList.add('sidebar-collapsed-init');
+                }
+            } catch (e) { }
+        })();
+    </script>
+
+    <!-- Base Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?t=1797400000">
+
+    {% block head %}{% endblock %}
+
+    <!-- Unified Dark Navy & Indigo/Purple Design System (loads after page CSS) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}?t=1797460000">
+</head>
+
+{% set show_sidebar = (request.path not in ['/login', '/register']) and (current_user.is_authenticated or request.path != '/') %}
+<body class="{% if request.path == '/' %}landing-page-body{% elif request.path in ['/login', '/register'] %}auth-page-body{% endif %}{% if show_sidebar %} dg-has-sidebar{% endif %}">
+
+    <!-- Page Transition Loading Overlay -->
+    <div class="dg-page-loader" id="dgPageLoader" aria-hidden="true">
+        <div class="dg-loader-content">
+            <div class="dg-loader-ring"></div>
+            <div class="dg-loader-text">LOADING DEEPGUARD...</div>
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="dg-sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Collapsible Left Sidebar (App Shell on authenticated / workspace pages) -->
+    <aside class="dg-sidebar{% if not show_sidebar %} dg-sidebar-hidden{% endif %}" id="dgSidebar" aria-label="Primary Sidebar">
+        <div class="dg-sidebar-header">
+            <a class="dg-sidebar-brand" href="/">
+                <span class="shield-icon dg-logo-tile" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+                <span class="dg-sidebar-brand-copy">
+                    <span class="nav-brand-text">DeepGuard <span class="nav-brand-badge">PRO 2.0</span></span>
+                    <span class="dg-sidebar-tagline">Deepfake Detection</span>
+                </span>
+            </a>
+        </div>
+
+        <nav class="dg-sidebar-nav" aria-label="Main Navigation">
+            <ul class="nav-links dg-nav-list" id="navLinks">
+                <li class="dg-nav-section-label"><span>MAIN</span></li>
+                <li>
+                    <a href="/" class="{% if request.path == '/' %}active{% endif %}" title="Home">
+                        <span class="dg-nav-icon" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg>
+                        </span>
+                        <span class="dg-nav-label">Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/dashboard" class="{% if request.path == '/dashboard' %}active{% endif %}" title="Dashboard">
+                        <span class="dg-nav-icon" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                        </span>
+                        <span class="dg-nav-label">Dashboard</span>
+                    </a>
+                </li>
+
+                <li class="dg-nav-section-label"><span>DETECTION</span></li>
+                <li>
+                    <a href="/webcam" class="{% if request.path == '/webcam' %}active{% endif %}" title="Webcam">
+                        <span class="dg-nav-icon" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect width="15" height="14" x="1" y="5" rx="2" ry="2"/></svg>
+                        </span>
+                        <span class="dg-nav-label">Webcam</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/upload" class="{% if request.path == '/upload' %}active{% endif %}" title="Upload">
+                        <span class="dg-nav-icon" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                        </span>
+                        <span class="dg-nav-label">Upload</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/videocall" class="{% if request.path == '/videocall' %}active{% endif %}" title="Video Call">
+                        <span class="dg-nav-icon" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </span>
+                        <span class="dg-nav-label">Video Call</span>
+                    </a>
+                </li>
+
+                <li class="dg-nav-section-label"><span>FORENSICS</span></li>
+                <li>
+                    <a href="/history" class="{% if request.path == '/history' %}active{% endif %}" title="Security History">
+                        <span class="dg-nav-icon" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </span>
+                        <span class="dg-nav-label">Security History</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/reports" class="{% if request.path in ['/reports', '/incidents'] %}active{% endif %}" title="Incident Center">
+                        <span class="dg-nav-icon" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" x2="12" y1="18" y2="12"/><line x1="9" x2="15" y1="15" y2="15"/></svg>
+                        </span>
+                        <span class="dg-nav-label">Incident Center</span>
+                    </a>
+                </li>
+
+                <li class="dg-nav-section-label"><span>ACCOUNT</span></li>
+                <li>
+                    <a href="/profile" class="{% if request.path == '/profile' %}active{% endif %}" title="Profile &amp; Security">
+                        <span class="dg-nav-icon" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </span>
+                        <span class="dg-nav-label">Profile &amp; Security</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Bottom User Profile Block -->
+        <div class="dg-sidebar-footer" id="sidebarUserBlock">
+            {% if current_user.is_authenticated %}
+            <a href="/profile" class="dg-sidebar-user">
+                <span class="nav-avatar dg-sidebar-avatar" style="background: {{ current_user.avatar_color or '#6366f1' }};">
+                    {{ (current_user.username[0] if current_user.username else 'U') | upper }}
+                </span>
+                <span class="dg-sidebar-user-meta">
+                    <strong>{{ current_user.username }}</strong>
+                    <span>{{ current_user.email }}</span>
+                </span>
+            </a>
+            {% else %}
+            <a href="/login" class="dg-sidebar-user">
+                <span class="nav-avatar dg-sidebar-avatar" style="background: #6366f1;">?</span>
+                <span class="dg-sidebar-user-meta">
+                    <strong>Guest</strong>
+                    <span>Sign in to analyze</span>
+                </span>
+            </a>
+            {% endif %}
+        </div>
+    </aside>
+
+    <!-- Top Bar -->
+    <nav class="navbar dg-topbar" id="navbar">
+        <div class="dg-topbar-left">
+            <button class="nav-mobile-toggle dg-sidebar-toggle" id="navToggle" type="button" aria-label="Toggle sidebar navigation" title="Toggle sidebar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+            </button>
+
+            <a class="nav-brand dg-topbar-brand" href="/">
+                <span class="shield-icon dg-logo-tile" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+                <span class="nav-brand-text">DeepGuard <span class="nav-brand-badge">PRO 2.0</span></span>
+            </a>
+
+            {% if request.path == '/' and not current_user.is_authenticated %}
+            <div class="dg-public-links">
+                <a href="#pipeline">Pipeline</a>
+                <a href="#features">Modules</a>
+                <a href="#results">Evaluation</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="dg-topbar-right">
+            <div class="nav-alarm-pill">
+                <button class="nav-alarm-toggle" id="alarmToggleBtn" type="button" onclick="if(window.DeepGuardBuzzer) DeepGuardBuzzer.toggleMuteUI(this)" title="Toggle Security Buzzer Alarm">
+                    <span class="alarm-dot"></span>
+                    <span class="alarm-label">Alarm ON</span>
+                </button>
+            </div>
+            <div id="navAuthSection"></div>
+        </div>
+    </nav>
+
+    <!-- Alert Overlay -->
+    <div class="alert-overlay" id="alertOverlay"></div>
+
+    <!-- Main Workspace Shell -->
+    <div class="dg-shell-main">
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>DeepGuard &copy; 2026 — Real-Time Deepfake Detection for Secure Video Communication</p>
+        </footer>
+    </div>
+
+    <!-- Core Scripts -->
+    <script>
+        window.__DEEPGUARD_USER__ = {% if current_user.is_authenticated %}{
+            id: {{ current_user.id | tojson }},
+            username: {{ current_user.username | tojson }},
+            avatar_color: {{ (current_user.avatar_color or '#6366f1') | tojson }}
+        }{% else %}null{% endif %};
+    </script>
+    <script src="{{ url_for('static', filename='js/app.js') }}?t=1797400000"></script>
+    <script src="{{ url_for('static', filename='js/buzzer.js') }}"></script>
+    <script>
+        // ============================================================
+        // DeepGuard Navbar Authentication
+        // ============================================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeNavbarAuth();
+        });
+
+        async function initializeNavbarAuth() {
+            const authSection = document.getElementById('navAuthSection');
+            if (!authSection) return;
+
+            if (typeof window.__DEEPGUARD_USER__ !== 'undefined') {
+                if (window.__DEEPGUARD_USER__) {
+                    localStorage.setItem('deepguard_user', JSON.stringify(window.__DEEPGUARD_USER__));
+                    renderLoggedInNavbar(authSection, window.__DEEPGUARD_USER__);
+                } else {
+                    localStorage.removeItem('deepguard_user');
+                    renderLoggedOutNavbar(authSection);
+                }
+                return;
+            }
+
+            try {
+                const response = await fetch('/auth/me', {
+                    method: 'GET',
+                    credentials: 'same-origin',
+                    headers: { 'Accept': 'application/json' }
+                });
+                const contentType = response.headers.get('content-type') || '';
+                if (response.ok && contentType.includes('application/json')) {
+                    const data = await response.json();
+                    if (data.user) {
+                        localStorage.setItem('deepguard_user', JSON.stringify(data.user));
+                        renderLoggedInNavbar(authSection, data.user);
+                        return;
+                    }
+                }
+                localStorage.removeItem('deepguard_user');
+                renderLoggedOutNavbar(authSection);
+            } catch (error) {
+                console.warn('Unable to verify authentication session:', error);
+                const storedUser = getStoredUser();
+                if (storedUser) {
+                    renderLoggedInNavbar(authSection, storedUser);
+                } else {
+                    renderLoggedOutNavbar(authSection);
+                }
+            }
+        }
+
+        function getStoredUser() {
+            try {
+                const data = localStorage.getItem('deepguard_user');
+                return data ? JSON.parse(data) : null;
+            } catch (error) {
+                console.error('Unable to read stored user:', error);
+                return null;
+            }
+        }
+
+        function renderLoggedInNavbar(authSection, user) {
+            const username = user.username || 'User';
+            const avatarColor = user.avatar_color || '#6366f1';
+            const initial = username.charAt(0).toUpperCase();
+
+            authSection.innerHTML = `
+                <div class="nav-user-menu" id="navUserMenu">
+                    <button
+                        type="button"
+                        class="nav-user-trigger"
+                        id="navUserTrigger"
+                        aria-expanded="false"
+                        aria-haspopup="true"
+                    >
+                        <div class="nav-avatar" style="background: ${avatarColor};">${initial}</div>
+                        <span class="nav-username">${escapeHtml(username)}</span>
+                        <span class="nav-chevron" aria-hidden="true">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </button>
+
+                    <div class="nav-dropdown" id="navUserDropdown">
+                        <div class="nav-dropdown-user">
+                            <div class="nav-avatar nav-avatar-large" style="background: ${avatarColor};">${initial}</div>
+                            <div class="nav-dropdown-user-info">
+                                <strong>${escapeHtml(username)}</strong>
+                                <span>DeepGuard User</span>
+                            </div>
+                        </div>
+
+                        <div class="nav-dropdown-divider"></div>
+
+                        <a href="/profile" class="nav-dropdown-item">
+                            <span class="nav-dropdown-icon" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            </span>
+                            <span>Profile</span>
+                        </a>
+
+                        <a href="/history" class="nav-dropdown-item">
+                            <span class="nav-dropdown-icon" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </span>
+                            <span>Security History</span>
+                        </a>
+
+                        <a href="/reports" class="nav-dropdown-item">
+                            <span class="nav-dropdown-icon" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            </span>
+                            <span>Incident Center</span>
+                        </a>
+
+                        <div class="nav-dropdown-divider"></div>
+
+                        <button
+                            type="button"
+                            class="nav-dropdown-item nav-dropdown-logout"
+                            id="navLogoutButton"
+                        >
+                            <span class="nav-dropdown-icon" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                            </span>
+                            <span>Logout</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            const trigger = document.getElementById('navUserTrigger');
+            const dropdown = document.getElementById('navUserDropdown');
+            const logoutButton = document.getElementById('navLogoutButton');
+
+            trigger.addEventListener('click', (event) => {
+                event.stopPropagation();
+                const isOpen = dropdown.classList.toggle('show');
+                trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+
+            logoutButton.addEventListener('click', handleLogout);
+
+            document.addEventListener('click', (event) => {
+                const menu = document.getElementById('navUserMenu');
+                if (menu && !menu.contains(event.target)) {
+                    dropdown.classList.remove('show');
+                    trigger.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        function renderLoggedOutNavbar(authSection) {
+            const isAuthPage = ['/login', '/register'].includes(window.location.pathname);
+            if (!isAuthPage) {
+                authSection.innerHTML = `
+                    <a href="/login" class="btn btn-primary btn-sm nav-login-btn">
+                        Login
+                    </a>
+                `;
+            }
+        }
+
+        function escapeHtml(value) {
+            const div = document.createElement('div');
+            div.textContent = value;
+            return div.innerHTML;
+        }
+
+        async function handleLogout() {
+            const logoutButton = document.getElementById('navLogoutButton');
+            if (logoutButton) {
+                logoutButton.disabled = true;
+                logoutButton.innerHTML = `<span>Logging out...</span>`;
+            }
+            try {
+                const response = await fetch('/auth/logout', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (!response.ok && response.status !== 401) {
+                    console.warn('Logout response:', response.status);
+                }
+            } catch (error) {
+                console.warn('Logout request failed:', error);
+            } finally {
+                localStorage.removeItem('deepguard_user');
+                window.location.replace('/login');
+            }
+        }
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

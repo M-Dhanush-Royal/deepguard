@@ -1,0 +1,178 @@
+{
+  "timestamp": "2026-09-05T23:44:00Z",
+  "summary": {
+    "EXPLORER_CLEANUP": "PASS",
+    "FIREBASE_REMOVED": "YES/NOT USED",
+    "CACHE_FILES_REMOVED": "YES",
+    "OBSOLETE_FILES_REMOVED": "YES",
+    "PRODUCTION_FILES_PRESERVED": "YES",
+    "RESEARCH_FILES_PRESERVED": "YES",
+    "SUPABASE": "PASS",
+    "MYSQL_ROLLBACK": "PASS",
+    "MODEL": "PASS",
+    "COMPILEALL": "0 ERRORS",
+    "PYTEST": "56 PASSED"
+  },
+  "firebase_audit": {
+    "status": "NOT_USED",
+    "action": "REMOVED_OBSOLETE_ARTIFACTS",
+    "files_removed": [
+      ".firebaserc",
+      "utils/firebase_config.py"
+    ],
+    "imports_found_in_code": 0,
+    "active_app_dependencies": "None (DeepGuard uses Supabase PostgreSQL as primary and MySQL as rollback)"
+  },
+  "deleted_items": [
+    {
+      "path": ".firebaserc",
+      "type": "Configuration",
+      "reason": "Obsolete Firebase project configuration; Firebase is not used by DeepGuard."
+    },
+    {
+      "path": "utils/firebase_config.py",
+      "type": "Source File",
+      "reason": "Obsolete Firebase Firestore initialization script; 0 imports in active code."
+    },
+    {
+      "path": "Screenshot 2026-03-31 151141.png",
+      "type": "Image",
+      "reason": "Temporary development screenshot; unreferenced across repository."
+    },
+    {
+      "path": "Figure_1.png",
+      "type": "Image",
+      "reason": "Temporary matplotlib research figure output; unreferenced across repository."
+    },
+    {
+      "path": "major project commands.txt",
+      "type": "Text Note",
+      "reason": "Abandoned scratch notepad containing obsolete H: drive ngrok tunnel commands."
+    },
+    {
+      "path": "scratch/run_phase2c_smoke_test.py",
+      "type": "Script",
+      "reason": "Temporary smoke-test script used only during Phase 2C validation."
+    },
+    {
+      "path": "scratch/run_production_smoke_test.py",
+      "type": "Script",
+      "reason": "Temporary production smoke-test script used during development."
+    },
+    {
+      "path": "scratch/test_phase2c_compatibility.py",
+      "type": "Script",
+      "reason": "Temporary driver compatibility verification script."
+    },
+    {
+      "path": "scratch/audit_frontend.py",
+      "type": "Script",
+      "reason": "Temporary development utility for inspecting template files."
+    },
+    {
+      "path": "scratch/verify_frontend_assets.py",
+      "type": "Script",
+      "reason": "Temporary development utility for testing asset routes."
+    },
+    {
+      "path": "scratch/detailed_db_audit.py",
+      "type": "Script",
+      "reason": "Temporary diagnostic script used during MySQL audit."
+    },
+    {
+      "path": ".pytest_cache/",
+      "type": "Cache Directory",
+      "reason": "Generated pytest interpreter cache."
+    },
+    {
+      "path": "__pycache__ & *.pyc",
+      "type": "Bytecode Cache",
+      "reason": "Generated Python bytecode across 9 directories (145+ files)."
+    }
+  ],
+  "preserved_items": {
+    "production_core": [
+      "app.py",
+      "config.py",
+      "requirements.txt",
+      ".env",
+      ".env.example",
+      ".gitignore",
+      "models/detector.py",
+      "models/face_extractor.py",
+      "models/face_tracker.py",
+      "models/risk_assessor.py",
+      "models/temporal_analyzer.py",
+      "models/verdict_engine.py",
+      "models/models.py",
+      "models/__init__.py",
+      "routes/api.py",
+      "routes/auth.py",
+      "routes/socket_events.py",
+      "routes/views.py",
+      "routes/__init__.py",
+      "utils/helpers.py",
+      "utils/security.py",
+      "utils/__init__.py",
+      "templates/ (13 active templates)",
+      "static/css/ (9 active stylesheets)",
+      "static/js/ (11 active JavaScript modules)",
+      "uploads/ & uploads/evidence/ (all forensic evidence and user media)"
+    ],
+    "models": [
+      {
+        "name": "Production Model",
+        "path": "models/saved/advanced/advanced_attention_best.keras",
+        "sha256": "686ACD661ADE5CD6C80B9DDBE1D1B2D275090BAF5B8C3CA7922E365E51E05B79",
+        "operating_threshold": 0.080,
+        "verified": true
+      },
+      {
+        "name": "Baseline Model",
+        "path": "models/saved/deepfake_efficientnetb0_phase8c_source_generalized_fixed_best.keras",
+        "sha256": "B790CB138B9217B0BDC2FAFD613D86333DA0F0A2F7CE59F985E4A34DEFCE7BF6",
+        "operating_threshold": 0.034,
+        "verified": true
+      }
+    ],
+    "research_reproducibility": [
+      "dataset/split_v2/ (complete dataset split with frame extractions)",
+      "prepare_split_v2.py",
+      "download.py",
+      "train_advanced_model.py",
+      "models/train_model.py",
+      "All 66 Phase 6, Phase 7, Phase 8 research progression scripts",
+      "models/diagnostics/ (all 23 diagnostic files)",
+      "models/saved/ (intermediate checkpoints and training history files)",
+      "phase6e_dataset_visualization.png",
+      "scratch/evaluate_m2_complete.py",
+      "scratch/run_m3_test_evaluation.py",
+      "scratch/run_step8_benchmarks.py",
+      "scratch/generate_phase3_snapshot.py"
+    ],
+    "database_migration_and_rollback": [
+      "reports/supabase_phase2b_data_migration.sql",
+      "scratch/restore_authoritative_staged.py",
+      "scratch/execute_phase2b_live.py",
+      "scratch/verify_phase2b_complete.py",
+      "migrate_schema.py",
+      "All migration audit and rollback reports in reports/"
+    ],
+    "tests": [
+      "test_api.py",
+      "test_auth.py",
+      "test_detector.py",
+      "tests/ (all 15 integration and UI test suites)"
+    ]
+  },
+  "verification": {
+    "compileall": "0 errors",
+    "pytest": "56 passed",
+    "broken_references_in_code": 0,
+    "production_database": "Supabase PostgreSQL via Supavisor Pooler (aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres)",
+    "rollback_database": "MySQL (localhost:3306/deepguard via USE_MYSQL=1)",
+    "production_model_sha256_match": true,
+    "baseline_model_sha256_match": true,
+    "decision_threshold": 0.080
+  }
+}

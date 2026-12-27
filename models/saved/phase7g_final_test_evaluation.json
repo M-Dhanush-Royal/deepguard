@@ -1,0 +1,214 @@
+{
+    "phase": "7G",
+    "test_directory": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test",
+    "threshold": 0.7500000000000002,
+    "threshold_source": "Phase 7E validation balanced-accuracy threshold",
+    "test_samples": 356,
+    "real_samples": 179,
+    "fake_samples": 177,
+    "phase_7e": {
+        "model": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase7e_best.keras",
+        "metrics": {
+            "threshold": 0.7500000000000002,
+            "accuracy": 0.5168539325842697,
+            "balanced_accuracy": 0.5141242937853108,
+            "precision": 1.0,
+            "recall": 0.02824858757062147,
+            "sensitivity": 0.02824858757062147,
+            "specificity": 1.0,
+            "f1": 0.054945054945054944,
+            "roc_auc": 0.8693621184862544,
+            "average_precision": 0.8796323439541551,
+            "brier_score": 0.18588160006106602,
+            "mcc": 0.12002489265961566,
+            "tn": 179,
+            "fp": 0,
+            "fn": 172,
+            "tp": 5
+        },
+        "source_results": [
+            {
+                "source": "183",
+                "samples": 78,
+                "real": 78,
+                "fake": 0,
+                "mean_probability": 0.46062415838241577,
+                "metrics": {
+                    "threshold": 0.7500000000000002,
+                    "accuracy": 1.0,
+                    "balanced_accuracy": 1.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "sensitivity": 0.0,
+                    "specificity": 1.0,
+                    "f1": 0.0,
+                    "roc_auc": NaN,
+                    "average_precision": 0.0,
+                    "brier_score": 0.2140135152879194,
+                    "mcc": 0.0,
+                    "tn": 78,
+                    "fp": 0,
+                    "fn": 0,
+                    "tp": 0
+                }
+            },
+            {
+                "source": "183_253",
+                "samples": 76,
+                "real": 0,
+                "fake": 76,
+                "mean_probability": 0.5013920664787292,
+                "metrics": {
+                    "threshold": 0.7500000000000002,
+                    "accuracy": 0.0,
+                    "balanced_accuracy": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "sensitivity": 0.0,
+                    "specificity": 0.0,
+                    "f1": 0.0,
+                    "roc_auc": NaN,
+                    "average_precision": 1.0000000000000002,
+                    "brier_score": 0.25069386572746005,
+                    "mcc": 0.0,
+                    "tn": 0,
+                    "fp": 0,
+                    "fn": 76,
+                    "tp": 0
+                }
+            },
+            {
+                "source": "253",
+                "samples": 101,
+                "real": 101,
+                "fake": 0,
+                "mean_probability": 0.33837875723838806,
+                "metrics": {
+                    "threshold": 0.7500000000000002,
+                    "accuracy": 1.0,
+                    "balanced_accuracy": 1.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "sensitivity": 0.0,
+                    "specificity": 1.0,
+                    "f1": 0.0,
+                    "roc_auc": NaN,
+                    "average_precision": 0.0,
+                    "brier_score": 0.12459676647511123,
+                    "mcc": 0.0,
+                    "tn": 101,
+                    "fp": 0,
+                    "fn": 0,
+                    "tp": 0
+                }
+            },
+            {
+                "source": "253_183",
+                "samples": 101,
+                "real": 0,
+                "fake": 101,
+                "mean_probability": 0.5974576473236084,
+                "metrics": {
+                    "threshold": 0.7500000000000002,
+                    "accuracy": 0.04950495049504951,
+                    "balanced_accuracy": 0.04950495049504951,
+                    "precision": 1.0,
+                    "recall": 0.04950495049504951,
+                    "sensitivity": 0.04950495049504951,
+                    "specificity": 0.0,
+                    "f1": 0.09433962264150944,
+                    "roc_auc": NaN,
+                    "average_precision": 1.0,
+                    "brier_score": 0.17667117049513464,
+                    "mcc": 0.0,
+                    "tn": 0,
+                    "fp": 0,
+                    "fn": 96,
+                    "tp": 5
+                }
+            }
+        ]
+    },
+    "phase_6j": {
+        "model": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase6j_best.keras",
+        "metrics": {
+            "threshold": 0.7500000000000002,
+            "accuracy": 0.5786516853932584,
+            "balanced_accuracy": 0.576271186440678,
+            "precision": 1.0,
+            "recall": 0.15254237288135594,
+            "sensitivity": 0.15254237288135594,
+            "specificity": 1.0,
+            "f1": 0.2647058823529412,
+            "roc_auc": 0.9772433166051195,
+            "average_precision": 0.9745131578400134,
+            "brier_score": 0.1122747956948069,
+            "mcc": 0.288087102381466,
+            "tn": 179,
+            "fp": 0,
+            "fn": 150,
+            "tp": 27
+        }
+    },
+    "comparison": {
+        "accuracy": {
+            "phase_6j": 0.5786516853932584,
+            "phase_7e": 0.5168539325842697,
+            "change": -0.06179775280898869
+        },
+        "balanced_accuracy": {
+            "phase_6j": 0.576271186440678,
+            "phase_7e": 0.5141242937853108,
+            "change": -0.062146892655367214
+        },
+        "precision": {
+            "phase_6j": 1.0,
+            "phase_7e": 1.0,
+            "change": 0.0
+        },
+        "recall": {
+            "phase_6j": 0.15254237288135594,
+            "phase_7e": 0.02824858757062147,
+            "change": -0.12429378531073447
+        },
+        "specificity": {
+            "phase_6j": 1.0,
+            "phase_7e": 1.0,
+            "change": 0.0
+        },
+        "f1": {
+            "phase_6j": 0.2647058823529412,
+            "phase_7e": 0.054945054945054944,
+            "change": -0.20976082740788624
+        },
+        "roc_auc": {
+            "phase_6j": 0.9772433166051195,
+            "phase_7e": 0.8693621184862544,
+            "change": -0.1078811981188651
+        },
+        "average_precision": {
+            "phase_6j": 0.9745131578400134,
+            "phase_7e": 0.8796323439541551,
+            "change": -0.09488081388585823
+        },
+        "brier_score": {
+            "phase_6j": 0.1122747956948069,
+            "phase_7e": 0.18588160006106602,
+            "change": 0.07360680436625912
+        },
+        "mcc": {
+            "phase_6j": 0.288087102381466,
+            "phase_7e": 0.12002489265961566,
+            "change": -0.16806220972185035
+        }
+    },
+    "metric_wins": {
+        "phase_6j": 8,
+        "phase_7e": 0
+    },
+    "verdict": "PHASE_6J_REMAINS_STRONGER",
+    "training_performed": false,
+    "weights_modified": false,
+    "dataset_modified": false,
+    "test_threshold_selected": false
+}

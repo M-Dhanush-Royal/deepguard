@@ -1,0 +1,2236 @@
+{
+    "phase": "6L",
+    "description": "Robustness and source-level analysis",
+    "class_mapping": {
+        "0": "REAL",
+        "1": "FAKE"
+    },
+    "default_threshold": 0.5,
+    "validation_selected_threshold_6j": 0.78,
+    "training_performed": false,
+    "model_weights_modified": false,
+    "validation": {
+        "results": {
+            "samples": 500,
+            "file_paths": [
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0000.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0005.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0010.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0015.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0020.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0025.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0030.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0035.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0040.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0045.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0050.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0055.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0060.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0065.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0070.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0075.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0080.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0085.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0090.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0095.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0100.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0105.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0110.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0115.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0120.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0125.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0130.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0135.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0140.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0145.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0150.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0155.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0160.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0165.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0170.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0175.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0180.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0185.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0190.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0195.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0200.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0205.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0210.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0215.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0220.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0225.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0230.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0235.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0240.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0245.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0250.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0255.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0260.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0265.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0270.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0275.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0280.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0285.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0290.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0295.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0300.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0305.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0310.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0315.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0320.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0325.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0330.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0335.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0340.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0345.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0350.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0355.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0360.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0365.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0370.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0375.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0380.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0385.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0390.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0395.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0400.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0405.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0410.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0415.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0420.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0425.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0430.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0435.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0440.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0445.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0450.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0455.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0460.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0465.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0470.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0475.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0480.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0485.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0490.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0495.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0500.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0505.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0000.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0005.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0010.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0015.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0020.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0025.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0030.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0035.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0040.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0045.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0050.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0055.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0060.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0065.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0070.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0075.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0080.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0085.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0090.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0095.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0100.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0105.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0110.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0115.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0120.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0125.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0130.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0135.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0140.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0145.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0150.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0155.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0160.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0165.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0170.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0175.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0180.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0185.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0190.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0195.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0200.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0205.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0210.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0215.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0220.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0225.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0230.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0235.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0240.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0245.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0250.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0255.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0260.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0265.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0270.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0275.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0280.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0285.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0290.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0295.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0300.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0305.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0310.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0315.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0320.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0325.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0330.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0335.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0340.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0345.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0350.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0355.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0360.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0365.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0370.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0375.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0380.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0385.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0390.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0395.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0400.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0405.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0410.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0415.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0420.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0425.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0430.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0435.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0440.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0445.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0450.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0455.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0460.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0465.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0470.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0475.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0480.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0485.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0490.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0495.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0500.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0505.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0510.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0515.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0520.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0525.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0530.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0535.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0540.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0545.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0550.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0555.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0560.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0565.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0570.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0575.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0580.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0585.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0590.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0595.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0600.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0605.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0610.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0615.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0620.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0625.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0630.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0635.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0640.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0645.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0650.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0655.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0660.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0665.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0670.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0675.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0680.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0685.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0690.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0695.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0700.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0705.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0710.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0715.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0720.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0725.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0730.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0735.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0000.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0005.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0010.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0015.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0020.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0025.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0030.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0035.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0040.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0045.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0050.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0055.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0060.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0065.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0070.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0075.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0080.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0085.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0090.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0095.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0100.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0105.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0110.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0115.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0120.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0125.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0130.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0135.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0140.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0145.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0150.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0155.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0160.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0165.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0170.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0175.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0180.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0185.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0190.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0195.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0200.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0205.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0210.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0215.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0220.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0225.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0230.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0235.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0240.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0245.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0250.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0255.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0260.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0265.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0270.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0275.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0280.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0285.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0290.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0295.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0300.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0305.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0310.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0315.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0320.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0325.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0330.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0335.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0340.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0345.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0350.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0355.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0360.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0365.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0370.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0375.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0380.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0385.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0390.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0395.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0400.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0405.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0410.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0415.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0420.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0425.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0430.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0435.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0440.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0445.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0450.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0455.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0460.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0465.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0470.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0475.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0480.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0485.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0490.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0495.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0500.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_866_878_frame_0505.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0000.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0005.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0010.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0015.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0020.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0025.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0030.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0035.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0040.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0045.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0050.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0055.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0060.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0065.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0070.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0075.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0080.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0085.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0090.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0095.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0100.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0105.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0110.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0115.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0120.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0125.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0130.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0135.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0140.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0145.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0150.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0155.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0160.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0165.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0170.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0175.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0180.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0185.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0190.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0195.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0200.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0205.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0210.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0215.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0220.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0225.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0230.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0235.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0240.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0245.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0250.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0255.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0260.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0265.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0270.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0275.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0280.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0285.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0290.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0295.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0300.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0305.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0310.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0315.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0320.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0325.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0330.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0335.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0340.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0345.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0350.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0355.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0360.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0365.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0370.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0375.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0380.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0385.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0390.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0395.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0400.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0405.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0410.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0415.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0420.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0425.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0430.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0435.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0440.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0445.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0450.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0455.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0460.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0465.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0470.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0475.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0480.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0485.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0490.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0495.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0500.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0505.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0510.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0515.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0520.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0525.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0530.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0535.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0540.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0545.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0550.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0555.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0560.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0565.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0570.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0575.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0580.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0585.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0590.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0595.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0600.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0605.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0610.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0615.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0620.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0625.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0630.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0635.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0640.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0645.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0650.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0655.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0660.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0665.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0670.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0675.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0680.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0685.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0690.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0695.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0700.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0705.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0710.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0715.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0720.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0725.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0730.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\fake\\face_878_866_frame_0735.jpg"
+            ],
+            "6A": {
+                "frame_level": {
+                    "threshold_0.50": {
+                        "threshold": 0.5,
+                        "accuracy": 0.5,
+                        "precision": 0.5,
+                        "recall": 1.0,
+                        "f1": 0.6666666666666666,
+                        "balanced_accuracy": 0.5,
+                        "roc_auc": 0.7739199999999999,
+                        "brier_score": 0.2843625322517786,
+                        "confusion_matrix": [
+                            [
+                                0,
+                                250
+                            ],
+                            [
+                                0,
+                                250
+                            ]
+                        ],
+                        "samples": 500
+                    },
+                    "threshold_0.78": {
+                        "threshold": 0.78,
+                        "accuracy": 0.616,
+                        "precision": 0.6686046511627907,
+                        "recall": 0.46,
+                        "f1": 0.5450236966824644,
+                        "balanced_accuracy": 0.616,
+                        "roc_auc": 0.7739199999999999,
+                        "brier_score": 0.2843625322517786,
+                        "confusion_matrix": [
+                            [
+                                193,
+                                57
+                            ],
+                            [
+                                135,
+                                115
+                            ]
+                        ],
+                        "samples": 500
+                    }
+                },
+                "probability_summary": {
+                    "real": {
+                        "count": 250,
+                        "mean": 0.7167618813514709,
+                        "median": 0.7080458998680115,
+                        "min": 0.5929006338119507,
+                        "max": 0.8478405475616455,
+                        "std": 0.06169949645487699
+                    },
+                    "fake": {
+                        "count": 250,
+                        "mean": 0.7807673640251159,
+                        "median": 0.7709108591079712,
+                        "min": 0.6208733320236206,
+                        "max": 0.8889802694320679,
+                        "std": 0.05574668963961572
+                    },
+                    "mean_separation": 0.06400548267364503
+                },
+                "source_level": {
+                    "threshold_0.50": {
+                        "threshold": 0.5,
+                        "accuracy": 0.5,
+                        "precision": 0.5,
+                        "recall": 1.0,
+                        "f1": 0.6666666666666666,
+                        "balanced_accuracy": 0.5,
+                        "roc_auc": 0.75,
+                        "brier_score": 0.2873426291693616,
+                        "confusion_matrix": [
+                            [
+                                0,
+                                2
+                            ],
+                            [
+                                0,
+                                2
+                            ]
+                        ],
+                        "samples": 4
+                    }
+                },
+                "sources": [
+                    {
+                        "source": "866",
+                        "label": 0,
+                        "class_name": "REAL",
+                        "frames": 102,
+                        "mean_probability": 0.7712635760213814,
+                        "median_probability": 0.7822467386722565,
+                        "std_probability": 0.04467756230284273,
+                        "min_probability": 0.6265959739685059,
+                        "max_probability": 0.8478405475616455,
+                        "fake_fraction_at_050": 1.0,
+                        "fake_fraction_at_078": 0.5294117647058824
+                    },
+                    {
+                        "source": "866_878",
+                        "label": 1,
+                        "class_name": "FAKE",
+                        "frames": 102,
+                        "mean_probability": 0.8395187521682066,
+                        "median_probability": 0.8410012125968933,
+                        "std_probability": 0.02011116892598377,
+                        "min_probability": 0.7810823321342468,
+                        "max_probability": 0.8889802694320679,
+                        "fake_fraction_at_050": 1.0,
+                        "fake_fraction_at_078": 1.0
+                    },
+                    {
+                        "source": "878",
+                        "label": 0,
+                        "class_name": "REAL",
+                        "frames": 148,
+                        "mean_probability": 0.6791999025924785,
+                        "median_probability": 0.6808874607086182,
+                        "std_probability": 0.039958463639978695,
+                        "min_probability": 0.5929006338119507,
+                        "max_probability": 0.8219888210296631,
+                        "fake_fraction_at_050": 1.0,
+                        "fake_fraction_at_078": 0.02027027027027027
+                    },
+                    {
+                        "source": "878_866",
+                        "label": 1,
+                        "class_name": "FAKE",
+                        "frames": 148,
+                        "mean_probability": 0.74027654246704,
+                        "median_probability": 0.7418442070484161,
+                        "std_probability": 0.03085991980534227,
+                        "min_probability": 0.6208733320236206,
+                        "max_probability": 0.8063129186630249,
+                        "fake_fraction_at_050": 1.0,
+                        "fake_fraction_at_078": 0.08783783783783784
+                    }
+                ],
+                "hard_cases": {
+                    "false_positive_count": 250,
+                    "false_negative_count": 0,
+                    "top_false_positives": [
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0100.jpg",
+                            "source": "866",
+                            "probability": 0.8478405475616455
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0320.jpg",
+                            "source": "866",
+                            "probability": 0.8300477266311646
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0045.jpg",
+                            "source": "866",
+                            "probability": 0.8293845653533936
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0465.jpg",
+                            "source": "866",
+                            "probability": 0.8277255296707153
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0105.jpg",
+                            "source": "866",
+                            "probability": 0.8273122310638428
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0475.jpg",
+                            "source": "866",
+                            "probability": 0.8272135257720947
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0300.jpg",
+                            "source": "866",
+                            "probability": 0.8260825872421265
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0290.jpg",
+                            "source": "866",
+                            "probability": 0.8225494027137756
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0200.jpg",
+                            "source": "878",
+                            "probability": 0.8219888210296631
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0305.jpg",
+                            "source": "866",
+                            "probability": 0.8194104433059692
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0340.jpg",
+                            "source": "866",
+                            "probability": 0.8187945485115051
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0255.jpg",
+                            "source": "866",
+                            "probability": 0.8181909322738647
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0220.jpg",
+                            "source": "866",
+                            "probability": 0.8175399899482727
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0015.jpg",
+                            "source": "866",
+                            "probability": 0.817507266998291
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0040.jpg",
+                            "source": "866",
+                            "probability": 0.8167955875396729
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0480.jpg",
+                            "source": "866",
+                            "probability": 0.8126592040061951
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0415.jpg",
+                            "source": "866",
+                            "probability": 0.8123917579650879
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0355.jpg",
+                            "source": "866",
+                            "probability": 0.8109005093574524
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0395.jpg",
+                            "source": "866",
+                            "probability": 0.8107743263244629
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0090.jpg",
+                            "source": "866",
+                            "probability": 0.8106179237365723
+                        }
+                    ],
+                    "top_false_negatives": []
+                }
+            },
+            "6J": {
+                "frame_level": {
+                    "threshold_0.50": {
+                        "threshold": 0.5,
+                        "accuracy": 0.5,
+                        "precision": 0.5,
+                        "recall": 1.0,
+                        "f1": 0.6666666666666666,
+                        "balanced_accuracy": 0.5,
+                        "roc_auc": 0.783744,
+                        "brier_score": 0.32407945344134914,
+                        "confusion_matrix": [
+                            [
+                                0,
+                                250
+                            ],
+                            [
+                                0,
+                                250
+                            ]
+                        ],
+                        "samples": 500
+                    },
+                    "threshold_0.78": {
+                        "threshold": 0.78,
+                        "accuracy": 0.728,
+                        "precision": 0.6583333333333333,
+                        "recall": 0.948,
+                        "f1": 0.7770491803278688,
+                        "balanced_accuracy": 0.728,
+                        "roc_auc": 0.783744,
+                        "brier_score": 0.32407945344134914,
+                        "confusion_matrix": [
+                            [
+                                127,
+                                123
+                            ],
+                            [
+                                13,
+                                237
+                            ]
+                        ],
+                        "samples": 500
+                    }
+                },
+                "probability_summary": {
+                    "real": {
+                        "count": 250,
+                        "mean": 0.7880231740474701,
+                        "median": 0.7788126468658447,
+                        "min": 0.6013951301574707,
+                        "max": 0.9236157536506653,
+                        "std": 0.07424920261196928
+                    },
+                    "fake": {
+                        "count": 250,
+                        "mean": 0.861631263256073,
+                        "median": 0.8611721396446228,
+                        "min": 0.6906312704086304,
+                        "max": 0.9450079202651978,
+                        "std": 0.05019494646102883
+                    },
+                    "mean_separation": 0.07360808920860284
+                },
+                "source_level": {
+                    "threshold_0.50": {
+                        "threshold": 0.5,
+                        "accuracy": 0.5,
+                        "precision": 0.5,
+                        "recall": 1.0,
+                        "f1": 0.6666666666666666,
+                        "balanced_accuracy": 0.5,
+                        "roc_auc": 0.75,
+                        "brier_score": 0.3296928672449115,
+                        "confusion_matrix": [
+                            [
+                                0,
+                                2
+                            ],
+                            [
+                                0,
+                                2
+                            ]
+                        ],
+                        "samples": 4
+                    },
+                    "threshold_0.78": {
+                        "threshold": 0.78,
+                        "accuracy": 0.75,
+                        "precision": 0.6666666666666666,
+                        "recall": 1.0,
+                        "f1": 0.8,
+                        "balanced_accuracy": 0.75,
+                        "roc_auc": 0.75,
+                        "brier_score": 0.3296928672449115,
+                        "confusion_matrix": [
+                            [
+                                1,
+                                1
+                            ],
+                            [
+                                0,
+                                2
+                            ]
+                        ],
+                        "samples": 4
+                    }
+                },
+                "sources": [
+                    {
+                        "source": "866",
+                        "label": 0,
+                        "class_name": "REAL",
+                        "frames": 102,
+                        "mean_probability": 0.8545987489176732,
+                        "median_probability": 0.8658559322357178,
+                        "std_probability": 0.046481933635929756,
+                        "min_probability": 0.6951520442962646,
+                        "max_probability": 0.9236157536506653,
+                        "fake_fraction_at_050": 1.0,
+                        "fake_fraction_at_078": 0.9117647058823529
+                    },
+                    {
+                        "source": "866_878",
+                        "label": 1,
+                        "class_name": "FAKE",
+                        "frames": 102,
+                        "mean_probability": 0.9113370419717303,
+                        "median_probability": 0.9129108190536499,
+                        "std_probability": 0.015186142254753841,
+                        "min_probability": 0.8486645221710205,
+                        "max_probability": 0.9450079202651978,
+                        "fake_fraction_at_050": 1.0,
+                        "fake_fraction_at_078": 1.0
+                    },
+                    {
+                        "source": "878",
+                        "label": 0,
+                        "class_name": "REAL",
+                        "frames": 148,
+                        "mean_probability": 0.7421400075828707,
+                        "median_probability": 0.7451080679893494,
+                        "std_probability": 0.05160814676838015,
+                        "min_probability": 0.6013951301574707,
+                        "max_probability": 0.9006666541099548,
+                        "fake_fraction_at_050": 1.0,
+                        "fake_fraction_at_078": 0.20270270270270271
+                    },
+                    {
+                        "source": "878_866",
+                        "label": 1,
+                        "class_name": "FAKE",
+                        "frames": 148,
+                        "mean_probability": 0.8273745779250119,
+                        "median_probability": 0.830827534198761,
+                        "std_probability": 0.03493925500022362,
+                        "min_probability": 0.6906312704086304,
+                        "max_probability": 0.9002379179000854,
+                        "fake_fraction_at_050": 1.0,
+                        "fake_fraction_at_078": 0.9121621621621622
+                    }
+                ],
+                "source_consistency": {
+                    "threshold_0.50": [
+                        {
+                            "source": "866",
+                            "actual": "REAL",
+                            "mean_probability": 0.8545987489176732,
+                            "predicted": "FAKE",
+                            "correct": false,
+                            "frames": 102
+                        },
+                        {
+                            "source": "866_878",
+                            "actual": "FAKE",
+                            "mean_probability": 0.9113370419717303,
+                            "predicted": "FAKE",
+                            "correct": true,
+                            "frames": 102
+                        },
+                        {
+                            "source": "878",
+                            "actual": "REAL",
+                            "mean_probability": 0.7421400075828707,
+                            "predicted": "FAKE",
+                            "correct": false,
+                            "frames": 148
+                        },
+                        {
+                            "source": "878_866",
+                            "actual": "FAKE",
+                            "mean_probability": 0.8273745779250119,
+                            "predicted": "FAKE",
+                            "correct": true,
+                            "frames": 148
+                        }
+                    ],
+                    "threshold_0.78": [
+                        {
+                            "source": "866",
+                            "actual": "REAL",
+                            "mean_probability": 0.8545987489176732,
+                            "predicted": "FAKE",
+                            "correct": false,
+                            "frames": 102
+                        },
+                        {
+                            "source": "866_878",
+                            "actual": "FAKE",
+                            "mean_probability": 0.9113370419717303,
+                            "predicted": "FAKE",
+                            "correct": true,
+                            "frames": 102
+                        },
+                        {
+                            "source": "878",
+                            "actual": "REAL",
+                            "mean_probability": 0.7421400075828707,
+                            "predicted": "REAL",
+                            "correct": true,
+                            "frames": 148
+                        },
+                        {
+                            "source": "878_866",
+                            "actual": "FAKE",
+                            "mean_probability": 0.8273745779250119,
+                            "predicted": "FAKE",
+                            "correct": true,
+                            "frames": 148
+                        }
+                    ]
+                },
+                "hard_cases": {
+                    "false_positive_count": 250,
+                    "false_negative_count": 0,
+                    "top_false_positives": [
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0100.jpg",
+                            "source": "866",
+                            "probability": 0.9236157536506653
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0475.jpg",
+                            "source": "866",
+                            "probability": 0.9125440120697021
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0045.jpg",
+                            "source": "866",
+                            "probability": 0.9103555083274841
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0320.jpg",
+                            "source": "866",
+                            "probability": 0.9093855023384094
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0465.jpg",
+                            "source": "866",
+                            "probability": 0.9081443548202515
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0255.jpg",
+                            "source": "866",
+                            "probability": 0.9080156087875366
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0105.jpg",
+                            "source": "866",
+                            "probability": 0.9074013233184814
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0300.jpg",
+                            "source": "866",
+                            "probability": 0.906731128692627
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0220.jpg",
+                            "source": "866",
+                            "probability": 0.9025503396987915
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0290.jpg",
+                            "source": "866",
+                            "probability": 0.9008032083511353
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_878_frame_0200.jpg",
+                            "source": "878",
+                            "probability": 0.9006666541099548
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0040.jpg",
+                            "source": "866",
+                            "probability": 0.9001302719116211
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0340.jpg",
+                            "source": "866",
+                            "probability": 0.9000675678253174
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0015.jpg",
+                            "source": "866",
+                            "probability": 0.8998903632164001
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0305.jpg",
+                            "source": "866",
+                            "probability": 0.8995515704154968
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0090.jpg",
+                            "source": "866",
+                            "probability": 0.8984110355377197
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0485.jpg",
+                            "source": "866",
+                            "probability": 0.8976899981498718
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0415.jpg",
+                            "source": "866",
+                            "probability": 0.8929253816604614
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0225.jpg",
+                            "source": "866",
+                            "probability": 0.8928917646408081
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\validation\\real\\face_866_frame_0385.jpg",
+                            "source": "866",
+                            "probability": 0.892772376537323
+                        }
+                    ],
+                    "top_false_negatives": []
+                }
+            }
+        },
+        "6a_vs_6j_at_0.50": {
+            "accuracy": {
+                "6A": 0.5,
+                "6J": 0.5,
+                "change": 0.0
+            },
+            "precision": {
+                "6A": 0.5,
+                "6J": 0.5,
+                "change": 0.0
+            },
+            "recall": {
+                "6A": 1.0,
+                "6J": 1.0,
+                "change": 0.0
+            },
+            "f1": {
+                "6A": 0.6666666666666666,
+                "6J": 0.6666666666666666,
+                "change": 0.0
+            },
+            "balanced_accuracy": {
+                "6A": 0.5,
+                "6J": 0.5,
+                "change": 0.0
+            },
+            "roc_auc": {
+                "6A": 0.7739199999999999,
+                "6J": 0.783744,
+                "change": 0.009824000000000055
+            },
+            "brier_score": {
+                "6A": 0.2843625322517786,
+                "6J": 0.32407945344134914,
+                "change": 0.03971692118957054
+            }
+        }
+    },
+    "test": {
+        "results": {
+            "samples": 356,
+            "file_paths": [
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0000.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0005.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0010.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0015.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0020.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0025.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0030.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0035.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0040.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0045.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0050.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0055.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0060.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0065.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0070.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0075.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0080.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0085.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0090.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0095.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0100.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0105.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0110.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0115.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0120.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0125.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0130.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0135.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0140.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0145.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0150.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0155.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0160.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0165.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0170.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0175.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0180.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0185.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0190.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0195.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0200.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0205.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0210.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0215.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0220.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0225.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0230.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0235.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0240.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0245.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0250.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0255.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0260.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0265.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0270.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0275.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0280.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0285.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0290.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0295.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0300.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0305.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0310.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0315.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0320.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0325.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0330.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0335.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0340.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0345.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0350.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0355.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0360.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0365.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0370.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0375.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0380.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0385.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0000.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0005.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0010.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0015.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0020.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0025.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0030.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0035.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0040.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0045.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0050.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0055.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0060.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0065.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0070.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0075.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0080.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0085.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0090.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0095.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0100.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0105.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0110.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0115.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0120.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0125.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0130.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0135.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0140.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0145.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0150.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0155.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0160.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0165.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0170.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0175.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0180.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0185.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0190.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0195.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0200.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0205.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0210.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0215.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0220.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0225.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0230.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0235.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0240.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0245.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0250.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0255.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0260.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0265.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0270.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0275.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0280.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0285.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0290.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0295.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0300.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0305.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0310.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0315.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0320.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0325.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0330.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0335.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0340.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0345.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0350.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0355.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0360.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0365.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0370.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0375.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0380.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0385.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0390.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0395.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0400.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0405.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0410.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0415.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0420.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0425.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0430.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0435.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0440.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0445.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0450.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0455.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0460.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0465.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0470.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0475.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0480.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0485.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0490.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0495.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_253_frame_0500.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0000.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0005.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0010.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0015.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0020.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0025.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0035.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0040.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0050.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0055.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0060.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0065.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0070.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0075.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0080.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0085.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0090.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0095.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0100.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0105.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0110.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0115.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0120.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0125.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0130.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0135.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0140.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0145.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0150.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0155.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0160.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0165.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0170.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0175.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0180.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0185.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0190.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0195.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0200.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0205.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0210.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0215.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0220.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0225.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0230.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0235.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0240.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0245.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0250.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0255.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0260.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0265.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0270.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0275.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0280.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0285.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0290.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0295.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0300.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0305.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0310.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0315.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0320.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0325.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0330.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0335.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0340.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0345.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0350.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0355.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0360.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0365.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0370.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0375.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0380.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0385.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0000.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0005.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0010.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0015.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0020.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0025.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0030.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0035.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0040.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0045.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0050.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0055.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0060.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0065.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0070.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0075.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0080.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0085.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0090.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0095.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0100.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0105.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0110.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0115.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0120.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0125.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0130.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0135.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0140.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0145.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0150.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0155.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0160.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0165.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0170.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0175.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0180.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0185.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0190.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0195.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0200.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0205.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0210.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0215.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0220.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0225.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0230.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0235.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0240.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0245.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0250.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0255.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0260.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0265.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0270.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0275.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0280.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0285.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0290.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0295.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0300.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0305.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0310.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0315.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0320.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0325.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0330.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0335.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0340.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0345.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0350.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0355.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0360.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0365.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0370.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0375.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0380.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0385.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0390.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0395.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0400.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0405.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0410.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0415.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0420.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0425.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0430.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0435.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0440.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0445.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0450.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0455.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0460.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0465.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0470.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0475.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0480.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0485.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0490.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0495.jpg",
+                "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_253_183_frame_0500.jpg"
+            ],
+            "6A": {
+                "frame_level": {
+                    "threshold_0.50": {
+                        "threshold": 0.5,
+                        "accuracy": 0.8651685393258427,
+                        "precision": 0.9271523178807947,
+                        "recall": 0.7909604519774012,
+                        "f1": 0.8536585365853658,
+                        "balanced_accuracy": 0.8647539690054604,
+                        "roc_auc": 0.9637029321718272,
+                        "brier_score": 0.14283556710852513,
+                        "confusion_matrix": [
+                            [
+                                168,
+                                11
+                            ],
+                            [
+                                37,
+                                140
+                            ]
+                        ],
+                        "samples": 356
+                    },
+                    "threshold_0.78": {
+                        "threshold": 0.78,
+                        "accuracy": 0.5084269662921348,
+                        "precision": 1.0,
+                        "recall": 0.011299435028248588,
+                        "f1": 0.0223463687150838,
+                        "balanced_accuracy": 0.5056497175141242,
+                        "roc_auc": 0.9637029321718272,
+                        "brier_score": 0.14283556710852513,
+                        "confusion_matrix": [
+                            [
+                                179,
+                                0
+                            ],
+                            [
+                                175,
+                                2
+                            ]
+                        ],
+                        "samples": 356
+                    }
+                },
+                "probability_summary": {
+                    "real": {
+                        "count": 179,
+                        "mean": 0.27788315988119755,
+                        "median": 0.20975647866725922,
+                        "min": 0.08123917877674103,
+                        "max": 0.6677277088165283,
+                        "std": 0.14127154985882473
+                    },
+                    "fake": {
+                        "count": 177,
+                        "mean": 0.5727183242975655,
+                        "median": 0.5781677961349487,
+                        "min": 0.3929930627346039,
+                        "max": 0.8124021887779236,
+                        "std": 0.08025410810702414
+                    },
+                    "mean_separation": 0.294835164416368
+                },
+                "source_level": {
+                    "threshold_0.50": {
+                        "threshold": 0.5,
+                        "accuracy": 1.0,
+                        "precision": 1.0,
+                        "recall": 1.0,
+                        "f1": 1.0,
+                        "balanced_accuracy": 1.0,
+                        "roc_auc": 1.0,
+                        "brier_score": 0.14687385617406262,
+                        "confusion_matrix": [
+                            [
+                                2,
+                                0
+                            ],
+                            [
+                                0,
+                                2
+                            ]
+                        ],
+                        "samples": 4
+                    }
+                },
+                "sources": [
+                    {
+                        "source": "183",
+                        "label": 0,
+                        "class_name": "REAL",
+                        "frames": 78,
+                        "mean_probability": 0.4260802452380841,
+                        "median_probability": 0.414816290140152,
+                        "std_probability": 0.069226245633017,
+                        "min_probability": 0.3110975921154022,
+                        "max_probability": 0.6677277088165283,
+                        "fake_fraction_at_050": 0.14102564102564102,
+                        "fake_fraction_at_078": 0.0
+                    },
+                    {
+                        "source": "183_253",
+                        "label": 1,
+                        "class_name": "FAKE",
+                        "frames": 76,
+                        "mean_probability": 0.523784380994345,
+                        "median_probability": 0.5183541178703308,
+                        "std_probability": 0.06779891487757614,
+                        "min_probability": 0.3929930627346039,
+                        "max_probability": 0.6850355863571167,
+                        "fake_fraction_at_050": 0.5657894736842105,
+                        "fake_fraction_at_078": 0.0
+                    },
+                    {
+                        "source": "253",
+                        "label": 0,
+                        "class_name": "REAL",
+                        "frames": 101,
+                        "mean_probability": 0.16343392564518616,
+                        "median_probability": 0.15813778340816498,
+                        "std_probability": 0.040123017164275375,
+                        "min_probability": 0.08123917877674103,
+                        "max_probability": 0.2841261923313141,
+                        "fake_fraction_at_050": 0.0,
+                        "fake_fraction_at_078": 0.0
+                    },
+                    {
+                        "source": "253_183",
+                        "label": 1,
+                        "class_name": "FAKE",
+                        "frames": 101,
+                        "mean_probability": 0.6095399053970186,
+                        "median_probability": 0.5998989343643188,
+                        "std_probability": 0.06834218358293695,
+                        "min_probability": 0.48865678906440735,
+                        "max_probability": 0.8124021887779236,
+                        "fake_fraction_at_050": 0.9603960396039604,
+                        "fake_fraction_at_078": 0.019801980198019802
+                    }
+                ],
+                "hard_cases": {
+                    "false_positive_count": 11,
+                    "false_negative_count": 37,
+                    "top_false_positives": [
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0010.jpg",
+                            "source": "183",
+                            "probability": 0.6677277088165283
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0020.jpg",
+                            "source": "183",
+                            "probability": 0.5829950571060181
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0355.jpg",
+                            "source": "183",
+                            "probability": 0.5762245655059814
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0340.jpg",
+                            "source": "183",
+                            "probability": 0.5731586217880249
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0380.jpg",
+                            "source": "183",
+                            "probability": 0.5518283247947693
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0300.jpg",
+                            "source": "183",
+                            "probability": 0.5426914691925049
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0295.jpg",
+                            "source": "183",
+                            "probability": 0.5419918298721313
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0005.jpg",
+                            "source": "183",
+                            "probability": 0.5415691137313843
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0345.jpg",
+                            "source": "183",
+                            "probability": 0.5326467752456665
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0350.jpg",
+                            "source": "183",
+                            "probability": 0.5220993161201477
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0200.jpg",
+                            "source": "183",
+                            "probability": 0.5218242406845093
+                        }
+                    ],
+                    "top_false_negatives": [
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0075.jpg",
+                            "source": "183_253",
+                            "probability": 0.3929930627346039
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0105.jpg",
+                            "source": "183_253",
+                            "probability": 0.41572627425193787
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0125.jpg",
+                            "source": "183_253",
+                            "probability": 0.41643667221069336
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0080.jpg",
+                            "source": "183_253",
+                            "probability": 0.41884908080101013
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0070.jpg",
+                            "source": "183_253",
+                            "probability": 0.4269431531429291
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0110.jpg",
+                            "source": "183_253",
+                            "probability": 0.4271072447299957
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0095.jpg",
+                            "source": "183_253",
+                            "probability": 0.4409223794937134
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0180.jpg",
+                            "source": "183_253",
+                            "probability": 0.4438238739967346
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0175.jpg",
+                            "source": "183_253",
+                            "probability": 0.4444918930530548
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0115.jpg",
+                            "source": "183_253",
+                            "probability": 0.44749715924263
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0255.jpg",
+                            "source": "183_253",
+                            "probability": 0.4487862288951874
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0120.jpg",
+                            "source": "183_253",
+                            "probability": 0.45085275173187256
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0090.jpg",
+                            "source": "183_253",
+                            "probability": 0.4510428011417389
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0170.jpg",
+                            "source": "183_253",
+                            "probability": 0.4552237391471863
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0100.jpg",
+                            "source": "183_253",
+                            "probability": 0.4573895037174225
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0050.jpg",
+                            "source": "183_253",
+                            "probability": 0.45838600397109985
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0035.jpg",
+                            "source": "183_253",
+                            "probability": 0.45986849069595337
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0250.jpg",
+                            "source": "183_253",
+                            "probability": 0.4607079029083252
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0025.jpg",
+                            "source": "183_253",
+                            "probability": 0.4628954231739044
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0165.jpg",
+                            "source": "183_253",
+                            "probability": 0.4676631689071655
+                        }
+                    ]
+                }
+            },
+            "6J": {
+                "frame_level": {
+                    "threshold_0.50": {
+                        "threshold": 0.5,
+                        "accuracy": 0.8764044943820225,
+                        "precision": 0.9403973509933775,
+                        "recall": 0.8022598870056498,
+                        "f1": 0.8658536585365854,
+                        "balanced_accuracy": 0.8759902786983556,
+                        "roc_auc": 0.9758229965596692,
+                        "brier_score": 0.11032363464340761,
+                        "confusion_matrix": [
+                            [
+                                170,
+                                9
+                            ],
+                            [
+                                35,
+                                142
+                            ]
+                        ],
+                        "samples": 356
+                    },
+                    "threshold_0.78": {
+                        "threshold": 0.78,
+                        "accuracy": 0.5561797752808989,
+                        "precision": 1.0,
+                        "recall": 0.10734463276836158,
+                        "f1": 0.19387755102040816,
+                        "balanced_accuracy": 0.5536723163841808,
+                        "roc_auc": 0.9758229965596692,
+                        "brier_score": 0.11032363464340761,
+                        "confusion_matrix": [
+                            [
+                                179,
+                                0
+                            ],
+                            [
+                                158,
+                                19
+                            ]
+                        ],
+                        "samples": 356
+                    }
+                },
+                "probability_summary": {
+                    "real": {
+                        "count": 179,
+                        "mean": 0.19676652022080715,
+                        "median": 0.11321376264095306,
+                        "min": 0.023470863699913025,
+                        "max": 0.7206355333328247,
+                        "std": 0.15389359104581762
+                    },
+                    "fake": {
+                        "count": 177,
+                        "mean": 0.6229404549477464,
+                        "median": 0.6332329511642456,
+                        "min": 0.3508831262588501,
+                        "max": 0.9009596109390259,
+                        "std": 0.12889753497881462
+                    },
+                    "mean_separation": 0.42617393472693926
+                },
+                "source_level": {
+                    "threshold_0.50": {
+                        "threshold": 0.5,
+                        "accuracy": 1.0,
+                        "precision": 1.0,
+                        "recall": 1.0,
+                        "f1": 1.0,
+                        "balanced_accuracy": 1.0,
+                        "roc_auc": 1.0,
+                        "brier_score": 0.11378477130887285,
+                        "confusion_matrix": [
+                            [
+                                2,
+                                0
+                            ],
+                            [
+                                0,
+                                2
+                            ]
+                        ],
+                        "samples": 4
+                    },
+                    "threshold_0.78": {
+                        "threshold": 0.78,
+                        "accuracy": 0.5,
+                        "precision": 0.0,
+                        "recall": 0.0,
+                        "f1": 0.0,
+                        "balanced_accuracy": 0.5,
+                        "roc_auc": 1.0,
+                        "brier_score": 0.11378477130887285,
+                        "confusion_matrix": [
+                            [
+                                2,
+                                0
+                            ],
+                            [
+                                2,
+                                0
+                            ]
+                        ],
+                        "samples": 4
+                    }
+                },
+                "sources": [
+                    {
+                        "source": "183",
+                        "label": 0,
+                        "class_name": "REAL",
+                        "frames": 78,
+                        "mean_probability": 0.35209422291089326,
+                        "median_probability": 0.34062665700912476,
+                        "std_probability": 0.10126706572916286,
+                        "min_probability": 0.19826364517211914,
+                        "max_probability": 0.7206355333328247,
+                        "fake_fraction_at_050": 0.11538461538461539,
+                        "fake_fraction_at_078": 0.0
+                    },
+                    {
+                        "source": "183_253",
+                        "label": 1,
+                        "class_name": "FAKE",
+                        "frames": 76,
+                        "mean_probability": 0.5102568429551626,
+                        "median_probability": 0.508588582277298,
+                        "std_probability": 0.09090440557853649,
+                        "min_probability": 0.3508831262588501,
+                        "max_probability": 0.7221499681472778,
+                        "fake_fraction_at_050": 0.5394736842105263,
+                        "fake_fraction_at_078": 0.0
+                    },
+                    {
+                        "source": "253",
+                        "label": 0,
+                        "class_name": "REAL",
+                        "frames": 101,
+                        "mean_probability": 0.07681047259876043,
+                        "median_probability": 0.06954769790172577,
+                        "std_probability": 0.03211844116631665,
+                        "min_probability": 0.023470863699913025,
+                        "max_probability": 0.19012433290481567,
+                        "fake_fraction_at_050": 0.0,
+                        "fake_fraction_at_078": 0.0
+                    },
+                    {
+                        "source": "253_183",
+                        "label": 1,
+                        "class_name": "FAKE",
+                        "frames": 101,
+                        "mean_probability": 0.707732083773849,
+                        "median_probability": 0.703305721282959,
+                        "std_probability": 0.07844884053444141,
+                        "min_probability": 0.5454222559928894,
+                        "max_probability": 0.9009596109390259,
+                        "fake_fraction_at_050": 1.0,
+                        "fake_fraction_at_078": 0.18811881188118812
+                    }
+                ],
+                "source_consistency": {
+                    "threshold_0.50": [
+                        {
+                            "source": "183",
+                            "actual": "REAL",
+                            "mean_probability": 0.35209422291089326,
+                            "predicted": "REAL",
+                            "correct": true,
+                            "frames": 78
+                        },
+                        {
+                            "source": "183_253",
+                            "actual": "FAKE",
+                            "mean_probability": 0.5102568429551626,
+                            "predicted": "FAKE",
+                            "correct": true,
+                            "frames": 76
+                        },
+                        {
+                            "source": "253",
+                            "actual": "REAL",
+                            "mean_probability": 0.07681047259876043,
+                            "predicted": "REAL",
+                            "correct": true,
+                            "frames": 101
+                        },
+                        {
+                            "source": "253_183",
+                            "actual": "FAKE",
+                            "mean_probability": 0.707732083773849,
+                            "predicted": "FAKE",
+                            "correct": true,
+                            "frames": 101
+                        }
+                    ],
+                    "threshold_0.78": [
+                        {
+                            "source": "183",
+                            "actual": "REAL",
+                            "mean_probability": 0.35209422291089326,
+                            "predicted": "REAL",
+                            "correct": true,
+                            "frames": 78
+                        },
+                        {
+                            "source": "183_253",
+                            "actual": "FAKE",
+                            "mean_probability": 0.5102568429551626,
+                            "predicted": "REAL",
+                            "correct": false,
+                            "frames": 76
+                        },
+                        {
+                            "source": "253",
+                            "actual": "REAL",
+                            "mean_probability": 0.07681047259876043,
+                            "predicted": "REAL",
+                            "correct": true,
+                            "frames": 101
+                        },
+                        {
+                            "source": "253_183",
+                            "actual": "FAKE",
+                            "mean_probability": 0.707732083773849,
+                            "predicted": "REAL",
+                            "correct": false,
+                            "frames": 101
+                        }
+                    ]
+                },
+                "hard_cases": {
+                    "false_positive_count": 9,
+                    "false_negative_count": 35,
+                    "top_false_positives": [
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0010.jpg",
+                            "source": "183",
+                            "probability": 0.7206355333328247
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0020.jpg",
+                            "source": "183",
+                            "probability": 0.5895471572875977
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0355.jpg",
+                            "source": "183",
+                            "probability": 0.5704149007797241
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0340.jpg",
+                            "source": "183",
+                            "probability": 0.5670161247253418
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0380.jpg",
+                            "source": "183",
+                            "probability": 0.5417733192443848
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0005.jpg",
+                            "source": "183",
+                            "probability": 0.5416066646575928
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0300.jpg",
+                            "source": "183",
+                            "probability": 0.5168721675872803
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0345.jpg",
+                            "source": "183",
+                            "probability": 0.5130272507667542
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\real\\face_183_frame_0295.jpg",
+                            "source": "183",
+                            "probability": 0.5045299530029297
+                        }
+                    ],
+                    "top_false_negatives": [
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0125.jpg",
+                            "source": "183_253",
+                            "probability": 0.3508831262588501
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0075.jpg",
+                            "source": "183_253",
+                            "probability": 0.35672762989997864
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0105.jpg",
+                            "source": "183_253",
+                            "probability": 0.36627358198165894
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0110.jpg",
+                            "source": "183_253",
+                            "probability": 0.38376083970069885
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0080.jpg",
+                            "source": "183_253",
+                            "probability": 0.38935402035713196
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0070.jpg",
+                            "source": "183_253",
+                            "probability": 0.39309161901474
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0120.jpg",
+                            "source": "183_253",
+                            "probability": 0.3944992423057556
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0115.jpg",
+                            "source": "183_253",
+                            "probability": 0.3967951238155365
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0255.jpg",
+                            "source": "183_253",
+                            "probability": 0.40366795659065247
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0285.jpg",
+                            "source": "183_253",
+                            "probability": 0.40414026379585266
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0170.jpg",
+                            "source": "183_253",
+                            "probability": 0.4072660803794861
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0095.jpg",
+                            "source": "183_253",
+                            "probability": 0.40729600191116333
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0180.jpg",
+                            "source": "183_253",
+                            "probability": 0.41493451595306396
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0140.jpg",
+                            "source": "183_253",
+                            "probability": 0.41645103693008423
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0250.jpg",
+                            "source": "183_253",
+                            "probability": 0.4174916446208954
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0165.jpg",
+                            "source": "183_253",
+                            "probability": 0.4218134582042694
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0090.jpg",
+                            "source": "183_253",
+                            "probability": 0.4229670464992523
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0100.jpg",
+                            "source": "183_253",
+                            "probability": 0.4307410717010498
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0175.jpg",
+                            "source": "183_253",
+                            "probability": 0.43197697401046753
+                        },
+                        {
+                            "file": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test\\fake\\face_183_253_frame_0060.jpg",
+                            "source": "183_253",
+                            "probability": 0.4368210434913635
+                        }
+                    ]
+                }
+            }
+        },
+        "6a_vs_6j_at_0.50": {
+            "accuracy": {
+                "6A": 0.8651685393258427,
+                "6J": 0.8764044943820225,
+                "change": 0.011235955056179803
+            },
+            "precision": {
+                "6A": 0.9271523178807947,
+                "6J": 0.9403973509933775,
+                "change": 0.013245033112582849
+            },
+            "recall": {
+                "6A": 0.7909604519774012,
+                "6J": 0.8022598870056498,
+                "change": 0.011299435028248594
+            },
+            "f1": {
+                "6A": 0.8536585365853658,
+                "6J": 0.8658536585365854,
+                "change": 0.012195121951219523
+            },
+            "balanced_accuracy": {
+                "6A": 0.8647539690054604,
+                "6J": 0.8759902786983556,
+                "change": 0.01123630969289513
+            },
+            "roc_auc": {
+                "6A": 0.9637029321718272,
+                "6J": 0.9758229965596692,
+                "change": 0.012120064387841967
+            },
+            "brier_score": {
+                "6A": 0.14283556710852513,
+                "6J": 0.11032363464340761,
+                "change": -0.03251193246511752
+            }
+        }
+    }
+}

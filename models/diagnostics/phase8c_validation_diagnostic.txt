@@ -1,0 +1,298 @@
+
+==============================================================================
+CHECKING PATHS
+==============================================================================
+Project                 : FOUND -> D:\royal\my projects\realtimedeepfake
+Dataset                 : FOUND -> D:\royal\my projects\realtimedeepfake\dataset\split_v2
+Train                   : FOUND -> D:\royal\my projects\realtimedeepfake\dataset\split_v2\train
+Validation              : FOUND -> D:\royal\my projects\realtimedeepfake\dataset\split_v2\validation
+Test                    : FOUND -> D:\royal\my projects\realtimedeepfake\dataset\split_v2\test
+Phase 8C best model     : FOUND -> D:\royal\my projects\realtimedeepfake\models\saved\deepfake_efficientnetb0_phase8c_source_generalized_fixed_best.keras
+Diagnostics             : FOUND -> D:\royal\my projects\realtimedeepfake\models\diagnostics
+
+==============================================================================
+TEST DATA SAFETY CHECK
+==============================================================================
+Test images discovered : 356
+Test data loaded       : NO
+Test predictions       : NO
+Test labels used      : NO
+Test threshold        : NO
+
+==============================================================================
+BUILDING VALIDATION RECORDS
+==============================================================================
+Validation records : 500
+Validation errors  : 0
+
+==============================================================================
+VALIDATION LABEL AUDIT
+==============================================================================
+FAKE = 0 : 250
+REAL = 1 : 250
+
+==============================================================================
+VALIDATION SOURCE AUDIT
+==============================================================================
+866                  N= 102 REAL= 102 FAKE=   0
+866_878              N= 102 REAL=   0 FAKE= 102
+878                  N= 148 REAL= 148 FAKE=   0
+878_866              N= 148 REAL=   0 FAKE= 148
+
+==============================================================================
+LOADING PHASE 8C BEST MODEL
+==============================================================================
+Model: D:\royal\my projects\realtimedeepfake\models\saved\deepfake_efficientnetb0_phase8c_source_generalized_fixed_best.keras
+Model loaded successfully.
+Parameters: 4,213,668
+
+MODEL CONVENTION:
+RAW MODEL OUTPUT = REAL probability
+0.0 -> FAKE
+1.0 -> REAL
+
+==============================================================================
+BUILDING VALIDATION TENSOR
+==============================================================================
+Validation tensor shape: (500, 224, 224, 3)
+Validation labels shape: (500,)
+External /255 normalization: NO
+
+==============================================================================
+GENERATING VALIDATION PREDICTIONS
+==============================================================================
+Predictions generated: 500
+
+==============================================================================
+VALIDATION PROBABILITY AUDIT
+==============================================================================
+REAL probability min : 0.000912551
+REAL probability max : 0.452108532
+REAL probability mean: 0.038820386
+REAL probability med : 0.017010611
+
+REAL-class probability mean: 0.059374157
+FAKE-class probability mean: 0.018266616
+Mean class probability gap : 0.041107543
+
+==============================================================================
+GLOBAL VALIDATION METRICS
+==============================================================================
+ROC-AUC : 0.731824
+PR-AUC  : 0.775760
+
+==============================================================================
+PROBABILITY CALIBRATION
+==============================================================================
+Brier score : 0.444735
+Log loss    : 1.753532
+
+==============================================================================
+THRESHOLD SWEEP
+==============================================================================
+
+==============================================================================
+BEST VALIDATION OPERATING POINTS
+==============================================================================
+
+BEST_BALANCED_ACCURACY
+threshold           : 0.034000
+accuracy            : 0.712000
+precision           : 0.801136
+recall              : 0.564000
+specificity         : 0.860000
+f1                  : 0.661972
+balanced_accuracy   : 0.712000
+fpr                 : 0.140000
+fnr                 : 0.436000
+tn                  : 215
+fp                  : 35
+fn                  : 109
+tp                  : 141
+
+BEST_F1
+threshold           : 0.005000
+accuracy            : 0.594000
+precision           : 0.558313
+recall              : 0.900000
+specificity         : 0.288000
+f1                  : 0.689127
+balanced_accuracy   : 0.594000
+fpr                 : 0.712000
+fnr                 : 0.100000
+tn                  : 72
+fp                  : 178
+fn                  : 25
+tp                  : 225
+
+BEST_ACCURACY
+threshold           : 0.034000
+accuracy            : 0.712000
+precision           : 0.801136
+recall              : 0.564000
+specificity         : 0.860000
+f1                  : 0.661972
+balanced_accuracy   : 0.712000
+fpr                 : 0.140000
+fnr                 : 0.436000
+tn                  : 215
+fp                  : 35
+fn                  : 109
+tp                  : 141
+
+BEST_PRECISION
+threshold           : 0.165000
+accuracy            : 0.532000
+precision           : 1.000000
+recall              : 0.064000
+specificity         : 1.000000
+f1                  : 0.120301
+balanced_accuracy   : 0.532000
+fpr                 : 0.000000
+fnr                 : 0.936000
+tn                  : 250
+fp                  : 0
+fn                  : 234
+tp                  : 16
+
+BEST_RECALL
+threshold           : 0.001000
+accuracy            : 0.498000
+precision           : 0.498998
+recall              : 0.996000
+specificity         : 0.000000
+f1                  : 0.664887
+balanced_accuracy   : 0.498000
+fpr                 : 1.000000
+fnr                 : 0.004000
+tn                  : 0
+fp                  : 250
+fn                  : 1
+tp                  : 249
+
+BEST_SPECIFICITY
+threshold           : 0.165000
+accuracy            : 0.532000
+precision           : 1.000000
+recall              : 0.064000
+specificity         : 1.000000
+f1                  : 0.120301
+balanced_accuracy   : 0.532000
+fpr                 : 0.000000
+fnr                 : 0.936000
+tn                  : 250
+fp                  : 0
+fn                  : 234
+tp                  : 16
+
+==============================================================================
+HIGH-CONFIDENCE VALIDATION THRESHOLD CANDIDATES
+==============================================================================
+No threshold simultaneously achieved Recall >= 0.80 and Specificity >= 0.50.
+
+==============================================================================
+LOCAL THRESHOLD ROBUSTNESS
+==============================================================================
+No local threshold region satisfies Recall >= 0.80 and Specificity >= 0.50.
+
+==============================================================================
+SOURCE-WISE VALIDATION PERFORMANCE
+==============================================================================
+
+SOURCE: 866
+N                 : 102
+REAL              : 102
+FAKE              : 0
+Mean probability  : 0.010128714
+Median probability: 0.008289134
+Minimum           : 0.000912551
+Maximum           : 0.037974171
+Accuracy          : 0.0098
+Recall            : 0.0098
+Specificity       : 0.0000
+
+SOURCE: 866_878
+N                 : 102
+REAL              : 0
+FAKE              : 102
+Mean probability  : 0.004351416
+Median probability: 0.003879982
+Minimum           : 0.001716957
+Maximum           : 0.010074877
+Accuracy          : 1.0000
+Recall            : 0.0000
+Specificity       : 1.0000
+
+SOURCE: 878
+N                 : 148
+REAL              : 148
+FAKE              : 0
+Mean probability  : 0.093313575
+Median probability: 0.081158578
+Minimum           : 0.011218498
+Maximum           : 0.452108532
+Accuracy          : 0.9459
+Recall            : 0.9459
+Specificity       : 0.0000
+
+SOURCE: 878_866
+N                 : 148
+REAL              : 0
+FAKE              : 148
+Mean probability  : 0.027856823
+Median probability: 0.020536004
+Minimum           : 0.004309631
+Maximum           : 0.164474741
+Accuracy          : 0.7635
+Recall            : 0.0000
+Specificity       : 0.7635
+
+==============================================================================
+BOOTSTRAP CONFIDENCE INTERVALS
+==============================================================================
+roc_auc           : mean=0.732941 95% CI=[0.688227, 0.776176]
+pr_auc            : mean=0.776989 95% CI=[0.727032, 0.822987]
+accuracy          : mean=0.712920 95% CI=[0.672000, 0.750000]
+precision         : mean=0.801711 95% CI=[0.744315, 0.857955]
+recall            : mean=0.565044 95% CI=[0.502040, 0.623026]
+specificity       : mean=0.860507 95% CI=[0.818547, 0.900834]
+f1                : mean=0.662397 95% CI=[0.608906, 0.711580]
+balanced_accuracy : mean=0.712775 95% CI=[0.676320, 0.748705]
+
+==============================================================================
+THRESHOLD MARGIN ANALYSIS
+==============================================================================
+Threshold: 0.034000
+Minimum margin: -0.033087
+Maximum margin: 0.418109
+Mean absolute margin: 0.034520
+Samples within ±0.001: 7 (1.40%)
+Samples within ±0.002: 10 (2.00%)
+Samples within ±0.005: 25 (5.00%)
+Samples within ±0.010: 51 (10.20%)
+
+==============================================================================
+PHASE 8C VALIDATION VERDICT
+==============================================================================
+Ranking verdict    : MODERATE_VALIDATION_DISCRIMINATION
+Operating verdict  : USEFUL_VALIDATION_OPERATING_POINT
+Threshold verdict   : NO_STRONG_LOCAL_THRESHOLD_REGION
+
+ROC-AUC            : 0.731824
+PR-AUC             : 0.775760
+Best balanced acc  : 0.712000
+Best threshold     : 0.034000
+Best recall        : 0.564000
+Best specificity   : 0.860000
+Best F1            : 0.661972
+
+==============================================================================
+FINAL SAFETY CHECK
+==============================================================================
+Training performed       : NO
+Model weights modified   : NO
+Dataset modified         : NO
+Test data loaded         : NO
+Test predictions         : NO
+Test labels used         : NO
+Final test threshold     : NO

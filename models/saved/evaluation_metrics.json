@@ -1,0 +1,57 @@
+{
+    "project": "Real-Time Deepfake Detection",
+    "model": "EfficientNetB0",
+    "dataset": "split_v2",
+    "image_size": [
+        224,
+        224
+    ],
+    "class_mapping": {
+        "0": "REAL",
+        "1": "FAKE"
+    },
+    "validation": {
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1_score": 0.6666666666666666,
+        "roc_auc": 0.7739199999999999,
+        "confusion_matrix": [
+            [
+                0,
+                250
+            ],
+            [
+                0,
+                250
+            ]
+        ],
+        "samples": 500,
+        "average_real_probability": 0.7167618813514709,
+        "average_fake_probability": 0.7807673635482788,
+        "real_probability_std": 0.06169949645487699,
+        "fake_probability_std": 0.05574668932391116
+    },
+    "test": {
+        "accuracy": 0.8651685393258427,
+        "precision": 0.9271523178807947,
+        "recall": 0.7909604519774012,
+        "f1_score": 0.8536585365853658,
+        "roc_auc": 0.9637029321718272,
+        "confusion_matrix": [
+            [
+                168,
+                11
+            ],
+            [
+                37,
+                140
+            ]
+        ],
+        "samples": 356,
+        "average_real_probability": 0.27788315988119755,
+        "average_fake_probability": 0.5727183242975655,
+        "real_probability_std": 0.14127154985882473,
+        "fake_probability_std": 0.08025410810702414
+    }
+}

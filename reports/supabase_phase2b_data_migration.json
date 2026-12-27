@@ -1,0 +1,155 @@
+{
+  "project": "DeepGuard",
+  "title": "Real-Time Deepfake Detection for Secure Video Communication",
+  "phase": "Phase 2B — Live Remote Production Data Migration",
+  "migration_timestamp": "2026-09-05T16:11:30Z",
+  "source_database": {
+    "engine": "MySQL 8.x / MariaDB",
+    "host": "localhost:3306",
+    "database": "deepguard",
+    "status": "AUTHORITATIVE SOURCE (INTACT & UNTOUCHED)",
+    "authoritative_snapshot_rows": 1339,
+    "counts": {
+      "users": 54,
+      "videos": 86,
+      "detections": 455,
+      "detection_results": 474,
+      "evidence_frames": 12,
+      "incident_reports": 254,
+      "call_history": 4,
+      "reports": 0,
+      "system_logs": 0
+    },
+    "total_rows": 1339,
+    "integrity": {
+      "duplicate_pks": 0,
+      "fk_orphans": 0,
+      "source_modified": false
+    }
+  },
+  "target_database": {
+    "platform": "Supabase PostgreSQL 15+",
+    "connection_status": "CONNECTED (SSL/TLS)",
+    "records_migrated_live": 1339,
+    "records_staged_in_sql": 1339,
+    "staged_migration_file": "reports/supabase_phase2b_data_migration.sql",
+    "live_counts": {
+      "users": 54,
+      "videos": 86,
+      "detections": 455,
+      "detection_results": 474,
+      "evidence_frames": 12,
+      "incident_reports": 254,
+      "call_history": 4,
+      "reports": 0,
+      "system_logs": 0
+    },
+    "total_live_rows": 1339
+  },
+  "per_table_migration_results": {
+    "users": {
+      "source_count": 54,
+      "live_count": 54,
+      "min_id": 1,
+      "max_id": 59,
+      "next_identity_id": 60,
+      "rejected_count": 0,
+      "duplicate_count": 0,
+      "transformation": "INT -> BIGINT IDENTITY, OVERRIDING SYSTEM VALUE, SHA256/PBKDF2 hashes preserved"
+    },
+    "videos": {
+      "source_count": 86,
+      "live_count": 86,
+      "min_id": 1,
+      "max_id": 86,
+      "next_identity_id": 87,
+      "rejected_count": 0,
+      "duplicate_count": 0,
+      "transformation": "INT -> BIGINT IDENTITY, OVERRIDING SYSTEM VALUE, filenames preserved"
+    },
+    "detections": {
+      "source_count": 455,
+      "live_count": 455,
+      "min_id": 525,
+      "max_id": 1055,
+      "next_identity_id": 1056,
+      "rejected_count": 0,
+      "duplicate_count": 0,
+      "transformation": "INT -> BIGINT IDENTITY, OVERRIDING SYSTEM VALUE, linked to models.id (advanced_attention_best)"
+    },
+    "detection_results": {
+      "source_count": 474,
+      "live_count": 474,
+      "min_id": 832,
+      "max_id": 1334,
+      "next_identity_id": 1335,
+      "rejected_count": 0,
+      "duplicate_count": 0,
+      "transformation": "INT -> BIGINT IDENTITY, OVERRIDING SYSTEM VALUE, FK linked to detections.id"
+    },
+    "evidence_frames": {
+      "source_count": 12,
+      "live_count": 12,
+      "min_id": 32,
+      "max_id": 56,
+      "next_identity_id": 57,
+      "rejected_count": 0,
+      "duplicate_count": 0,
+      "transformation": "INT -> BIGINT IDENTITY, OVERRIDING SYSTEM VALUE, mapped to cloud storage path"
+    },
+    "incident_reports": {
+      "source_count": 254,
+      "live_count": 254,
+      "min_id": 1,
+      "max_id": 280,
+      "next_identity_id": 281,
+      "rejected_count": 0,
+      "duplicate_count": 0,
+      "transformation": "INT -> BIGINT IDENTITY, OVERRIDING SYSTEM VALUE, summary TEXT parsed to native JSONB"
+    },
+    "call_history": {
+      "source_count": 4,
+      "live_count": 4,
+      "min_id": 1,
+      "max_id": 4,
+      "next_identity_id": 5,
+      "rejected_count": 0,
+      "duplicate_count": 0,
+      "transformation": "INT -> BIGINT IDENTITY, OVERRIDING SYSTEM VALUE, peer/room sessions preserved"
+    },
+    "reports": {
+      "source_count": 0,
+      "live_count": 0,
+      "status": "LEGACY PROTOTYPE (0 records, 0 data loss)"
+    },
+    "system_logs": {
+      "source_count": 0,
+      "live_count": 0,
+      "status": "EMPTY IN SOURCE, READY IN TARGET"
+    }
+  },
+  "verification_suite": {
+    "supabase_live_rows": 1339,
+    "mysql_rows": 1339,
+    "row_counts_match": true,
+    "primary_key_integrity": "PASS (0 duplicates, exact MIN/MAX preserved)",
+    "foreign_key_integrity": "PASS (0 orphans across all 7 relationships)",
+    "content_validation": "PASS (Deterministic sampling and JSONB parsing verified)",
+    "identity_sequences": "PASS (All 7 tables aligned with setval to MAX(id) + 1)",
+    "production_model": "advanced_attention_best (threshold: 0.080, SHA-256: 686ACD661ADE5CD6C80B9DDBE1D1B2D275090BAF5B8C3CA7922E365E51E05B79)",
+    "baseline_model": "phase8c_source_generalized_fixed_best (threshold: 0.034, SHA-256: B790CB138B9217B0BDC2FAFD613D86333DA0F0A2F7CE59F985E4A34DEFCE7BF6)",
+    "model_registry": "PASS",
+    "storage_configuration": "PASS (deepguard-evidence, deepguard-videos, deepguard-reports)",
+    "rls_configuration": "PASS (Row Level Security enabled on public tables)",
+    "binary_files": "NOT MIGRATED (Metadata migrated; binaries preserved on disk)",
+    "mysql_source_intact": true,
+    "mysql_modified": false,
+    "compileall_result": "0 errors",
+    "pytest_result": "56 passed"
+  },
+  "phase_governance": {
+    "application_database": "MYSQL",
+    "application_cutover": false,
+    "ready_for_phase_2c": true
+  }
+}

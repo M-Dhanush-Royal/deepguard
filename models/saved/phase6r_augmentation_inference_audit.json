@@ -1,0 +1,798 @@
+{
+    "phase": "6R",
+    "purpose": "Augmentation and inference audit",
+    "image_size": [
+        224,
+        224
+    ],
+    "phase_6A_layers": [
+        {
+            "index": 0,
+            "class": "InputLayer",
+            "name": "input_image",
+            "trainable": true
+        },
+        {
+            "index": 1,
+            "class": "Sequential",
+            "name": "data_augmentation",
+            "trainable": true
+        },
+        {
+            "index": 2,
+            "class": "Functional",
+            "name": "efficientnetb0",
+            "trainable": true
+        },
+        {
+            "index": 3,
+            "class": "GlobalAveragePooling2D",
+            "name": "global_average_pooling2d",
+            "trainable": true
+        },
+        {
+            "index": 4,
+            "class": "Dropout",
+            "name": "dropout",
+            "trainable": true
+        },
+        {
+            "index": 5,
+            "class": "Dense",
+            "name": "dense",
+            "trainable": true
+        },
+        {
+            "index": 6,
+            "class": "Dropout",
+            "name": "dropout_1",
+            "trainable": true
+        },
+        {
+            "index": 7,
+            "class": "Dense",
+            "name": "deepfake_probability",
+            "trainable": true
+        }
+    ],
+    "phase_6J_layers": [
+        {
+            "index": 0,
+            "class": "InputLayer",
+            "name": "input_image",
+            "trainable": true
+        },
+        {
+            "index": 1,
+            "class": "Sequential",
+            "name": "data_augmentation",
+            "trainable": true
+        },
+        {
+            "index": 2,
+            "class": "Functional",
+            "name": "efficientnetb0",
+            "trainable": true
+        },
+        {
+            "index": 3,
+            "class": "GlobalAveragePooling2D",
+            "name": "global_average_pooling2d",
+            "trainable": true
+        },
+        {
+            "index": 4,
+            "class": "Dropout",
+            "name": "dropout",
+            "trainable": true
+        },
+        {
+            "index": 5,
+            "class": "Dense",
+            "name": "dense",
+            "trainable": true
+        },
+        {
+            "index": 6,
+            "class": "Dropout",
+            "name": "dropout_1",
+            "trainable": true
+        },
+        {
+            "index": 7,
+            "class": "Dense",
+            "name": "deepfake_probability",
+            "trainable": true
+        }
+    ],
+    "phase_6A_augmentation": [],
+    "phase_6J_augmentation": [],
+    "validation_6A": [
+        {
+            "filename": "face_866_frame_0000.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.7634534239768982,
+                "training_false": 0.7634531855583191,
+                "training_true_samples": [
+                    0.8674328327178955,
+                    0.9127852320671082,
+                    0.8838837146759033,
+                    0.856087863445282,
+                    0.8477756381034851
+                ],
+                "training_true_mean": 0.8735930562019348,
+                "training_true_std": 0.02303407695118506
+            }
+        },
+        {
+            "filename": "face_866_frame_0005.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.7934699654579163,
+                "training_false": 0.7934701442718506,
+                "training_true_samples": [
+                    0.8607900738716125,
+                    0.8036497831344604,
+                    0.8188015818595886,
+                    0.8997229337692261,
+                    0.8113036751747131
+                ],
+                "training_true_mean": 0.8388536095619201,
+                "training_true_std": 0.036295110388904234
+            }
+        },
+        {
+            "filename": "face_866_frame_0010.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8058990836143494,
+                "training_false": 0.8058990836143494,
+                "training_true_samples": [
+                    0.7672916054725647,
+                    0.8270072937011719,
+                    0.7380092144012451,
+                    0.7030470967292786,
+                    0.7590889930725098
+                ],
+                "training_true_mean": 0.758888840675354,
+                "training_true_std": 0.04065717481610201
+            }
+        },
+        {
+            "filename": "face_866_frame_0015.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8093133568763733,
+                "training_false": 0.8093133568763733,
+                "training_true_samples": [
+                    0.7059251666069031,
+                    0.8130723237991333,
+                    0.9331796169281006,
+                    0.9159289002418518,
+                    0.7878369688987732
+                ],
+                "training_true_mean": 0.8311885952949524,
+                "training_true_std": 0.08423963099047496
+            }
+        },
+        {
+            "filename": "face_866_frame_0020.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.795088529586792,
+                "training_false": 0.7950884699821472,
+                "training_true_samples": [
+                    0.8514460921287537,
+                    0.9386957883834839,
+                    0.864124596118927,
+                    0.7492429614067078,
+                    0.7347186803817749
+                ],
+                "training_true_mean": 0.8276456236839295,
+                "training_true_std": 0.07617310687052548
+            }
+        },
+        {
+            "filename": "face_866_frame_0025.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.7616898417472839,
+                "training_false": 0.7616896629333496,
+                "training_true_samples": [
+                    0.8968520164489746,
+                    0.8171929717063904,
+                    0.734485387802124,
+                    0.6763776540756226,
+                    0.7820725440979004
+                ],
+                "training_true_mean": 0.7813961148262024,
+                "training_true_std": 0.07462095033827458
+            }
+        },
+        {
+            "filename": "face_866_frame_0030.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.761285662651062,
+                "training_false": 0.7612857222557068,
+                "training_true_samples": [
+                    0.8357139825820923,
+                    0.4206019341945648,
+                    0.9195720553398132,
+                    0.8506934642791748,
+                    0.7255262732505798
+                ],
+                "training_true_mean": 0.750421541929245,
+                "training_true_std": 0.17626224954888658
+            }
+        },
+        {
+            "filename": "face_866_frame_0035.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.7975027561187744,
+                "training_false": 0.7975026369094849,
+                "training_true_samples": [
+                    0.6885732412338257,
+                    0.8580503463745117,
+                    0.9037519693374634,
+                    0.9079532027244568,
+                    0.8750991225242615
+                ],
+                "training_true_mean": 0.8466855764389039,
+                "training_true_std": 0.08117424883539852
+            }
+        },
+        {
+            "filename": "face_866_frame_0040.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8111552000045776,
+                "training_false": 0.8111552596092224,
+                "training_true_samples": [
+                    0.7039905786514282,
+                    0.7502995133399963,
+                    0.846958577632904,
+                    0.8895339965820312,
+                    0.9155257940292358
+                ],
+                "training_true_mean": 0.8212616920471192,
+                "training_true_std": 0.08123460255548523
+            }
+        },
+        {
+            "filename": "face_866_frame_0045.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8260990977287292,
+                "training_false": 0.8260990977287292,
+                "training_true_samples": [
+                    0.8553112149238586,
+                    0.8776435256004333,
+                    0.9423131942749023,
+                    0.8723180294036865,
+                    0.8253028392791748
+                ],
+                "training_true_mean": 0.8745777606964111,
+                "training_true_std": 0.03847547771947458
+            }
+        }
+    ],
+    "validation_6J": [
+        {
+            "filename": "face_866_frame_0000.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.848092794418335,
+                "training_false": 0.8480926752090454,
+                "training_true_samples": [
+                    0.9576730728149414,
+                    0.9598384499549866,
+                    0.8771951794624329,
+                    0.859772801399231,
+                    0.8697937726974487
+                ],
+                "training_true_mean": 0.9048546552658081,
+                "training_true_std": 0.044361443950921
+            }
+        },
+        {
+            "filename": "face_866_frame_0005.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8715378046035767,
+                "training_false": 0.8715378046035767,
+                "training_true_samples": [
+                    0.7119879126548767,
+                    0.8393791317939758,
+                    0.8361453413963318,
+                    0.844838559627533,
+                    0.872751772403717
+                ],
+                "training_true_mean": 0.8210205435752869,
+                "training_true_std": 0.05603093752687297
+            }
+        },
+        {
+            "filename": "face_866_frame_0010.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8885430693626404,
+                "training_false": 0.8885430693626404,
+                "training_true_samples": [
+                    0.9101534485816956,
+                    0.9524477124214172,
+                    0.7668161988258362,
+                    0.8539413809776306,
+                    0.8759024143218994
+                ],
+                "training_true_mean": 0.8718522310256958,
+                "training_true_std": 0.06218100269720194
+            }
+        },
+        {
+            "filename": "face_866_frame_0015.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8930892944335938,
+                "training_false": 0.8930892944335938,
+                "training_true_samples": [
+                    0.9292576313018799,
+                    0.975330114364624,
+                    0.9537453055381775,
+                    0.9009548425674438,
+                    0.8677279353141785
+                ],
+                "training_true_mean": 0.9254031658172608,
+                "training_true_std": 0.03803941824658825
+            }
+        },
+        {
+            "filename": "face_866_frame_0020.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8771041631698608,
+                "training_false": 0.8771042823791504,
+                "training_true_samples": [
+                    0.9111855626106262,
+                    0.9555448293685913,
+                    0.8048620223999023,
+                    0.9085485935211182,
+                    0.9504807591438293
+                ],
+                "training_true_mean": 0.9061243534088135,
+                "training_true_std": 0.05421333163325278
+            }
+        },
+        {
+            "filename": "face_866_frame_0025.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.848786473274231,
+                "training_false": 0.8487865328788757,
+                "training_true_samples": [
+                    0.8594624400138855,
+                    0.893054187297821,
+                    0.9052854180335999,
+                    0.8515927195549011,
+                    0.6546940207481384
+                ],
+                "training_true_mean": 0.8328177571296692,
+                "training_true_std": 0.09129128457730902
+            }
+        },
+        {
+            "filename": "face_866_frame_0030.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.844606876373291,
+                "training_false": 0.8446068167686462,
+                "training_true_samples": [
+                    0.7445195317268372,
+                    0.8267882466316223,
+                    0.8837996125221252,
+                    0.9209571480751038,
+                    0.8462062478065491
+                ],
+                "training_true_mean": 0.8444541573524476,
+                "training_true_std": 0.05950269918836685
+            }
+        },
+        {
+            "filename": "face_866_frame_0035.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8787791728973389,
+                "training_false": 0.8787790536880493,
+                "training_true_samples": [
+                    0.9501249194145203,
+                    0.8297617435455322,
+                    0.8928245306015015,
+                    0.7577089071273804,
+                    0.8380882740020752
+                ],
+                "training_true_mean": 0.8537016749382019,
+                "training_true_std": 0.06459032433182466
+            }
+        },
+        {
+            "filename": "face_866_frame_0040.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8952500820159912,
+                "training_false": 0.8952500224113464,
+                "training_true_samples": [
+                    0.9599558115005493,
+                    0.8923468589782715,
+                    0.9441738128662109,
+                    0.9793676137924194,
+                    0.9476287961006165
+                ],
+                "training_true_mean": 0.9446945786476135,
+                "training_true_std": 0.02892849521833128
+            }
+        },
+        {
+            "filename": "face_866_frame_0045.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.9085575938224792,
+                "training_false": 0.908557653427124,
+                "training_true_samples": [
+                    0.899522602558136,
+                    0.8410918116569519,
+                    0.7616537809371948,
+                    0.8866154551506042,
+                    0.9856842756271362
+                ],
+                "training_true_mean": 0.8749135851860046,
+                "training_true_std": 0.07346343169308729
+            }
+        }
+    ],
+    "test_6A": [
+        {
+            "filename": "face_866_frame_0000.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.7634534239768982,
+                "training_false": 0.7634531855583191,
+                "training_true_samples": [
+                    0.8546858429908752,
+                    0.7207081317901611,
+                    0.8028944730758667,
+                    0.7522627115249634,
+                    0.8200283646583557
+                ],
+                "training_true_mean": 0.7901159048080444,
+                "training_true_std": 0.047911641957325515
+            }
+        },
+        {
+            "filename": "face_866_frame_0005.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.7934699654579163,
+                "training_false": 0.7934701442718506,
+                "training_true_samples": [
+                    0.9180518388748169,
+                    0.9126594066619873,
+                    0.7474055290222168,
+                    0.7996287941932678,
+                    0.8716895580291748
+                ],
+                "training_true_mean": 0.8498870253562927,
+                "training_true_std": 0.06646880618494971
+            }
+        },
+        {
+            "filename": "face_866_frame_0010.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8058990836143494,
+                "training_false": 0.8058990836143494,
+                "training_true_samples": [
+                    0.8412258625030518,
+                    0.8749202489852905,
+                    0.8999196290969849,
+                    0.7972255349159241,
+                    0.9695319533348083
+                ],
+                "training_true_mean": 0.8765646457672119,
+                "training_true_std": 0.0578525776033232
+            }
+        },
+        {
+            "filename": "face_866_frame_0015.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8093133568763733,
+                "training_false": 0.8093133568763733,
+                "training_true_samples": [
+                    0.9325249791145325,
+                    0.9057518243789673,
+                    0.7646281719207764,
+                    0.8267820477485657,
+                    0.8461570739746094
+                ],
+                "training_true_mean": 0.8551688194274902,
+                "training_true_std": 0.05937549165243561
+            }
+        },
+        {
+            "filename": "face_866_frame_0020.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.795088529586792,
+                "training_false": 0.7950884699821472,
+                "training_true_samples": [
+                    0.8874682188034058,
+                    0.8694643974304199,
+                    0.7503810524940491,
+                    0.8652961254119873,
+                    0.8588199615478516
+                ],
+                "training_true_mean": 0.8462859511375427,
+                "training_true_std": 0.04888651607423842
+            }
+        },
+        {
+            "filename": "face_866_frame_0025.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.7616898417472839,
+                "training_false": 0.7616896629333496,
+                "training_true_samples": [
+                    0.8827202916145325,
+                    0.8171999454498291,
+                    0.6652112007141113,
+                    0.8774811625480652,
+                    0.676061749458313
+                ],
+                "training_true_mean": 0.7837348699569702,
+                "training_true_std": 0.09523418861076341
+            }
+        },
+        {
+            "filename": "face_866_frame_0030.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.761285662651062,
+                "training_false": 0.7612857222557068,
+                "training_true_samples": [
+                    0.8271066546440125,
+                    0.7630528211593628,
+                    0.8235629796981812,
+                    0.9104160070419312,
+                    0.8680623769760132
+                ],
+                "training_true_mean": 0.8384401679039002,
+                "training_true_std": 0.04917525392072162
+            }
+        },
+        {
+            "filename": "face_866_frame_0035.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.7975027561187744,
+                "training_false": 0.7975026369094849,
+                "training_true_samples": [
+                    0.8320626616477966,
+                    0.9357598423957825,
+                    0.9417495727539062,
+                    0.9236930012702942,
+                    0.6892824769020081
+                ],
+                "training_true_mean": 0.8645095109939576,
+                "training_true_std": 0.09623163086635651
+            }
+        },
+        {
+            "filename": "face_866_frame_0040.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8111552000045776,
+                "training_false": 0.8111552596092224,
+                "training_true_samples": [
+                    0.9174338579177856,
+                    0.8354011178016663,
+                    0.5978615283966064,
+                    0.8799391388893127,
+                    0.7449455261230469
+                ],
+                "training_true_mean": 0.7951162338256836,
+                "training_true_std": 0.11419800084872242
+            }
+        },
+        {
+            "filename": "face_866_frame_0045.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8260990977287292,
+                "training_false": 0.8260990977287292,
+                "training_true_samples": [
+                    0.8561149835586548,
+                    0.7082064747810364,
+                    0.8490844368934631,
+                    0.8074339032173157,
+                    0.811251699924469
+                ],
+                "training_true_mean": 0.8064182996749878,
+                "training_true_std": 0.052839597673914857
+            }
+        }
+    ],
+    "test_6J": [
+        {
+            "filename": "face_866_frame_0000.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.848092794418335,
+                "training_false": 0.8480926752090454,
+                "training_true_samples": [
+                    0.9792268872261047,
+                    0.9028986096382141,
+                    0.9046806693077087,
+                    0.7700896859169006,
+                    0.9383013844490051
+                ],
+                "training_true_mean": 0.8990394473075867,
+                "training_true_std": 0.0702086642958635
+            }
+        },
+        {
+            "filename": "face_866_frame_0005.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8715378046035767,
+                "training_false": 0.8715378046035767,
+                "training_true_samples": [
+                    0.953967273235321,
+                    0.9438854455947876,
+                    0.876575231552124,
+                    0.8718035221099854,
+                    0.8976053595542908
+                ],
+                "training_true_mean": 0.9087673664093018,
+                "training_true_std": 0.03406922597253132
+            }
+        },
+        {
+            "filename": "face_866_frame_0010.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8885430693626404,
+                "training_false": 0.8885430693626404,
+                "training_true_samples": [
+                    0.9318694472312927,
+                    0.8765278458595276,
+                    0.5842740535736084,
+                    0.9540551900863647,
+                    0.8578680157661438
+                ],
+                "training_true_mean": 0.8409189105033874,
+                "training_true_std": 0.13303658814317523
+            }
+        },
+        {
+            "filename": "face_866_frame_0015.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8930892944335938,
+                "training_false": 0.8930892944335938,
+                "training_true_samples": [
+                    0.9437140226364136,
+                    0.895139753818512,
+                    0.9769516587257385,
+                    0.9456573128700256,
+                    0.7905654311180115
+                ],
+                "training_true_mean": 0.9104056358337402,
+                "training_true_std": 0.06538382727864755
+            }
+        },
+        {
+            "filename": "face_866_frame_0020.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8771041631698608,
+                "training_false": 0.8771042823791504,
+                "training_true_samples": [
+                    0.9392876029014587,
+                    0.9528621435165405,
+                    0.8531479239463806,
+                    0.6795684099197388,
+                    0.9365528225898743
+                ],
+                "training_true_mean": 0.8722837805747986,
+                "training_true_std": 0.10258488157414791
+            }
+        },
+        {
+            "filename": "face_866_frame_0025.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.848786473274231,
+                "training_false": 0.8487865328788757,
+                "training_true_samples": [
+                    0.8695935010910034,
+                    0.7026255130767822,
+                    0.8919978141784668,
+                    0.9254897236824036,
+                    0.8578686118125916
+                ],
+                "training_true_mean": 0.8495150327682495,
+                "training_true_std": 0.07697583847426075
+            }
+        },
+        {
+            "filename": "face_866_frame_0030.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.844606876373291,
+                "training_false": 0.8446068167686462,
+                "training_true_samples": [
+                    0.9444498419761658,
+                    0.9657748341560364,
+                    0.9039306044578552,
+                    0.9712077379226685,
+                    0.9140948057174683
+                ],
+                "training_true_mean": 0.9398915648460389,
+                "training_true_std": 0.026944712543697028
+            }
+        },
+        {
+            "filename": "face_866_frame_0035.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8787791728973389,
+                "training_false": 0.8787790536880493,
+                "training_true_samples": [
+                    0.970212459564209,
+                    0.8589205741882324,
+                    0.8462653756141663,
+                    0.8178233504295349,
+                    0.8582288026809692
+                ],
+                "training_true_mean": 0.8702901124954223,
+                "training_true_std": 0.052132842131205476
+            }
+        },
+        {
+            "filename": "face_866_frame_0040.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.8952500820159912,
+                "training_false": 0.8952500224113464,
+                "training_true_samples": [
+                    0.9910356402397156,
+                    0.8356435894966125,
+                    0.9450116753578186,
+                    0.9782058596611023,
+                    0.9741488695144653
+                ],
+                "training_true_mean": 0.9448091268539429,
+                "training_true_std": 0.05662191867783113
+            }
+        },
+        {
+            "filename": "face_866_frame_0045.jpg",
+            "class": "real",
+            "modes": {
+                "predict": 0.9085575938224792,
+                "training_false": 0.908557653427124,
+                "training_true_samples": [
+                    0.9381288290023804,
+                    0.7270985245704651,
+                    0.9550405144691467,
+                    0.9659548401832581,
+                    0.8648290038108826
+                ],
+                "training_true_mean": 0.8902103424072265,
+                "training_true_std": 0.08886623540743298
+            }
+        }
+    ]
+}

@@ -1,0 +1,1273 @@
+/**
+ * DeepGuard — Forensic Security History Stylesheet
+ * Strictly conforms to DeepGuard Cyber-Forensic Color System:
+ * Base: #000000, #070707, #0F0F10, #1D1D1F, #27272A, #FFFFFF, #E5E5E5, #8E8E93
+ * States: REAL #10B981, SUSPICIOUS #F59E0B, DEEPFAKE/HIGH/CRITICAL #EF4444
+ * NO cyan, purple, blue, pink, or rainbow gradients.
+ */
+
+:root {
+    --bg-base: #000000;
+    --bg-panel: #070707;
+    --bg-surface: #0F0F10;
+    --bg-surface-elevated: #151518;
+    --border-subtle: #1D1D1F;
+    --border-medium: #27272A;
+    --border-strong: #3F3F46;
+    --text-primary: #FFFFFF;
+    --text-secondary: #E5E5E5;
+    --text-muted: #8E8E93;
+    --text-dim: #52525B;
+
+    --color-real: #10B981;
+    --color-real-bg: rgba(16, 185, 129, 0.12);
+    --color-real-border: rgba(16, 185, 129, 0.35);
+
+    --color-suspicious: #F59E0B;
+    --color-suspicious-bg: rgba(245, 158, 11, 0.12);
+    --color-suspicious-border: rgba(245, 158, 11, 0.35);
+
+    --color-danger: #EF4444;
+    --color-danger-bg: rgba(239, 68, 68, 0.12);
+    --color-danger-border: rgba(239, 68, 68, 0.35);
+
+    --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, Menlo, Monaco, monospace;
+}
+
+/* ============================================================
+   ROOT & CONTAINER
+============================================================ */
+
+.history-root {
+    min-height: calc(100vh - 65px);
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    padding: 24px 20px 60px 20px;
+    box-sizing: border-box;
+}
+
+.history-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ============================================================
+   PAGE HEADER
+============================================================ */
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.history-header-text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.history-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.history-protocol-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+}
+
+.protocol-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-real);
+    box-shadow: 0 0 6px var(--color-real);
+}
+
+.history-count-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+}
+
+.history-title {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+    text-transform: uppercase;
+}
+
+.history-subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+
+.history-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+
+.history-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+    font-family: inherit;
+}
+
+.history-btn:hover {
+    background-color: var(--bg-surface-elevated);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+}
+
+.history-btn-primary {
+    background-color: var(--bg-surface-elevated);
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+.history-btn-primary:hover {
+    background-color: #FFFFFF;
+    color: #000000;
+    border-color: #FFFFFF;
+}
+
+.history-btn-danger {
+    background-color: var(--bg-surface);
+    border-color: var(--color-danger-border);
+    color: #F87171;
+}
+
+.history-btn-danger:hover {
+    background-color: var(--color-danger-bg);
+    border-color: var(--color-danger);
+    color: #FFFFFF;
+}
+
+.btn-icon {
+    font-size: 13px;
+}
+
+/* ============================================================
+   SECURITY TELEMETRY STRIP (DERIVED FROM ACTUAL DATA)
+============================================================ */
+
+.history-telemetry-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.telemetry-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: border-color 0.2s ease;
+}
+
+.telemetry-card:hover {
+    border-color: var(--border-medium);
+}
+
+.telemetry-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.telemetry-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.telemetry-pill-mono {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-dim);
+}
+
+.state-indicator-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.state-indicator-dot.real {
+    background-color: var(--color-real);
+    box-shadow: 0 0 6px var(--color-real);
+}
+
+.state-indicator-dot.suspicious {
+    background-color: var(--color-suspicious);
+    box-shadow: 0 0 6px var(--color-suspicious);
+}
+
+.state-indicator-dot.deepfake,
+.state-indicator-dot.highrisk {
+    background-color: var(--color-danger);
+    box-shadow: 0 0 6px var(--color-danger);
+}
+
+.state-indicator-dot.pulse {
+    animation: pulseRiskDot 2s infinite ease-in-out;
+}
+
+@keyframes pulseRiskDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.telemetry-value {
+    font-family: var(--font-mono);
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.1;
+    margin-top: 4px;
+}
+
+.telemetry-sub {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 2px;
+}
+
+.text-real { color: var(--color-real) !important; }
+.text-suspicious { color: var(--color-suspicious) !important; }
+.text-deepfake { color: var(--color-danger) !important; }
+.text-danger { color: var(--color-danger) !important; }
+
+/* ============================================================
+   TOOLBAR: SEARCH & FILTERS
+============================================================ */
+
+.history-toolbar-section {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 12px 16px;
+}
+
+.history-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.history-search-wrapper {
+    flex: 1;
+    min-width: 240px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.history-search-icon {
+    position: absolute;
+    left: 12px;
+    color: var(--text-muted);
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.history-search-input {
+    width: 100%;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    border-radius: 6px;
+    padding: 8px 32px 8px 34px;
+    color: var(--text-primary);
+    font-size: 12px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.history-search-input:focus {
+    border-color: var(--text-secondary);
+}
+
+.history-search-clear {
+    position: absolute;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.history-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-group-label,
+.select-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+}
+
+.filter-pill {
+    padding: 6px 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    border-radius: 4px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.filter-pill:hover {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+}
+
+.filter-pill.active {
+    background: #FFFFFF;
+    color: #000000;
+    border-color: #FFFFFF;
+}
+
+.filter-pill.pill-real.active {
+    background: var(--color-real-bg);
+    color: var(--color-real);
+    border-color: var(--color-real);
+}
+
+.filter-pill.pill-suspicious.active {
+    background: var(--color-suspicious-bg);
+    color: var(--color-suspicious);
+    border-color: var(--color-suspicious);
+}
+
+.filter-pill.pill-deepfake.active {
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+.history-select-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.history-select {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    border-radius: 6px;
+    padding: 7px 12px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-family: var(--font-mono);
+    outline: none;
+    cursor: pointer;
+}
+
+.history-select:focus {
+    border-color: var(--text-secondary);
+}
+
+/* ============================================================
+   MAIN FORENSIC WORKSPACE (TIMELINE + DETAIL PANEL)
+============================================================ */
+
+.history-workspace {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 20px;
+    align-items: start;
+}
+
+/* Left Column: Forensic Event Stream */
+.history-stream-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.stream-column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 8px;
+}
+
+.stream-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stream-title-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--text-muted);
+}
+
+.stream-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.stream-meta-status {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* States (Loading, Empty, Error) */
+.history-state-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 48px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.history-state-icon {
+    font-size: 32px;
+}
+
+.history-state-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+    text-transform: uppercase;
+}
+
+.history-state-desc {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-muted);
+    max-width: 380px;
+    line-height: 1.5;
+}
+
+.history-state-error .history-state-title {
+    color: var(--color-danger);
+}
+
+/* Radar Spinner */
+.history-radar-spinner {
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--border-medium);
+    border-top-color: var(--text-primary);
+    border-radius: 50%;
+    animation: radarSpin 0.9s linear infinite;
+    margin-bottom: 4px;
+}
+
+@keyframes radarSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* Timeline Stream Container */
+.history-timeline-stream {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+}
+
+/* Individual Forensic Timeline Card */
+.timeline-event-card {
+    position: relative;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+}
+
+.timeline-event-card:hover {
+    background: var(--bg-surface);
+    border-color: var(--border-medium);
+}
+
+.timeline-event-card.selected {
+    border-color: #FFFFFF;
+    background: var(--bg-surface);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.05);
+}
+
+/* Left Indicator Border according to Verdict */
+.timeline-event-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
+    background-color: var(--border-medium);
+}
+
+.timeline-event-card.verdict-real::before {
+    background-color: var(--color-real);
+}
+
+.timeline-event-card.verdict-suspicious::before {
+    background-color: var(--color-suspicious);
+}
+
+.timeline-event-card.verdict-deepfake::before {
+    background-color: var(--color-danger);
+}
+
+/* Card Header: Timestamp, Channel, Person, ID */
+.event-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.event-top-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.event-time-stamp {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.event-source-badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-medium);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+}
+
+.event-top-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.event-ref-id {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+}
+
+/* Card Body: WHO -> WHAT -> RISK -> CERTAINTY */
+.event-card-body {
+    display: grid;
+    grid-template-columns: 1.4fr 1.2fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: center;
+}
+
+.event-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.field-sublabel {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+}
+
+.field-val-person {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 180px;
+}
+
+/* Verdict Badges */
+.verdict-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    width: fit-content;
+}
+
+.verdict-pill.real {
+    background: var(--color-real-bg);
+    color: var(--color-real);
+    border: 1px solid var(--color-real-border);
+}
+
+.verdict-pill.suspicious {
+    background: var(--color-suspicious-bg);
+    color: var(--color-suspicious);
+    border: 1px solid var(--color-suspicious-border);
+}
+
+.verdict-pill.deepfake {
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger-border);
+}
+
+/* Risk Badges */
+.risk-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    width: fit-content;
+}
+
+.risk-badge.low {
+    background: var(--bg-surface);
+    color: var(--color-real);
+    border: 1px solid var(--color-real-border);
+}
+
+.risk-badge.medium {
+    background: var(--bg-surface);
+    color: var(--color-suspicious);
+    border: 1px solid var(--color-suspicious-border);
+}
+
+.risk-badge.high,
+.risk-badge.critical {
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger-border);
+}
+
+/* Probability / Confidence */
+.event-stat-val {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.event-stat-val.high {
+    color: var(--color-danger);
+}
+
+/* Evidence Button on Card */
+.event-action-group {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.event-evidence-btn {
+    padding: 5px 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    border-radius: 4px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+}
+
+.event-evidence-btn:hover {
+    background: var(--bg-surface-elevated);
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+.event-evidence-btn.has-evidence {
+    border-color: var(--border-strong);
+}
+
+/* Pagination Controls */
+.history-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pagination-info {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pagination-btn {
+    padding: 6px 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    border-radius: 4px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-family: var(--font-mono);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: var(--bg-surface-elevated);
+    border-color: var(--text-primary);
+    color: var(--text-primary);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pagination-page-indicator {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    padding: 0 4px;
+}
+
+/* ============================================================
+   RIGHT COLUMN: FORENSIC INVESTIGATION DETAIL PANEL
+============================================================ */
+
+.history-detail-column {
+    position: sticky;
+    top: 85px;
+}
+
+.forensic-detail-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 480px;
+}
+
+.detail-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.detail-panel-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.panel-icon {
+    font-size: 14px;
+}
+
+.detail-panel-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.detail-panel-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* Placeholder */
+.detail-empty-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    gap: 10px;
+}
+
+.placeholder-crosshair {
+    font-size: 28px;
+    color: var(--text-dim);
+}
+
+.placeholder-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.placeholder-desc {
+    margin: 0;
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.5;
+    max-width: 260px;
+}
+
+/* Populated Content */
+.detail-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.detail-verdict-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 6px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+}
+
+.detail-verdict-banner.real {
+    background: var(--color-real-bg);
+    border-color: var(--color-real-border);
+}
+
+.detail-verdict-banner.suspicious {
+    background: var(--color-suspicious-bg);
+    border-color: var(--color-suspicious-border);
+}
+
+.detail-verdict-banner.deepfake {
+    background: var(--color-danger-bg);
+    border-color: var(--color-danger-border);
+}
+
+.verdict-banner-state {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.verdict-banner-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.verdict-banner-text {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.verdict-banner-risk {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+/* Metadata Grid */
+.detail-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.meta-field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 8px 10px;
+}
+
+.meta-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.meta-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+}
+
+.meta-val {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.meta-val.mono {
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+}
+
+.text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Sections: Reasoning & Evidence */
+.detail-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.reasoning-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    max-height: 110px;
+    overflow-y: auto;
+}
+
+.evidence-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.evidence-status-pill {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    background: var(--bg-surface);
+    padding: 2px 6px;
+    border-radius: 3px;
+    border: 1px solid var(--border-subtle);
+}
+
+.evidence-panel-body {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.evidence-subtext {
+    margin: 0;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* ============================================================
+   STEP 10 FORENSIC EVIDENCE MODAL (REUSED)
+============================================================ */
+
+.history-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.history-modal-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-medium);
+    border-radius: 10px;
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+}
+
+.history-modal-compact {
+    max-width: 480px;
+}
+
+.history-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.history-modal-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--text-primary);
+    text-transform: uppercase;
+}
+
+.evidence-modal-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 3px;
+}
+
+.history-modal-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+    transition: color 0.15s ease;
+}
+
+.history-modal-close:hover {
+    color: var(--text-primary);
+}
+
+.history-modal-body {
+    padding: 20px;
+}
+
+.history-modal-img-wrapper {
+    position: relative;
+    background: #000000;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    max-height: 420px;
+    overflow: hidden;
+}
+
+.history-modal-img-wrapper img {
+    max-width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    display: block;
+}
+
+.history-modal-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 18px 20px;
+    background: var(--bg-surface);
+}
+
+.dash-modal-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dash-modal-meta-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+}
+
+.dash-modal-meta-value {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+============================================================ */
+
+@media (max-width: 1200px) {
+    .history-telemetry-strip {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .history-workspace {
+        grid-template-columns: 1fr 360px;
+    }
+}
+
+@media (max-width: 900px) {
+    .history-telemetry-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .history-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .history-detail-column {
+        position: static;
+        order: 2;
+    }
+
+    .event-card-body {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .event-action-group {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .history-root {
+        padding: 16px 12px 40px 12px;
+    }
+
+    .history-telemetry-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .history-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .history-filter-group {
+        flex-wrap: wrap;
+    }
+
+    .event-card-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .event-card-body {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-meta-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .history-modal-meta-grid {
+        grid-template-columns: 1fr;
+    }
+}

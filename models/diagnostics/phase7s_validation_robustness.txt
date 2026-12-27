@@ -1,0 +1,32 @@
+PHASE 7S — VALIDATION ROBUSTNESS ANALYSIS
+======================================================================
+
+Prediction convention:
+0 = FAKE
+1 = REAL
+Raw output = FAKE probability
+Real probability = 1 - raw output
+
+Validation ROC-AUC: 0.787792
+Validation PR-AUC: 0.758060
+Phase 7R threshold: 0.989521
+
+BASE OPERATING POINT
+Accuracy: 0.724000
+Precision: 0.680645
+Recall: 0.844000
+Specificity: 0.604000
+F1: 0.753571
+Balanced Accuracy: 0.724000
+
+VERDICT
+Ranking: GOOD_VALIDATION_DISCRIMINATION
+Operating point: USEFUL_VALIDATION_OPERATING_POINT
+Threshold stability: LOCAL_THRESHOLD_STABILITY_PRESENT
+
+SAFETY
+Training: NO
+Model modification: NO
+Dataset modification: NO
+Test data used: NO
+Final test threshold: NO

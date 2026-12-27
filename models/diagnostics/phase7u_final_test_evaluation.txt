@@ -1,0 +1,28 @@
+PHASE 7U — FINAL TEST EVALUATION
+======================================================================
+
+Test count: 356
+Fake count: 177
+Real count: 179
+
+Frozen threshold: 0.989521
+
+ROC-AUC: 0.553372
+PR-AUC: 0.586619
+Accuracy: 0.508427
+Precision: 0.509434
+Recall: 0.603352
+Specificity: 0.412429
+F1: 0.552430
+Balanced Accuracy: 0.507891
+
+CONFUSION MATRIX
+TN=73 FP=104 FN=71 TP=108
+
+VERDICT
+Ranking: WEAK_TEST_DISCRIMINATION
+Accuracy: WEAK
+Operating point: LIMITED_OPERATING_POINT
+
+TEST THRESHOLD WAS NOT OPTIMIZED.
+THRESHOLD WAS FROZEN FROM VALIDATION.

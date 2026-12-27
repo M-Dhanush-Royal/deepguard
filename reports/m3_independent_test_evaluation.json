@@ -1,0 +1,211 @@
+{
+  "test_dataset": {
+    "path": "d:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2\\test",
+    "total_samples": 356,
+    "real_count": 179,
+    "fake_count": 177
+  },
+  "thresholds": {
+    "baseline_threshold": 0.034,
+    "advanced_threshold": 0.08,
+    "source": "pre_established_prior_to_test"
+  },
+  "baseline_model": {
+    "path": "d:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase8c_source_generalized_fixed_best.keras",
+    "sha256": "B790CB138B9217B0BDC2FAFD613D86333DA0F0A2F7CE59F985E4A34DEFCE7BF6",
+    "parameters": 4213668,
+    "file_size_mb": 41.46085166931152,
+    "latency_ms": 21.128822578473038,
+    "metrics": {
+      "name": "Baseline (Phase 8C)",
+      "tau": 0.034,
+      "roc_auc": 0.8943597512861787,
+      "pr_auc": 0.9020837770206505,
+      "accuracy": 0.7387640449438202,
+      "precision": 0.6580882352941176,
+      "recall": 1.0,
+      "specificity": 0.4745762711864407,
+      "f1": 0.7937915742793791,
+      "balanced_accuracy": 0.7372881355932204,
+      "tn": 84,
+      "fp": 93,
+      "fn": 0,
+      "tp": 179,
+      "fake_to_real_errors": 93,
+      "fake_to_real_error_rate": 0.5254237288135594,
+      "real_to_fake_errors": 0,
+      "real_to_fake_error_rate": 0.0
+    },
+    "source_mean_acc": 0.7079207920792079,
+    "source_std_acc": 0.4144543102168534
+  },
+  "advanced_model": {
+    "path": "d:\\royal\\my projects\\realtimedeepfake\\models\\saved\\advanced\\advanced_attention_best.keras",
+    "sha256": "686ACD661ADE5CD6C80B9DDBE1D1B2D275090BAF5B8C3CA7922E365E51E05B79",
+    "parameters": 4971986,
+    "file_size_mb": 46.07137107849121,
+    "latency_ms": 20.77904778919863,
+    "metrics": {
+      "name": "Advanced (Attention M2)",
+      "tau": 0.08,
+      "roc_auc": 0.9821355300950037,
+      "pr_auc": 0.9829617403712748,
+      "accuracy": 0.8567415730337079,
+      "precision": 0.7782608695652173,
+      "recall": 1.0,
+      "specificity": 0.711864406779661,
+      "f1": 0.8753056234718826,
+      "balanced_accuracy": 0.8559322033898304,
+      "tn": 126,
+      "fp": 51,
+      "fn": 0,
+      "tp": 179,
+      "fake_to_real_errors": 51,
+      "fake_to_real_error_rate": 0.288135593220339,
+      "real_to_fake_errors": 0,
+      "real_to_fake_error_rate": 0.0
+    },
+    "source_mean_acc": 0.8322368421052632,
+    "source_std_acc": 0.290574313111884
+  },
+  "comparison": [
+    {
+      "Metric": "ROC-AUC",
+      "Baseline": "0.894360",
+      "Advanced": "0.982136",
+      "Change": "+0.087776",
+      "Winner": "Advanced"
+    },
+    {
+      "Metric": "PR-AUC",
+      "Baseline": "0.902084",
+      "Advanced": "0.982962",
+      "Change": "+0.080878",
+      "Winner": "Advanced"
+    },
+    {
+      "Metric": "Accuracy",
+      "Baseline": "73.88%",
+      "Advanced": "85.67%",
+      "Change": "+11.80%",
+      "Winner": "Advanced"
+    },
+    {
+      "Metric": "Balanced Accuracy",
+      "Baseline": "73.73%",
+      "Advanced": "85.59%",
+      "Change": "+11.86%",
+      "Winner": "Advanced"
+    },
+    {
+      "Metric": "Specificity (Fake Detection)",
+      "Baseline": "47.46%",
+      "Advanced": "71.19%",
+      "Change": "+23.73%",
+      "Winner": "Advanced"
+    },
+    {
+      "Metric": "Recall (Real Detection)",
+      "Baseline": "100.00%",
+      "Advanced": "100.00%",
+      "Change": "+0.00%",
+      "Winner": "Baseline"
+    },
+    {
+      "Metric": "Precision",
+      "Baseline": "65.81%",
+      "Advanced": "77.83%",
+      "Change": "+12.02%",
+      "Winner": "Advanced"
+    },
+    {
+      "Metric": "F1-Score",
+      "Baseline": "0.793792",
+      "Advanced": "0.875306",
+      "Change": "+0.081514",
+      "Winner": "Advanced"
+    },
+    {
+      "Metric": "Fake->Real Errors (Missed Fakes)",
+      "Baseline": "93",
+      "Advanced": "51",
+      "Change": "-42",
+      "Winner": "Advanced"
+    },
+    {
+      "Metric": "Fake->Real Error Rate",
+      "Baseline": "52.54%",
+      "Advanced": "28.81%",
+      "Change": "-23.73%",
+      "Winner": "Advanced"
+    },
+    {
+      "Metric": "Real->Fake Errors (False Alarms)",
+      "Baseline": "0",
+      "Advanced": "0",
+      "Change": "+0",
+      "Winner": "Baseline"
+    },
+    {
+      "Metric": "Real->Fake Error Rate",
+      "Baseline": "0.00%",
+      "Advanced": "0.00%",
+      "Change": "+0.00%",
+      "Winner": "Baseline"
+    }
+  ],
+  "source_breakdown": [
+    {
+      "Source": "183",
+      "Class": "REAL",
+      "Count": 78,
+      "Baseline_Acc": "100.00%",
+      "Advanced_Acc": "100.00%",
+      "Baseline_FP": 0,
+      "Advanced_FP": 0,
+      "Baseline_FN": 0,
+      "Advanced_FN": 0,
+      "Baseline_Mean_P": "0.6378",
+      "Advanced_Mean_P": "0.6146"
+    },
+    {
+      "Source": "183_253",
+      "Class": "FAKE",
+      "Count": 76,
+      "Baseline_Acc": "0.00%",
+      "Advanced_Acc": "32.89%",
+      "Baseline_FP": 76,
+      "Advanced_FP": 51,
+      "Baseline_FN": 0,
+      "Advanced_FN": 0,
+      "Baseline_Mean_P": "0.6571",
+      "Advanced_Mean_P": "0.1364"
+    },
+    {
+      "Source": "253",
+      "Class": "REAL",
+      "Count": 101,
+      "Baseline_Acc": "100.00%",
+      "Advanced_Acc": "100.00%",
+      "Baseline_FP": 0,
+      "Advanced_FP": 0,
+      "Baseline_FN": 0,
+      "Advanced_FN": 0,
+      "Baseline_Mean_P": "0.9494",
+      "Advanced_Mean_P": "0.5478"
+    },
+    {
+      "Source": "253_183",
+      "Class": "FAKE",
+      "Count": 101,
+      "Baseline_Acc": "83.17%",
+      "Advanced_Acc": "100.00%",
+      "Baseline_FP": 17,
+      "Advanced_FP": 0,
+      "Baseline_FN": 0,
+      "Advanced_FN": 0,
+      "Baseline_Mean_P": "0.0153",
+      "Advanced_Mean_P": "0.0036"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+Metric,Baseline (Phase 8C),Advanced (Attention M2),Absolute Delta,Relative Change,Winner
+Architecture,EfficientNetB0,EfficientNetB0 + Dual CBAM + MultiScale Fusion,-,-,-
+Operating Threshold,0.034,0.080,+0.046,-,-
+Total Parameters,"4,213,668","4,971,986",+758318,+18.00%,Baseline
+Model File Size (MB),41.46,46.07,+4.61,+11.12%,Baseline
+Inference Latency (ms/frame),21.13,20.78,-0.35,-1.66%,Advanced
+ROC-AUC,0.894360,0.982136,+0.087776,+9.81%,Advanced
+PR-AUC,0.902084,0.982962,+0.080878,+8.97%,Advanced
+Accuracy,73.88%,85.67%,+11.79%,+15.96%,Advanced
+Balanced Accuracy,73.73%,85.59%,+11.86%,+16.09%,Advanced
+Specificity (Fake Detection),47.46%,71.19%,+23.73%,+50.00%,Advanced
+Recall (Real Detection),100.00%,100.00%,+0.00%,0.00%,Tie
+Precision,65.81%,77.83%,+12.02%,+18.26%,Advanced
+F1-Score,0.793792,0.875306,+0.081514,+10.27%,Advanced
+Fake->Real Misses (FP),93,51,-42,-45.16%,Advanced
+Fake->Real Miss Rate,52.54%,28.81%,-23.73%,-45.16%,Advanced
+Real->Fake False Alarms (FN),0,0,+0,0.00%,Tie
+Real->Fake False Alarm Rate,0.00%,0.00%,+0.00%,0.00%,Tie
+Source 183 Accuracy (Real),100.00%,100.00%,+0.00%,0.00%,Tie
+Source 183_253 Accuracy (Fake),0.00%,32.89%,+32.89%,+32.89%,Advanced
+Source 253 Accuracy (Real),100.00%,100.00%,+0.00%,0.00%,Tie
+Source 253_183 Accuracy (Fake),83.17%,100.00%,+16.83%,+20.24%,Advanced
+Mean Source Accuracy,70.79%,83.22%,+12.43%,+17.56%,Advanced
+Source Std Deviation,41.45%,29.06%,-12.39%,-29.89%,Advanced

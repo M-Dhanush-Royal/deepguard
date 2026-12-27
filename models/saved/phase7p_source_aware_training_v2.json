@@ -1,0 +1,53 @@
+{
+  "phase": "7P_v2",
+  "purpose": "Corrected source-aware representation training",
+  "project_dir": "D:\\royal\\my projects\\realtimedeepfake",
+  "train_count": 1068,
+  "validation_count": 500,
+  "test_files_detected": 356,
+  "test_data_loaded": false,
+  "train_sources": [
+    "469",
+    "469_481",
+    "481",
+    "481_469",
+    "585",
+    "585_599",
+    "599",
+    "599_585",
+    "672",
+    "672_720",
+    "720",
+    "720_672"
+  ],
+  "validation_sources": [
+    "866",
+    "866_878",
+    "878",
+    "878_866"
+  ],
+  "source_parsing": {
+    "status": "PASSED",
+    "filename_format": "face_<source>_frame_<number>.jpg"
+  },
+  "model": {
+    "name": "EfficientNetB0_DeepfakeDetector_Phase7Pv2",
+    "parameters": 4213668
+  },
+  "validation_metrics": {
+    "accuracy": 0.5,
+    "auc": 0.7217919826507568,
+    "loss": 0.6952292919158936
+  },
+  "validation_auc": 0.62576,
+  "best_model": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase7p_v2_best.keras",
+  "final_model": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase7p_v2_final.keras",
+  "safety": {
+    "test_used": false,
+    "test_threshold_selected": false,
+    "dataset_modified": false,
+    "phase6j_modified": false,
+    "phase7n_modified": false,
+    "existing_models_overwritten": false
+  }
+}

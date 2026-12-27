@@ -1,0 +1,1095 @@
+{
+    "phase": "6W",
+    "purpose": "Internal EfficientNet preprocessing audit",
+    "image_size": [
+        224,
+        224
+    ],
+    "batch_size": 32,
+    "models": {
+        "phase_6A": {
+            "path": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_best.keras",
+            "preprocessing_layers": [
+                {
+                    "name": "rescaling",
+                    "class": "Rescaling",
+                    "depth": 1,
+                    "scale": 0.00392156862745098,
+                    "offset": 0.0
+                },
+                {
+                    "name": "normalization",
+                    "class": "Normalization",
+                    "depth": 1,
+                    "mean": [
+                        [
+                            [
+                                [
+                                    0.48500001430511475,
+                                    0.4560000002384186,
+                                    0.4059999883174896
+                                ]
+                            ]
+                        ]
+                    ],
+                    "variance": [
+                        [
+                            [
+                                [
+                                    0.2290000021457672,
+                                    0.2240000069141388,
+                                    0.22499999403953552
+                                ]
+                            ]
+                        ]
+                    ]
+                },
+                {
+                    "name": "rescaling_1",
+                    "class": "Rescaling",
+                    "depth": 1,
+                    "scale": [
+                        2.0896918976428642,
+                        2.1128856368212916,
+                        2.1081851067789197
+                    ],
+                    "offset": 0.0
+                },
+                {
+                    "name": "stem_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block1a_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block1a_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block2a_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block2a_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block2a_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block2b_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block2b_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block2b_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block3a_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block3a_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block3a_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block3b_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block3b_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block3b_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block4a_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block4a_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block4a_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block4b_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block4b_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block4b_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block4c_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block4c_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block4c_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block5a_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block5a_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block5a_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block5b_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block5b_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block5b_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block5c_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block5c_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block5c_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6a_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6a_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6a_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6b_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6b_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6b_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6c_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6c_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6c_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6d_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6d_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6d_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block7a_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block7a_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block7a_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "top_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                }
+            ],
+            "backbone_first_layers": [
+                {
+                    "index": 0,
+                    "name": "input_layer",
+                    "class": "InputLayer"
+                },
+                {
+                    "index": 1,
+                    "name": "rescaling",
+                    "class": "Rescaling",
+                    "scale": 0.00392156862745098,
+                    "offset": 0.0
+                },
+                {
+                    "index": 2,
+                    "name": "normalization",
+                    "class": "Normalization",
+                    "mean": [
+                        [
+                            [
+                                [
+                                    0.48500001430511475,
+                                    0.4560000002384186,
+                                    0.4059999883174896
+                                ]
+                            ]
+                        ]
+                    ],
+                    "variance": [
+                        [
+                            [
+                                [
+                                    0.2290000021457672,
+                                    0.2240000069141388,
+                                    0.22499999403953552
+                                ]
+                            ]
+                        ]
+                    ]
+                },
+                {
+                    "index": 3,
+                    "name": "rescaling_1",
+                    "class": "Rescaling",
+                    "scale": [
+                        2.0896918976428642,
+                        2.1128856368212916,
+                        2.1081851067789197
+                    ],
+                    "offset": 0.0
+                },
+                {
+                    "index": 4,
+                    "name": "stem_conv_pad",
+                    "class": "ZeroPadding2D"
+                },
+                {
+                    "index": 5,
+                    "name": "stem_conv",
+                    "class": "Conv2D"
+                },
+                {
+                    "index": 6,
+                    "name": "stem_bn",
+                    "class": "BatchNormalization"
+                },
+                {
+                    "index": 7,
+                    "name": "stem_activation",
+                    "class": "Activation"
+                },
+                {
+                    "index": 8,
+                    "name": "block1a_dwconv",
+                    "class": "DepthwiseConv2D"
+                },
+                {
+                    "index": 9,
+                    "name": "block1a_bn",
+                    "class": "BatchNormalization"
+                },
+                {
+                    "index": 10,
+                    "name": "block1a_activation",
+                    "class": "Activation"
+                },
+                {
+                    "index": 11,
+                    "name": "block1a_se_squeeze",
+                    "class": "GlobalAveragePooling2D"
+                },
+                {
+                    "index": 12,
+                    "name": "block1a_se_reshape",
+                    "class": "Reshape"
+                },
+                {
+                    "index": 13,
+                    "name": "block1a_se_reduce",
+                    "class": "Conv2D"
+                },
+                {
+                    "index": 14,
+                    "name": "block1a_se_expand",
+                    "class": "Conv2D"
+                },
+                {
+                    "index": 15,
+                    "name": "block1a_se_excite",
+                    "class": "Multiply"
+                },
+                {
+                    "index": 16,
+                    "name": "block1a_project_conv",
+                    "class": "Conv2D"
+                },
+                {
+                    "index": 17,
+                    "name": "block1a_project_bn",
+                    "class": "BatchNormalization"
+                },
+                {
+                    "index": 18,
+                    "name": "block2a_expand_conv",
+                    "class": "Conv2D"
+                },
+                {
+                    "index": 19,
+                    "name": "block2a_expand_bn",
+                    "class": "BatchNormalization"
+                },
+                {
+                    "index": 20,
+                    "name": "block2a_expand_activation",
+                    "class": "Activation"
+                },
+                {
+                    "index": 21,
+                    "name": "block2a_dwconv_pad",
+                    "class": "ZeroPadding2D"
+                },
+                {
+                    "index": 22,
+                    "name": "block2a_dwconv",
+                    "class": "DepthwiseConv2D"
+                },
+                {
+                    "index": 23,
+                    "name": "block2a_bn",
+                    "class": "BatchNormalization"
+                },
+                {
+                    "index": 24,
+                    "name": "block2a_activation",
+                    "class": "Activation"
+                }
+            ],
+            "config_audit": {
+                "keywords": [
+                    "rescaling",
+                    "normalization",
+                    "efficientnet",
+                    "scale",
+                    "offset"
+                ]
+            }
+        },
+        "phase_6J": {
+            "path": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase6j_best.keras",
+            "preprocessing_layers": [
+                {
+                    "name": "rescaling",
+                    "class": "Rescaling",
+                    "depth": 1,
+                    "scale": 0.00392156862745098,
+                    "offset": 0.0
+                },
+                {
+                    "name": "normalization",
+                    "class": "Normalization",
+                    "depth": 1,
+                    "mean": [
+                        [
+                            [
+                                [
+                                    0.48500001430511475,
+                                    0.4560000002384186,
+                                    0.4059999883174896
+                                ]
+                            ]
+                        ]
+                    ],
+                    "variance": [
+                        [
+                            [
+                                [
+                                    0.2290000021457672,
+                                    0.2240000069141388,
+                                    0.22499999403953552
+                                ]
+                            ]
+                        ]
+                    ]
+                },
+                {
+                    "name": "rescaling_1",
+                    "class": "Rescaling",
+                    "depth": 1,
+                    "scale": [
+                        2.0896918976428642,
+                        2.1128856368212916,
+                        2.1081851067789197
+                    ],
+                    "offset": 0.0
+                },
+                {
+                    "name": "stem_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block1a_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block1a_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block2a_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block2a_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block2a_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block2b_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block2b_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block2b_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block3a_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block3a_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block3a_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block3b_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block3b_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block3b_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block4a_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block4a_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block4a_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block4b_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block4b_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block4b_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block4c_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block4c_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block4c_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block5a_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block5a_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block5a_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block5b_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block5b_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block5b_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block5c_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block5c_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block5c_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6a_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6a_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6a_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6b_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6b_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6b_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6c_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6c_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6c_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6d_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6d_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block6d_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block7a_expand_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block7a_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "block7a_project_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                },
+                {
+                    "name": "top_bn",
+                    "class": "BatchNormalization",
+                    "depth": 1
+                }
+            ],
+            "backbone_first_layers": [
+                {
+                    "index": 0,
+                    "name": "input_layer",
+                    "class": "InputLayer"
+                },
+                {
+                    "index": 1,
+                    "name": "rescaling",
+                    "class": "Rescaling",
+                    "scale": 0.00392156862745098,
+                    "offset": 0.0
+                },
+                {
+                    "index": 2,
+                    "name": "normalization",
+                    "class": "Normalization",
+                    "mean": [
+                        [
+                            [
+                                [
+                                    0.48500001430511475,
+                                    0.4560000002384186,
+                                    0.4059999883174896
+                                ]
+                            ]
+                        ]
+                    ],
+                    "variance": [
+                        [
+                            [
+                                [
+                                    0.2290000021457672,
+                                    0.2240000069141388,
+                                    0.22499999403953552
+                                ]
+                            ]
+                        ]
+                    ]
+                },
+                {
+                    "index": 3,
+                    "name": "rescaling_1",
+                    "class": "Rescaling",
+                    "scale": [
+                        2.0896918976428642,
+                        2.1128856368212916,
+                        2.1081851067789197
+                    ],
+                    "offset": 0.0
+                },
+                {
+                    "index": 4,
+                    "name": "stem_conv_pad",
+                    "class": "ZeroPadding2D"
+                },
+                {
+                    "index": 5,
+                    "name": "stem_conv",
+                    "class": "Conv2D"
+                },
+                {
+                    "index": 6,
+                    "name": "stem_bn",
+                    "class": "BatchNormalization"
+                },
+                {
+                    "index": 7,
+                    "name": "stem_activation",
+                    "class": "Activation"
+                },
+                {
+                    "index": 8,
+                    "name": "block1a_dwconv",
+                    "class": "DepthwiseConv2D"
+                },
+                {
+                    "index": 9,
+                    "name": "block1a_bn",
+                    "class": "BatchNormalization"
+                },
+                {
+                    "index": 10,
+                    "name": "block1a_activation",
+                    "class": "Activation"
+                },
+                {
+                    "index": 11,
+                    "name": "block1a_se_squeeze",
+                    "class": "GlobalAveragePooling2D"
+                },
+                {
+                    "index": 12,
+                    "name": "block1a_se_reshape",
+                    "class": "Reshape"
+                },
+                {
+                    "index": 13,
+                    "name": "block1a_se_reduce",
+                    "class": "Conv2D"
+                },
+                {
+                    "index": 14,
+                    "name": "block1a_se_expand",
+                    "class": "Conv2D"
+                },
+                {
+                    "index": 15,
+                    "name": "block1a_se_excite",
+                    "class": "Multiply"
+                },
+                {
+                    "index": 16,
+                    "name": "block1a_project_conv",
+                    "class": "Conv2D"
+                },
+                {
+                    "index": 17,
+                    "name": "block1a_project_bn",
+                    "class": "BatchNormalization"
+                },
+                {
+                    "index": 18,
+                    "name": "block2a_expand_conv",
+                    "class": "Conv2D"
+                },
+                {
+                    "index": 19,
+                    "name": "block2a_expand_bn",
+                    "class": "BatchNormalization"
+                },
+                {
+                    "index": 20,
+                    "name": "block2a_expand_activation",
+                    "class": "Activation"
+                },
+                {
+                    "index": 21,
+                    "name": "block2a_dwconv_pad",
+                    "class": "ZeroPadding2D"
+                },
+                {
+                    "index": 22,
+                    "name": "block2a_dwconv",
+                    "class": "DepthwiseConv2D"
+                },
+                {
+                    "index": 23,
+                    "name": "block2a_bn",
+                    "class": "BatchNormalization"
+                },
+                {
+                    "index": 24,
+                    "name": "block2a_activation",
+                    "class": "Activation"
+                }
+            ],
+            "config_audit": {
+                "keywords": [
+                    "rescaling",
+                    "normalization",
+                    "efficientnet",
+                    "scale",
+                    "offset"
+                ]
+            }
+        }
+    },
+    "validation_tensor": {
+        "shape": [
+            32,
+            224,
+            224,
+            3
+        ],
+        "dtype": "<dtype: 'float32'>",
+        "min": 0.0,
+        "max": 255.0,
+        "mean": 69.40222930908203,
+        "std": 47.73101043701172
+    },
+    "test_tensor": {
+        "shape": [
+            32,
+            224,
+            224,
+            3
+        ],
+        "dtype": "<dtype: 'float32'>",
+        "min": 0.0,
+        "max": 255.0,
+        "mean": 64.48917388916016,
+        "std": 41.2823371887207
+    },
+    "rescaling_effect": {
+        "phase_6A_validation": [
+            {
+                "layer": "rescaling",
+                "scale": 0.00392156862745098,
+                "offset": 0.0,
+                "before": {
+                    "shape": [
+                        32,
+                        224,
+                        224,
+                        3
+                    ],
+                    "dtype": "<dtype: 'float32'>",
+                    "min": 0.0,
+                    "max": 255.0,
+                    "mean": 69.40222930908203,
+                    "std": 47.73101043701172
+                },
+                "after": {
+                    "shape": [
+                        32,
+                        224,
+                        224,
+                        3
+                    ],
+                    "dtype": "<dtype: 'float32'>",
+                    "min": 0.0,
+                    "max": 1.0,
+                    "mean": 0.2721656560897827,
+                    "std": 0.18718042969703674
+                }
+            }
+        ],
+        "phase_6J_validation": [
+            {
+                "layer": "rescaling",
+                "scale": 0.00392156862745098,
+                "offset": 0.0,
+                "before": {
+                    "shape": [
+                        32,
+                        224,
+                        224,
+                        3
+                    ],
+                    "dtype": "<dtype: 'float32'>",
+                    "min": 0.0,
+                    "max": 255.0,
+                    "mean": 69.40222930908203,
+                    "std": 47.73101043701172
+                },
+                "after": {
+                    "shape": [
+                        32,
+                        224,
+                        224,
+                        3
+                    ],
+                    "dtype": "<dtype: 'float32'>",
+                    "min": 0.0,
+                    "max": 1.0,
+                    "mean": 0.2721656560897827,
+                    "std": 0.18718042969703674
+                }
+            }
+        ]
+    },
+    "intermediate_outputs": {
+        "phase_6A": [],
+        "phase_6J": []
+    },
+    "backbone_probe": {
+        "phase_6A": {
+            "raw_input": {
+                "shape": [
+                    32,
+                    224,
+                    224,
+                    3
+                ],
+                "dtype": "<dtype: 'float32'>",
+                "min": 0.0,
+                "max": 255.0,
+                "mean": 69.40222930908203,
+                "std": 47.73101043701172
+            },
+            "backbone_output": {
+                "shape": [
+                    32,
+                    7,
+                    7,
+                    1280
+                ],
+                "dtype": "<dtype: 'float32'>",
+                "min": -0.27846458554267883,
+                "max": 30.033802032470703,
+                "mean": 0.14222745597362518,
+                "std": 1.0413390398025513
+            },
+            "status": "SUCCESS"
+        },
+        "phase_6J": {
+            "raw_input": {
+                "shape": [
+                    32,
+                    224,
+                    224,
+                    3
+                ],
+                "dtype": "<dtype: 'float32'>",
+                "min": 0.0,
+                "max": 255.0,
+                "mean": 69.40222930908203,
+                "std": 47.73101043701172
+            },
+            "backbone_output": {
+                "shape": [
+                    32,
+                    7,
+                    7,
+                    1280
+                ],
+                "dtype": "<dtype: 'float32'>",
+                "min": -0.27846458554267883,
+                "max": 31.962623596191406,
+                "mean": 0.182641863822937,
+                "std": 1.125645399093628
+            },
+            "status": "SUCCESS"
+        }
+    },
+    "status": "INTERNAL_PREPROCESSING_AUDIT_COMPLETE",
+    "training_performed": false,
+    "weights_modified": false,
+    "test_threshold_selected": false
+}

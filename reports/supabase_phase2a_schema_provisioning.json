@@ -1,0 +1,171 @@
+{
+  "project": "DeepGuard",
+  "title": "Real-Time Deepfake Detection for Secure Video Communication",
+  "phase": "2A — Supabase Schema Provisioning Only",
+  "audit_date": "2026-09-05",
+  "status": "PASS",
+  "mysql_preserved": true,
+  "production_app_still_using_mysql": true,
+  "data_migrated": false,
+  "automated_tests": {
+    "total": 56,
+    "passed": 56,
+    "failed": 0,
+    "status": "PASS"
+  },
+  "current_mysql_state": {
+    "host": "localhost:3306",
+    "database": "deepguard",
+    "total_rows": 1339,
+    "tables": {
+      "users": 54,
+      "videos": 86,
+      "detections": 455,
+      "detection_results": 474,
+      "evidence_frames": 12,
+      "incident_reports": 254,
+      "call_history": 4,
+      "reports": 0,
+      "system_logs": 0
+    },
+    "integrity": "100% intact, 0 orphaned records"
+  },
+  "target_supabase_schema": {
+    "engine": "PostgreSQL 15+",
+    "ddl_script": "reports/supabase_schema_provisioning.sql",
+    "provisioned_entities": [
+      {
+        "table": "models",
+        "type": "Core Model Registry",
+        "primary_key": "id (BIGINT IDENTITY)",
+        "purpose": "Cryptographic model provenance and version tracking"
+      },
+      {
+        "table": "users",
+        "type": "Identity & Profiles",
+        "primary_key": "id (BIGINT IDENTITY)",
+        "purpose": "Hybrid Flask-Login integer ID + Supabase Auth UUID linkage"
+      },
+      {
+        "table": "analysis_configurations",
+        "type": "Runtime Config Registry",
+        "primary_key": "id (BIGINT IDENTITY)",
+        "purpose": "Reproducible inference parameters (threshold 0.080, window 5)"
+      },
+      {
+        "table": "analysis_sessions",
+        "type": "Session Management",
+        "primary_key": "id (UUID)",
+        "purpose": "Umbrella grouping for webcam, upload, and video-call streams"
+      },
+      {
+        "table": "videos",
+        "type": "Uploaded Media",
+        "primary_key": "id (BIGINT IDENTITY)",
+        "purpose": "Video file metadata with Supabase Object Storage references"
+      },
+      {
+        "table": "detections",
+        "type": "Core Scan Records",
+        "primary_key": "id (BIGINT IDENTITY)",
+        "purpose": "Scan runs preserving MODEL LABEL vs APPLICATION VERDICT"
+      },
+      {
+        "table": "detection_results",
+        "type": "Per-Face Multi-Person Analysis",
+        "primary_key": "id (BIGINT IDENTITY)",
+        "purpose": "Per-face bounding boxes, person tracking IDs, model labels"
+      },
+      {
+        "table": "evidence_frames",
+        "type": "Forensic Image Storage",
+        "primary_key": "id (BIGINT IDENTITY)",
+        "purpose": "Cloud object storage pointers for suspicious/fake frames"
+      },
+      {
+        "table": "risk_assessments",
+        "type": "Normalized Risk Scoring",
+        "primary_key": "id (BIGINT IDENTITY)",
+        "purpose": "Weighted risk breakdown (fake: 0.50, temporal: 0.25, unc: 0.15, multi: 0.10)"
+      },
+      {
+        "table": "incident_reports",
+        "type": "Forensic Incident Center",
+        "primary_key": "id (BIGINT IDENTITY)",
+        "purpose": "Structured forensic reports stored in PostgreSQL JSONB with GIN index"
+      },
+      {
+        "table": "security_alerts",
+        "type": "Real-Time Event Logs",
+        "primary_key": "id (BIGINT IDENTITY)",
+        "purpose": "Security alerts triggered during webcam and WebRTC calls"
+      },
+      {
+        "table": "call_history",
+        "type": "WebRTC Video Calling",
+        "primary_key": "id (BIGINT IDENTITY)",
+        "purpose": "Rooms, participants, duration, max risk level, alert counts"
+      },
+      {
+        "table": "system_logs",
+        "type": "Audit Trail",
+        "primary_key": "id (BIGINT IDENTITY)",
+        "purpose": "Security audit logs, IP addresses, JSON details"
+      }
+    ]
+  },
+  "model_registry_seeded": [
+    {
+      "model_name": "EfficientNetB0 + Multi-Scale CBAM Attention",
+      "version_tag": "advanced_attention_best",
+      "architecture": "EfficientNetB0 + Spatial/Channel Attention",
+      "threshold": 0.080,
+      "sha256_hash": "686ACD661ADE5CD6C80B9DDBE1D1B2D275090BAF5B8C3CA7922E365E51E05B79",
+      "output_convention": "REAL_PROBABILITY",
+      "is_active": true
+    },
+    {
+      "model_name": "EfficientNetB0 Phase 8C Baseline",
+      "version_tag": "phase8c_source_generalized_fixed_best",
+      "architecture": "EfficientNetB0 Backbone",
+      "threshold": 0.034,
+      "sha256_hash": "B790CB138B9217B0BDC2FAFD613D86333DA0F0A2F7CE59F985E4A34DEFCE7BF6",
+      "output_convention": "REAL_PROBABILITY",
+      "is_active": false
+    }
+  ],
+  "storage_architecture": [
+    {
+      "bucket": "deepguard-evidence",
+      "public": false,
+      "max_file_size_bytes": 10485760,
+      "allowed_mimes": ["image/jpeg", "image/png", "image/webp"]
+    },
+    {
+      "bucket": "deepguard-videos",
+      "public": false,
+      "max_file_size_bytes": 104857600,
+      "allowed_mimes": ["video/mp4", "video/avi", "video/quicktime", "video/x-matroska", "video/webm"]
+    },
+    {
+      "bucket": "deepguard-reports",
+      "public": false,
+      "max_file_size_bytes": 10485760,
+      "allowed_mimes": ["application/pdf", "application/json"]
+    }
+  ],
+  "identity_sequence_plan": {
+    "strategy": "BIGINT GENERATED ALWAYS AS IDENTITY",
+    "migration_syntax": "INSERT INTO <table> (...) OVERRIDING SYSTEM VALUE VALUES (...)",
+    "sequence_reset": "SELECT setval(pg_get_serial_sequence('<table>', 'id'), COALESCE(MAX(id), 1)) FROM <table>"
+  },
+  "credentials_required_for_live_connection": {
+    "variables": [
+      "SUPABASE_URL (e.g., https://xyzcompany.supabase.co)",
+      "SUPABASE_DB_URL (e.g., postgresql://postgres:[PASSWORD]@db.xyzcompany.supabase.co:5432/postgres)",
+      "SUPABASE_SERVICE_ROLE_KEY"
+    ],
+    "status": "Awaiting user assignment/environment configuration"
+  },
+  "ready_for_phase_2b": true
+}

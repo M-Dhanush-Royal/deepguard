@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+
+{% block title %}Video Analysis — DeepGuard{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/upload.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="upload-root">
+    <div class="upload-container">
+
+        <!-- =========================================================
+             PAGE HEADER
+        ========================================================== -->
+        <header class="upload-header">
+            <div class="upload-badge">
+                <span class="pulse-dot"></span>
+                <span>DeepGuard Forensic Pipeline</span>
+            </div>
+            <h1 class="upload-title">VIDEO ANALYSIS</h1>
+            <p class="upload-subtitle">
+                Analyze a video for potential deepfake manipulation.
+            </p>
+        </header>
+
+        <!-- =========================================================
+             VIDEO INPUT & STAGING AREA
+        ========================================================== -->
+        <section class="upload-panel" id="uploadPanel">
+
+            <!-- Drop / Picker Zone -->
+            <div class="drop-zone" id="uploadZone" role="button" tabindex="0" aria-label="Upload video file area">
+                <div class="drop-zone-icon">📁</div>
+                <h2 class="drop-zone-title">UPLOAD VIDEO</h2>
+                <p class="drop-zone-desc">Select a video file to begin analysis</p>
+                <div class="drop-zone-meta">
+                    <span>MP4, AVI, MOV, MKV, WebM</span>
+                    <span>•</span>
+                    <span>Max 100 MB</span>
+                </div>
+                <input type="file" id="fileInput" accept=".mp4,.avi,.mov,.mkv,.webm" style="display: none;">
+            </div>
+
+            <!-- Staged File & Preview Container (Visible after file selection) -->
+            <div class="file-staged-box" id="stagedFileBox" style="display: none;">
+                <div class="file-info-row">
+                    <div class="file-identity">
+                        <div class="file-icon">🎥</div>
+                        <div>
+                            <div class="file-name" id="stagedFileName">—</div>
+                            <div class="file-size" id="stagedFileSize">—</div>
+                        </div>
+                    </div>
+                    <div class="file-actions">
+                        <button type="button" class="btn-cyber btn-cyber-secondary" id="changeVideoBtn" title="Choose another file">
+                            Change Video
+                        </button>
+                        <button type="button" class="btn-cyber btn-cyber-primary" id="analyzeBtn" title="Run deepfake detection on staged video">
+                            Analyze Video
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Video Preview -->
+                <div class="preview-container" id="previewContainer" style="display: none;">
+                    <video id="videoPreview" class="preview-video" controls playsinline></video>
+                </div>
+            </div>
+
+            <!-- Analysis Status / Processing State -->
+            <div class="processing-card" id="progressContainer" style="display: none;">
+                <div class="cyber-spinner"></div>
+                <h3 class="processing-title" id="progressStatus">PROCESSING VIDEO</h3>
+                <p class="processing-desc" id="progressLabel">DeepGuard neural engine is analyzing extracted frames...</p>
+                <div class="processing-file-badge" id="progressFile">—</div>
+            </div>
+
+        </section>
+
+        <!-- =========================================================
+             DETECTION RESULT & ANALYSIS WORKSPACE
+        ========================================================== -->
+        <section class="results-section" id="resultsPanel" style="display: none;">
+
+            <!-- 1. DETECTION VERDICT BANNER -->
+            <div class="verdict-banner-box verdict-state-unknown" id="verdictBanner">
+                <div class="verdict-tag">DETECTION VERDICT</div>
+                <div class="verdict-value" id="verdictLabel">UNKNOWN</div>
+                <div class="verdict-subtext" id="verdictDetail">Deep learning inference complete</div>
+            </div>
+
+            <!-- 2. ANALYSIS DETAILS -->
+            <div class="section-label">
+                <span>📊</span> ANALYSIS DETAILS
+            </div>
+            <div class="details-grid">
+                <!-- Confidence -->
+                <div class="detail-card" id="cardConfidence">
+                    <div class="detail-label">Confidence</div>
+                    <div class="detail-value" id="resConfidence">0.0%</div>
+                </div>
+
+                <!-- Fake Probability -->
+                <div class="detail-card" id="cardProbability">
+                    <div class="detail-label">Fake Probability</div>
+                    <div class="detail-value" id="resProbability">0.0%</div>
+                </div>
+
+                <!-- Frames Analyzed -->
+                <div class="detail-card" id="cardFrames">
+                    <div class="detail-label">Frames Analyzed</div>
+                    <div class="detail-value" id="resFrames">0</div>
+                </div>
+
+                <!-- Faces Detected -->
+                <div class="detail-card" id="cardFaces">
+                    <div class="detail-label">Faces / Persons</div>
+                    <div class="detail-value" id="resFaces">0</div>
+                </div>
+
+            </div>
+
+            <!-- v2: Detection pipeline info row -->
+            <div id="detectionInfoRow" style="display:none; margin: -8px 0 10px 0;">
+                <div class="relationship-hint" style="font-size:11px; color: var(--text-muted, #888); letter-spacing: .04em;">
+                    <span id="detInfoText"></span>
+                </div>
+            </div>
+
+            <!-- TEMPORAL CONSISTENCY & RISK ASSESSMENT (Unified presentation) -->
+            <div class="temporal-risk-grid" id="temporalRiskSection" style="display: none;">
+                <!-- Temporal Consistency Panel -->
+                <div class="analysis-panel-card" id="resTemporalCard">
+                    <div class="panel-header-row">
+                        <span class="panel-title-tag">TEMPORAL CONSISTENCY</span>
+                        <span class="panel-score-val" id="resTemporal">—</span>
+                    </div>
+                    <div class="panel-sub-label">Frame-to-frame consistency</div>
+                    <div class="tech-bar-track">
+                        <div class="tech-bar-fill" id="resTemporalBar" style="width: 0%;"></div>
+                    </div>
+                    <div class="temporal-micro-metrics">
+                        <div class="metric-col">
+                            <span class="metric-key">FLIP RATE</span>
+                            <span class="metric-val" id="resFlipRate">—</span>
+                        </div>
+                        <div class="metric-col">
+                            <span class="metric-key">PROB VARIANCE</span>
+                            <span class="metric-val" id="resProbVariance">—</span>
+                        </div>
+                        <div class="metric-col">
+                            <span class="metric-key">SAMPLES</span>
+                            <span class="metric-val" id="resSamples">—</span>
+                        </div>
+                    </div>
+                    <div class="relationship-hint">
+                        Temporal evidence &bull; Frame-to-frame consistency used in risk assessment
+                    </div>
+                </div>
+
+                <!-- Risk Assessment Panel -->
+                <div class="analysis-panel-card" id="resRiskCard">
+                    <div class="panel-header-row">
+                        <span class="panel-title-tag">RISK ASSESSMENT</span>
+                        <span class="risk-level-badge risk-low" id="resRiskBadge">LOW</span>
+                    </div>
+                    <div class="risk-score-display">
+                        <span class="risk-score-label">RISK SCORE</span>
+                        <span class="panel-score-val" id="resRiskScore">—</span>
+                    </div>
+                    <div class="tech-bar-track">
+                        <div class="tech-bar-fill" id="resRiskBar" style="width: 0%;"></div>
+                    </div>
+                    <div class="relationship-hint">
+                        Multi-signal security assessment integrating model &amp; temporal consistency
+                    </div>
+                    <!-- Hidden element to preserve backward compatibility for resRisk text -->
+                    <span id="resRisk" style="display: none;"></span>
+                </div>
+            </div>
+
+            <!-- 3. MULTI-PERSON RESULTS (Rendered if person-specific data or multiple faces exist) -->
+            <div class="person-results-box" id="multiPersonBox" style="display: none;">
+                <div class="section-label" style="margin-bottom: 0;">
+                    <span>👥</span> PERSON-SPECIFIC RESULTS
+                </div>
+                <div class="person-grid" id="personResultsGrid">
+                    <!-- Populated dynamically from actual face tracks -->
+                </div>
+            </div>
+
+            <!-- 4. DETECTION EVIDENCE -->
+            <div class="evidence-box" id="evidenceSection">
+                <div class="evidence-header-block">
+                    <div class="evidence-title-row">
+                        <div class="section-label" style="margin-bottom: 0;">
+                            <span>🔬</span> DETECTION EVIDENCE
+                        </div>
+                        <span class="evidence-badge-count" id="evidenceCountBadge" style="display: none;">1 FRAME</span>
+                    </div>
+                    <div class="evidence-subtitle">Visual evidence captured during deepfake analysis.</div>
+                </div>
+
+                <!-- When actual evidence frame is provided -->
+                <div id="evidenceFrameContainer" class="evidence-frame-container" style="display: none;">
+                    <div class="evidence-viewer-layout">
+                        <div class="evidence-main-frame-col">
+                            <div class="evidence-img-stage" id="evidenceImgStage" onclick="openEvidenceModal()" title="Click to inspect evidence">
+                                <img id="evidenceImg" class="evidence-img" src="" alt="Forensic Evidence Frame" />
+                                <div class="evidence-stage-hint"><span>🔍</span> Click to inspect frame in detail</div>
+                            </div>
+                            <!-- Thumbnail strip if multiple evidence frames exist -->
+                            <div class="evidence-thumbs-strip" id="evidenceThumbsStrip" style="display: none;">
+                                <!-- Thumbnails injected dynamically -->
+                            </div>
+                        </div>
+                        <div class="evidence-meta-col">
+                            <div class="evidence-meta-card">
+                                <div class="evidence-meta-header">
+                                    <span class="evidence-meta-title">EVIDENCE METADATA</span>
+                                    <span class="verdict-label" id="evidenceVerdictBadge">DEEPFAKE</span>
+                                </div>
+                                <div class="evidence-meta-grid" id="evidenceMeta">
+                                    <!-- Populated dynamically with actual backend fields -->
+                                </div>
+                                <!-- Detection Reasoning (Rendered only when returned by backend) -->
+                                <div class="evidence-reasoning-box" id="evidenceReasoningBox" style="display: none;">
+                                    <div class="evidence-reasoning-title">DETECTION REASONING</div>
+                                    <div class="evidence-reasoning-text" id="evidenceReasoningText"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty state when no evidence frame is returned -->
+                <div id="evidenceEmpty" class="evidence-empty">
+                    <div class="evidence-empty-icon">🛡️</div>
+                    <div class="evidence-empty-title">NO EVIDENCE CAPTURED</div>
+                    <div class="evidence-empty-desc">No suspicious evidence frames are currently available.</div>
+                </div>
+            </div>
+
+            <!-- 5. FRAME-BY-FRAME FORENSIC AUDIT TABLE -->
+            <div class="audit-box" id="frameResultsCard" style="display: none;">
+                <div class="section-label" style="margin-bottom: 0;">
+                    <span>📋</span> FRAME-BY-FRAME FORENSIC AUDIT
+                </div>
+                <div class="audit-table-wrapper">
+                    <table class="audit-table">
+                        <thead>
+                            <tr>
+                                <th>Frame Index</th>
+                                <th>Face Target</th>
+                                <th>Model Verdict</th>
+                                <th>Fake Probability</th>
+                                <th>Confidence</th>
+                            </tr>
+                        </thead>
+                        <tbody id="frameResults">
+                            <!-- Populated dynamically from actual results -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 6. ANALYZE ANOTHER VIDEO ACTION -->
+            <div style="text-align: center; margin-top: 36px;">
+                <button type="button" id="analyzeAnotherBtn" class="btn-cyber btn-cyber-primary" style="padding: 13px 32px;">
+                    <span>🔄</span> ANALYZE ANOTHER VIDEO
+                </button>
+            </div>
+
+        </section>
+
+        <!-- FORENSIC EVIDENCE INSPECTION MODAL -->
+        <div id="evidenceModal" class="dash-modal-overlay" style="display: none;">
+            <div class="dash-modal-card">
+                <div class="dash-modal-header">
+                    <div>
+                        <h3 id="modalEvidenceTitle" class="dash-modal-title">DETECTION EVIDENCE</h3>
+                        <div class="evidence-modal-sub">Visual evidence captured during deepfake analysis.</div>
+                    </div>
+                    <button type="button" class="dash-modal-close" onclick="closeEvidenceModal()" title="Close viewer">✕</button>
+                </div>
+                <div id="modalEvidenceBody">
+                    <div class="dash-modal-img-wrapper">
+                        <img id="modalEvidenceImg" src="" alt="Forensic Evidence Frame" style="max-width:100%; max-height:460px; object-fit:contain;" />
+                    </div>
+                    <div id="modalEvidenceMeta" class="dash-modal-meta-grid">
+                        <!-- Populated dynamically -->
+                    </div>
+                    <div id="modalEvidenceReasoning" class="evidence-reasoning-box" style="display: none; margin-top: 14px;">
+                        <div class="evidence-reasoning-title">DETECTION REASONING</div>
+                        <div id="modalEvidenceReasoningText" class="evidence-reasoning-text"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/upload.js') }}?t=1797370000"></script>
+{% endblock %}

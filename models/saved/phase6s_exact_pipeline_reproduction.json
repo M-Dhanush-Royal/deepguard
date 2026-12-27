@@ -1,0 +1,853 @@
+{
+    "phase": "6S",
+    "purpose": "Exact train_model.py input pipeline reproduction",
+    "image_size": [
+        224,
+        224
+    ],
+    "batch_size": 32,
+    "class_names": [
+        "real",
+        "fake"
+    ],
+    "phase_6A": {
+        "validation": {
+            "split": "VALIDATION",
+            "samples": 500,
+            "mean_difference": 0.07470223605632782,
+            "max_difference": 0.1897512674331665,
+            "records": [
+                {
+                    "index": 0,
+                    "filename": "face_866_878_frame_0000.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.8335421681404114,
+                    "dataset_probability": 0.764457643032074,
+                    "difference": 0.0690845251083374
+                },
+                {
+                    "index": 1,
+                    "filename": "face_866_878_frame_0005.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.8771963715553284,
+                    "dataset_probability": 0.8006857633590698,
+                    "difference": 0.07651060819625854
+                },
+                {
+                    "index": 2,
+                    "filename": "face_866_878_frame_0010.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.8547273278236389,
+                    "dataset_probability": 0.8065059781074524,
+                    "difference": 0.04822134971618652
+                },
+                {
+                    "index": 3,
+                    "filename": "face_866_878_frame_0015.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.849186897277832,
+                    "dataset_probability": 0.817507266998291,
+                    "difference": 0.031679630279541016
+                },
+                {
+                    "index": 4,
+                    "filename": "face_866_878_frame_0020.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.8512389063835144,
+                    "dataset_probability": 0.7899259328842163,
+                    "difference": 0.061312973499298096
+                },
+                {
+                    "index": 5,
+                    "filename": "face_866_878_frame_0025.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.8429548144340515,
+                    "dataset_probability": 0.7543277144432068,
+                    "difference": 0.08862709999084473
+                },
+                {
+                    "index": 6,
+                    "filename": "face_866_878_frame_0030.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.8462104201316833,
+                    "dataset_probability": 0.7568515539169312,
+                    "difference": 0.0893588662147522
+                },
+                {
+                    "index": 7,
+                    "filename": "face_866_878_frame_0035.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.840391993522644,
+                    "dataset_probability": 0.7937313318252563,
+                    "difference": 0.046660661697387695
+                },
+                {
+                    "index": 8,
+                    "filename": "face_866_878_frame_0040.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.8449315428733826,
+                    "dataset_probability": 0.8167955875396729,
+                    "difference": 0.028135955333709717
+                },
+                {
+                    "index": 9,
+                    "filename": "face_866_878_frame_0045.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.8529137372970581,
+                    "dataset_probability": 0.8293845653533936,
+                    "difference": 0.02352917194366455
+                },
+                {
+                    "index": 10,
+                    "filename": "face_866_878_frame_0050.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.8597769141197205,
+                    "dataset_probability": 0.774158775806427,
+                    "difference": 0.08561813831329346
+                },
+                {
+                    "index": 11,
+                    "filename": "face_866_878_frame_0055.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.8503071665763855,
+                    "dataset_probability": 0.7479293346405029,
+                    "difference": 0.10237783193588257
+                },
+                {
+                    "index": 12,
+                    "filename": "face_866_878_frame_0060.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.8542237281799316,
+                    "dataset_probability": 0.7516589760780334,
+                    "difference": 0.1025647521018982
+                },
+                {
+                    "index": 13,
+                    "filename": "face_866_878_frame_0065.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.851976215839386,
+                    "dataset_probability": 0.6622249484062195,
+                    "difference": 0.1897512674331665
+                },
+                {
+                    "index": 14,
+                    "filename": "face_866_878_frame_0070.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.8557325601577759,
+                    "dataset_probability": 0.7712264060974121,
+                    "difference": 0.08450615406036377
+                },
+                {
+                    "index": 15,
+                    "filename": "face_866_878_frame_0075.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.8700623512268066,
+                    "dataset_probability": 0.7335096597671509,
+                    "difference": 0.13655269145965576
+                },
+                {
+                    "index": 16,
+                    "filename": "face_866_878_frame_0080.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.8669351935386658,
+                    "dataset_probability": 0.8021880984306335,
+                    "difference": 0.06474709510803223
+                },
+                {
+                    "index": 17,
+                    "filename": "face_866_878_frame_0085.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.8672728538513184,
+                    "dataset_probability": 0.7959809303283691,
+                    "difference": 0.07129192352294922
+                },
+                {
+                    "index": 18,
+                    "filename": "face_866_878_frame_0090.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.8172901272773743,
+                    "dataset_probability": 0.8106179237365723,
+                    "difference": 0.006672203540802002
+                },
+                {
+                    "index": 19,
+                    "filename": "face_866_878_frame_0095.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.7975990772247314,
+                    "dataset_probability": 0.7107572555541992,
+                    "difference": 0.08684182167053223
+                }
+            ]
+        },
+        "test": {
+            "split": "TEST",
+            "samples": 356,
+            "mean_difference": 0.05761338770389557,
+            "max_difference": 0.27317488193511963,
+            "records": [
+                {
+                    "index": 0,
+                    "filename": "face_183_253_frame_0000.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.655705451965332,
+                    "dataset_probability": 0.3825305700302124,
+                    "difference": 0.27317488193511963
+                },
+                {
+                    "index": 1,
+                    "filename": "face_183_253_frame_0005.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.6344466209411621,
+                    "dataset_probability": 0.5415691137313843,
+                    "difference": 0.09287750720977783
+                },
+                {
+                    "index": 2,
+                    "filename": "face_183_253_frame_0010.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.6850355863571167,
+                    "dataset_probability": 0.6677277088165283,
+                    "difference": 0.01730787754058838
+                },
+                {
+                    "index": 3,
+                    "filename": "face_183_253_frame_0015.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.5599663257598877,
+                    "dataset_probability": 0.45034244656562805,
+                    "difference": 0.10962387919425964
+                },
+                {
+                    "index": 4,
+                    "filename": "face_183_253_frame_0020.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.48090651631355286,
+                    "dataset_probability": 0.5829950571060181,
+                    "difference": 0.10208854079246521
+                },
+                {
+                    "index": 5,
+                    "filename": "face_183_253_frame_0025.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.46289560198783875,
+                    "dataset_probability": 0.4300231337547302,
+                    "difference": 0.03287246823310852
+                },
+                {
+                    "index": 6,
+                    "filename": "face_183_253_frame_0035.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.4598682224750519,
+                    "dataset_probability": 0.41909971833229065,
+                    "difference": 0.04076850414276123
+                },
+                {
+                    "index": 7,
+                    "filename": "face_183_253_frame_0040.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.4968731105327606,
+                    "dataset_probability": 0.4262455105781555,
+                    "difference": 0.0706275999546051
+                },
+                {
+                    "index": 8,
+                    "filename": "face_183_253_frame_0050.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.45838621258735657,
+                    "dataset_probability": 0.4419592618942261,
+                    "difference": 0.016426950693130493
+                },
+                {
+                    "index": 9,
+                    "filename": "face_183_253_frame_0055.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.4952811300754547,
+                    "dataset_probability": 0.46008604764938354,
+                    "difference": 0.03519508242607117
+                },
+                {
+                    "index": 10,
+                    "filename": "face_183_253_frame_0060.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.46893900632858276,
+                    "dataset_probability": 0.406688392162323,
+                    "difference": 0.062250614166259766
+                },
+                {
+                    "index": 11,
+                    "filename": "face_183_253_frame_0065.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.4854430854320526,
+                    "dataset_probability": 0.4163977801799774,
+                    "difference": 0.0690453052520752
+                },
+                {
+                    "index": 12,
+                    "filename": "face_183_253_frame_0070.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.4269430935382843,
+                    "dataset_probability": 0.4167192876338959,
+                    "difference": 0.010223805904388428
+                },
+                {
+                    "index": 13,
+                    "filename": "face_183_253_frame_0075.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.39299309253692627,
+                    "dataset_probability": 0.4079081118106842,
+                    "difference": 0.014915019273757935
+                },
+                {
+                    "index": 14,
+                    "filename": "face_183_253_frame_0080.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.41884878277778625,
+                    "dataset_probability": 0.3814113736152649,
+                    "difference": 0.03743740916252136
+                },
+                {
+                    "index": 15,
+                    "filename": "face_183_253_frame_0085.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.47228366136550903,
+                    "dataset_probability": 0.37751704454421997,
+                    "difference": 0.09476661682128906
+                },
+                {
+                    "index": 16,
+                    "filename": "face_183_253_frame_0090.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.45104268193244934,
+                    "dataset_probability": 0.40442776679992676,
+                    "difference": 0.04661491513252258
+                },
+                {
+                    "index": 17,
+                    "filename": "face_183_253_frame_0095.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.4409222900867462,
+                    "dataset_probability": 0.42792582511901855,
+                    "difference": 0.012996464967727661
+                },
+                {
+                    "index": 18,
+                    "filename": "face_183_253_frame_0100.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.4573895037174225,
+                    "dataset_probability": 0.4452721178531647,
+                    "difference": 0.012117385864257812
+                },
+                {
+                    "index": 19,
+                    "filename": "face_183_253_frame_0105.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.4157261848449707,
+                    "dataset_probability": 0.41478925943374634,
+                    "difference": 0.0009369254112243652
+                }
+            ]
+        }
+    },
+    "phase_6J": {
+        "validation": {
+            "split": "VALIDATION",
+            "samples": 500,
+            "mean_difference": 0.057413211464881896,
+            "max_difference": 0.1971644163131714,
+            "records": [
+                {
+                    "index": 0,
+                    "filename": "face_866_878_frame_0000.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.9086312055587769,
+                    "dataset_probability": 0.8463931083679199,
+                    "difference": 0.062238097190856934
+                },
+                {
+                    "index": 1,
+                    "filename": "face_866_878_frame_0005.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.93571537733078,
+                    "dataset_probability": 0.8779171705245972,
+                    "difference": 0.05779820680618286
+                },
+                {
+                    "index": 2,
+                    "filename": "face_866_878_frame_0010.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.9200595617294312,
+                    "dataset_probability": 0.8906088471412659,
+                    "difference": 0.029450714588165283
+                },
+                {
+                    "index": 3,
+                    "filename": "face_866_878_frame_0015.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.9134030342102051,
+                    "dataset_probability": 0.8998903632164001,
+                    "difference": 0.013512670993804932
+                },
+                {
+                    "index": 4,
+                    "filename": "face_866_878_frame_0020.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.913142204284668,
+                    "dataset_probability": 0.875142514705658,
+                    "difference": 0.03799968957901001
+                },
+                {
+                    "index": 5,
+                    "filename": "face_866_878_frame_0025.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.9067532420158386,
+                    "dataset_probability": 0.8408604860305786,
+                    "difference": 0.06589275598526001
+                },
+                {
+                    "index": 6,
+                    "filename": "face_866_878_frame_0030.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.9111285209655762,
+                    "dataset_probability": 0.8370060920715332,
+                    "difference": 0.07412242889404297
+                },
+                {
+                    "index": 7,
+                    "filename": "face_866_878_frame_0035.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.9065605998039246,
+                    "dataset_probability": 0.877442479133606,
+                    "difference": 0.029118120670318604
+                },
+                {
+                    "index": 8,
+                    "filename": "face_866_878_frame_0040.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.907082736492157,
+                    "dataset_probability": 0.9001302719116211,
+                    "difference": 0.006952464580535889
+                },
+                {
+                    "index": 9,
+                    "filename": "face_866_878_frame_0045.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.9146106243133545,
+                    "dataset_probability": 0.9103555083274841,
+                    "difference": 0.004255115985870361
+                },
+                {
+                    "index": 10,
+                    "filename": "face_866_878_frame_0050.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.9151286482810974,
+                    "dataset_probability": 0.8534839749336243,
+                    "difference": 0.061644673347473145
+                },
+                {
+                    "index": 11,
+                    "filename": "face_866_878_frame_0055.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.9121600985527039,
+                    "dataset_probability": 0.8335109949111938,
+                    "difference": 0.07864910364151001
+                },
+                {
+                    "index": 12,
+                    "filename": "face_866_878_frame_0060.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.9232316613197327,
+                    "dataset_probability": 0.8396360874176025,
+                    "difference": 0.08359557390213013
+                },
+                {
+                    "index": 13,
+                    "filename": "face_866_878_frame_0065.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.9194782972335815,
+                    "dataset_probability": 0.7223138809204102,
+                    "difference": 0.1971644163131714
+                },
+                {
+                    "index": 14,
+                    "filename": "face_866_878_frame_0070.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.9178494811058044,
+                    "dataset_probability": 0.8585142493247986,
+                    "difference": 0.05933523178100586
+                },
+                {
+                    "index": 15,
+                    "filename": "face_866_878_frame_0075.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.9322485327720642,
+                    "dataset_probability": 0.8242626786231995,
+                    "difference": 0.10798585414886475
+                },
+                {
+                    "index": 16,
+                    "filename": "face_866_878_frame_0080.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.9258115291595459,
+                    "dataset_probability": 0.8833918571472168,
+                    "difference": 0.0424196720123291
+                },
+                {
+                    "index": 17,
+                    "filename": "face_866_878_frame_0085.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.9283741116523743,
+                    "dataset_probability": 0.8814115524291992,
+                    "difference": 0.04696255922317505
+                },
+                {
+                    "index": 18,
+                    "filename": "face_866_878_frame_0090.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.8954278230667114,
+                    "dataset_probability": 0.8984110355377197,
+                    "difference": 0.0029832124710083008
+                },
+                {
+                    "index": 19,
+                    "filename": "face_866_878_frame_0095.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.8651553988456726,
+                    "dataset_probability": 0.7789717316627502,
+                    "difference": 0.08618366718292236
+                }
+            ]
+        },
+        "test": {
+            "split": "TEST",
+            "samples": 356,
+            "mean_difference": 0.09805848449468613,
+            "max_difference": 0.4053434431552887,
+            "records": [
+                {
+                    "index": 0,
+                    "filename": "face_183_253_frame_0000.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.7062679529190063,
+                    "dataset_probability": 0.30092450976371765,
+                    "difference": 0.4053434431552887
+                },
+                {
+                    "index": 1,
+                    "filename": "face_183_253_frame_0005.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.6644490957260132,
+                    "dataset_probability": 0.5416066646575928,
+                    "difference": 0.12284243106842041
+                },
+                {
+                    "index": 2,
+                    "filename": "face_183_253_frame_0010.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.7221502065658569,
+                    "dataset_probability": 0.7206355333328247,
+                    "difference": 0.0015146732330322266
+                },
+                {
+                    "index": 3,
+                    "filename": "face_183_253_frame_0015.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.5573950409889221,
+                    "dataset_probability": 0.3972042202949524,
+                    "difference": 0.16019082069396973
+                },
+                {
+                    "index": 4,
+                    "filename": "face_183_253_frame_0020.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.4381590783596039,
+                    "dataset_probability": 0.5895471572875977,
+                    "difference": 0.15138807892799377
+                },
+                {
+                    "index": 5,
+                    "filename": "face_183_253_frame_0025.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.4640520215034485,
+                    "dataset_probability": 0.385548859834671,
+                    "difference": 0.07850316166877747
+                },
+                {
+                    "index": 6,
+                    "filename": "face_183_253_frame_0035.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.4440983831882477,
+                    "dataset_probability": 0.3403036296367645,
+                    "difference": 0.10379475355148315
+                },
+                {
+                    "index": 7,
+                    "filename": "face_183_253_frame_0040.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.5041128396987915,
+                    "dataset_probability": 0.36129331588745117,
+                    "difference": 0.14281952381134033
+                },
+                {
+                    "index": 8,
+                    "filename": "face_183_253_frame_0050.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.4440610110759735,
+                    "dataset_probability": 0.38932114839553833,
+                    "difference": 0.05473986268043518
+                },
+                {
+                    "index": 9,
+                    "filename": "face_183_253_frame_0055.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.49265626072883606,
+                    "dataset_probability": 0.4117127060890198,
+                    "difference": 0.08094355463981628
+                },
+                {
+                    "index": 10,
+                    "filename": "face_183_253_frame_0060.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.436821311712265,
+                    "dataset_probability": 0.3458452522754669,
+                    "difference": 0.0909760594367981
+                },
+                {
+                    "index": 11,
+                    "filename": "face_183_253_frame_0065.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.4850665032863617,
+                    "dataset_probability": 0.35987189412117004,
+                    "difference": 0.12519460916519165
+                },
+                {
+                    "index": 12,
+                    "filename": "face_183_253_frame_0070.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.3930914103984833,
+                    "dataset_probability": 0.34878069162368774,
+                    "difference": 0.04431071877479553
+                },
+                {
+                    "index": 13,
+                    "filename": "face_183_253_frame_0075.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.3567276895046234,
+                    "dataset_probability": 0.340949684381485,
+                    "difference": 0.015778005123138428
+                },
+                {
+                    "index": 14,
+                    "filename": "face_183_253_frame_0080.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.38935387134552,
+                    "dataset_probability": 0.31233832240104675,
+                    "difference": 0.07701554894447327
+                },
+                {
+                    "index": 15,
+                    "filename": "face_183_253_frame_0085.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.45817625522613525,
+                    "dataset_probability": 0.29871106147766113,
+                    "difference": 0.15946519374847412
+                },
+                {
+                    "index": 16,
+                    "filename": "face_183_253_frame_0090.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.42296716570854187,
+                    "dataset_probability": 0.3448394536972046,
+                    "difference": 0.07812771201133728
+                },
+                {
+                    "index": 17,
+                    "filename": "face_183_253_frame_0095.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.4072960615158081,
+                    "dataset_probability": 0.3745269179344177,
+                    "difference": 0.03276914358139038
+                },
+                {
+                    "index": 18,
+                    "filename": "face_183_253_frame_0100.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.4307408034801483,
+                    "dataset_probability": 0.3995763659477234,
+                    "difference": 0.031164437532424927
+                },
+                {
+                    "index": 19,
+                    "filename": "face_183_253_frame_0105.jpg",
+                    "class": "fake",
+                    "dataset_label": 0,
+                    "expected_label": 1,
+                    "direct_probability": 0.366273432970047,
+                    "dataset_probability": 0.3619854748249054,
+                    "difference": 0.0042879581451416016
+                }
+            ]
+        }
+    },
+    "verdict": {
+        "status": "PIPELINE_DIFFERENCE_REMAINS",
+        "maximum_difference": 0.4053434431552887
+    }
+}

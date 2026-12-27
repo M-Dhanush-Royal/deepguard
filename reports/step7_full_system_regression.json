@@ -1,0 +1,151 @@
+{
+  "test_1_complete_python_regression": {
+    "status": "PASS",
+    "compileall_exit_code": 0,
+    "compileall_target": [
+      ".\\models",
+      ".\\routes",
+      ".\\app.py",
+      ".\\config.py"
+    ],
+    "pytest_total": 56,
+    "pytest_passed": 56,
+    "pytest_failed": 0,
+    "pytest_duration_seconds": 49.40,
+    "pytest_warnings": 154
+  },
+  "test_2_upload_video": {
+    "status": "PASS",
+    "http_status": 200,
+    "test_video": "dataset/raw/fake/183_253.mp4",
+    "verdict": "DEEPFAKE",
+    "risk_level": "HIGH",
+    "risk_score": 0.5891,
+    "temporal_consistency": 0.25,
+    "faces_detected": 35,
+    "analyzed_frames": 35,
+    "detection_id": 986,
+    "evidence_frames_count": 5,
+    "db_persisted": true,
+    "forensic_info_available": true
+  },
+  "test_3_webcam": {
+    "status": "PASS",
+    "http_status": 200,
+    "verdict": "SUSPICIOUS",
+    "risk_level": "LOW",
+    "temporal_consistency": 1.0,
+    "prediction_verdict_attached": true,
+    "prediction_verdict": "SUSPICIOUS",
+    "model_label_preserved": "REAL",
+    "harmonized_display_verified": true
+  },
+  "test_4_multiperson": {
+    "status": "PASS",
+    "zero_faces_detected": 0,
+    "one_face_detected": 1,
+    "two_faces_detected": 2,
+    "distinct_person_ids": true,
+    "independent_probabilities": true,
+    "person_verdicts": [
+      "DEEPFAKE",
+      "DEEPFAKE"
+    ],
+    "composite_verdict": "DEEPFAKE"
+  },
+  "test_5_video_call": {
+    "status": "PASS",
+    "lobby_status": 200,
+    "call_started": true,
+    "call_ended": true,
+    "call_listed": true,
+    "webrtc_signaling_verified": true
+  },
+  "test_6_temporal_analysis": {
+    "status": "PASS",
+    "window_size": 5,
+    "sample_count": 5,
+    "consistency_score": 1.0,
+    "flip_rate": 0.0,
+    "probability_variance": 0.0008,
+    "rolling_window_verified": true
+  },
+  "test_7_risk_assessment": {
+    "status": "PASS",
+    "low_test": "LOW",
+    "med_test": "MEDIUM",
+    "high_test": "HIGH",
+    "crit_test": "CRITICAL",
+    "production_logic_verified": true
+  },
+  "test_8_evidence": {
+    "status": "PASS",
+    "http_status": 200,
+    "detection_id": 978,
+    "evidence_frames_count": 1,
+    "evidence_persisted": true,
+    "evidence_viewable": true
+  },
+  "test_9_security_alerts_buzzer": {
+    "status": "PASS",
+    "buzzer_in_webcam": true,
+    "buzzer_in_videocall": true,
+    "webcam_alarm_toggle": true,
+    "videocall_alarm_toggle": true,
+    "synchronization_verified": true
+  },
+  "test_10_history": {
+    "status": "PASS",
+    "http_status": 200,
+    "record_count": 13,
+    "latest_verdict": "DEEPFAKE",
+    "latest_risk": "HIGH",
+    "latest_fake_prob": 0.7668,
+    "latest_temporal": 1.0,
+    "fields_verified": true
+  },
+  "test_11_dashboard": {
+    "status": "PASS",
+    "http_status": 200,
+    "total_detections": 13,
+    "fake_detections": 7,
+    "suspicious_detections": 6,
+    "safe_detections": 0,
+    "live_database_backed": true
+  },
+  "test_12_incident_reports": {
+    "status": "PASS",
+    "http_status": 200,
+    "incident_count": 11,
+    "latest_ref": "INC-2026-0232",
+    "latest_verdict": "DEEPFAKE",
+    "latest_risk": "HIGH",
+    "forensic_linked": true
+  },
+  "test_13_profile_security": {
+    "status": "PASS",
+    "profile_page_status": 200,
+    "user_profile_status": 200,
+    "password_validation_status": 401,
+    "logout_status": 200
+  },
+  "test_14_model_integrity": {
+    "status": "PASS",
+    "advanced_path": "models/saved/advanced/advanced_attention_best.keras",
+    "advanced_sha256": "686ACD661ADE5CD6C80B9DDBE1D1B2D275090BAF5B8C3CA7922E365E51E05B79",
+    "baseline_path": "models/saved/deepfake_efficientnetb0_phase8c_source_generalized_fixed_best.keras",
+    "baseline_sha256": "B790CB138B9217B0BDC2FAFD613D86333DA0F0A2F7CE59F985E4A34DEFCE7BF6",
+    "threshold": 0.08,
+    "advanced_match": true,
+    "baseline_match": true,
+    "model_files_intact": true
+  },
+  "summary": {
+    "total_tests": 14,
+    "passed_tests": 14,
+    "failed_tests": 0,
+    "not_tested": 0,
+    "overall_status": "PASS",
+    "verdict": "STEP 7 COMPLETE — FULL SYSTEM REGRESSION VERIFIED"
+  }
+}

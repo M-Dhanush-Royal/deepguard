@@ -1,0 +1,124 @@
+{
+  "audit_timestamp": "2026-09-05T17:27:00+05:30",
+  "project_path": "D:\\royal\\my projects\\realtimedeepfake",
+  "scope": "FINAL FRONTEND CLEANUP AUDIT — NO NEW FEATURES",
+  "files_inspected": {
+    "templates": [
+      "templates/base.html",
+      "templates/index.html",
+      "templates/login.html",
+      "templates/register.html",
+      "templates/dashboard.html",
+      "templates/upload.html",
+      "templates/webcam.html",
+      "templates/videocall.html",
+      "templates/history.html",
+      "templates/reports.html",
+      "templates/profile.html",
+      "templates/404.html",
+      "templates/500.html",
+      "templates/index.html.backup",
+      "templates/upload.html.bak",
+      "templates/upload.html.before-another-fix.bak",
+      "templates/upload.html.emoji-backup"
+    ],
+    "static_css": [
+      "static/css/style.css",
+      "static/css/landing.css",
+      "static/css/auth.css",
+      "static/css/dashboard.css",
+      "static/css/upload.css",
+      "static/css/webcam.css",
+      "static/css/history.css",
+      "static/css/reports.css",
+      "static/css/profile.css"
+    ],
+    "static_js": [
+      "static/js/app.js",
+      "static/js/landing.js",
+      "static/js/auth.js",
+      "static/js/buzzer.js",
+      "static/js/dashboard.js",
+      "static/js/upload.js",
+      "static/js/webcam.js",
+      "static/js/videocall.js",
+      "static/js/history.js",
+      "static/js/reports.js",
+      "static/js/profile.js",
+      "static/js/upload.js.backup",
+      "static/js/upload.js.bak",
+      "static/js/upload.js.before-another-fix.bak",
+      "static/js/upload.js.emoji-backup"
+    ]
+  },
+  "classification": {
+    "category_a_required_keep": [
+      "All 13 active HTML templates",
+      "All 9 active CSS stylesheets",
+      "All 11 active JavaScript application modules"
+    ],
+    "category_b_required_for_existing_feature_keep": [
+      "Chart.js 4.4.7 CDN in dashboard.html",
+      "Socket.IO 4.8.1 CDN in videocall.html",
+      "Google Fonts in base.html",
+      "Web Audio API oscillator buzzer in buzzer.js"
+    ],
+    "category_c_historical_research_keep": [],
+    "category_d_unused_obsolete_removed": [
+      "templates/index.html.backup",
+      "templates/upload.html.bak",
+      "templates/upload.html.before-another-fix.bak",
+      "templates/upload.html.emoji-backup",
+      "static/js/upload.js.backup",
+      "static/js/upload.js.bak",
+      "static/js/upload.js.before-another-fix.bak",
+      "static/js/upload.js.emoji-backup"
+    ],
+    "category_e_uncertain_retained": []
+  },
+  "stale_references_corrected": [
+    {
+      "file": "templates/profile.html",
+      "lines": [244, 248],
+      "previous": "EfficientNetB0 (Phase 8C Generalized) / 0.034 REAL PROBABILITY",
+      "updated": "Attention-Augmented Spatial Model / 0.080 REAL PROBABILITY"
+    },
+    {
+      "file": "templates/index.html",
+      "lines": [63, 67, 148, 530],
+      "previous": "CORE: EFFICIENTNET-B0 / THRESHOLD: 0.034 REAL",
+      "updated": "CORE: ATTENTION-AUGMENTED / THRESHOLD: 0.080 REAL"
+    },
+    {
+      "file": "templates/reports.html",
+      "line": 345,
+      "previous": "EfficientNetB0 (phase8c)",
+      "updated": "Attention-Augmented Spatial Model"
+    },
+    {
+      "file": "static/js/landing.js",
+      "line": 325,
+      "previous": "// Threshold reference (0.034 REAL)",
+      "updated": "// Threshold reference (0.080 REAL)"
+    },
+    {
+      "file": "static/js/app.js",
+      "lines": [249, 259, 290],
+      "previous": "Missing DEEPFAKE case in getStatusClass / getLabel; obsolete demo mode check",
+      "updated": "Harmonized DEEPFAKE badge class & label; removed obsolete demo mode check"
+    }
+  ],
+  "verification_results": {
+    "compileall_exit_code": 0,
+    "pytest_total": 56,
+    "pytest_passed": 56,
+    "pytest_failed": 0,
+    "pytest_duration_seconds": 55.03,
+    "routes_tested": 10,
+    "routes_passed_http_200": 10,
+    "static_assets_referenced": 49,
+    "static_assets_resolved_http_200": 49,
+    "duplicate_dom_ids": 0
+  },
+  "final_status": "FINAL FRONTEND CLEANUP COMPLETE — NO UNNECESSARY FEATURES REMAIN"
+}

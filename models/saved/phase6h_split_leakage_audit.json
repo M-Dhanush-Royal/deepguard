@@ -1,0 +1,236 @@
+{
+    "phase": "6H",
+    "title": "Split Leakage and Source Independence Audit",
+    "project_root": "D:\\royal\\my projects\\realtimedeepfake",
+    "dataset": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2",
+    "class_mapping": {
+        "0": "REAL",
+        "1": "FAKE"
+    },
+    "total_images": 1924,
+    "split_summary": {
+        "train": {
+            "real_images": 531,
+            "fake_images": 537,
+            "total_images": 1068,
+            "atomic_sources": [
+                "469",
+                "481",
+                "585",
+                "599",
+                "672",
+                "720"
+            ],
+            "atomic_source_count": 6
+        },
+        "validation": {
+            "real_images": 250,
+            "fake_images": 250,
+            "total_images": 500,
+            "atomic_sources": [
+                "866",
+                "878"
+            ],
+            "atomic_source_count": 2
+        },
+        "test": {
+            "real_images": 179,
+            "fake_images": 177,
+            "total_images": 356,
+            "atomic_sources": [
+                "183",
+                "253"
+            ],
+            "atomic_source_count": 2
+        }
+    },
+    "atomic_source_overlap": {
+        "unique_sources": 10,
+        "overlap_count": 0,
+        "overlaps": {}
+    },
+    "exact_filename_overlap": {
+        "unique_filenames": 1924,
+        "overlap_count": 0,
+        "overlaps": {}
+    },
+    "normalized_filename_overlap": {
+        "unique_normalized_names": 1924,
+        "overlap_count": 0,
+        "overlaps": {}
+    },
+    "source_pairs": {
+        "groups": {
+            "469": {
+                "train": {
+                    "real": 83
+                }
+            },
+            "481": {
+                "train": {
+                    "real": 83
+                }
+            },
+            "585": {
+                "train": {
+                    "real": 72
+                }
+            },
+            "599": {
+                "train": {
+                    "real": 80
+                }
+            },
+            "672": {
+                "train": {
+                    "real": 109
+                }
+            },
+            "720": {
+                "train": {
+                    "real": 104
+                }
+            },
+            "469_481": {
+                "train": {
+                    "fake": 166
+                }
+            },
+            "585_599": {
+                "train": {
+                    "fake": 152
+                }
+            },
+            "672_720": {
+                "train": {
+                    "fake": 219
+                }
+            },
+            "866": {
+                "validation": {
+                    "real": 102
+                }
+            },
+            "878": {
+                "validation": {
+                    "real": 148
+                }
+            },
+            "866_878": {
+                "validation": {
+                    "fake": 250
+                }
+            },
+            "183": {
+                "test": {
+                    "real": 78
+                }
+            },
+            "253": {
+                "test": {
+                    "real": 101
+                }
+            },
+            "183_253": {
+                "test": {
+                    "fake": 177
+                }
+            }
+        }
+    },
+    "real_fake_source_collisions": [
+        {
+            "source": "469",
+            "split": "train",
+            "classes": [
+                "fake",
+                "real"
+            ]
+        },
+        {
+            "source": "481",
+            "split": "train",
+            "classes": [
+                "fake",
+                "real"
+            ]
+        },
+        {
+            "source": "585",
+            "split": "train",
+            "classes": [
+                "fake",
+                "real"
+            ]
+        },
+        {
+            "source": "599",
+            "split": "train",
+            "classes": [
+                "fake",
+                "real"
+            ]
+        },
+        {
+            "source": "672",
+            "split": "train",
+            "classes": [
+                "fake",
+                "real"
+            ]
+        },
+        {
+            "source": "720",
+            "split": "train",
+            "classes": [
+                "fake",
+                "real"
+            ]
+        },
+        {
+            "source": "866",
+            "split": "validation",
+            "classes": [
+                "fake",
+                "real"
+            ]
+        },
+        {
+            "source": "878",
+            "split": "validation",
+            "classes": [
+                "fake",
+                "real"
+            ]
+        },
+        {
+            "source": "183",
+            "split": "test",
+            "classes": [
+                "fake",
+                "real"
+            ]
+        },
+        {
+            "source": "253",
+            "split": "test",
+            "classes": [
+                "fake",
+                "real"
+            ]
+        }
+    ],
+    "frame_overlap": [],
+    "exact_content_duplicates": {
+        "unique_hashes": 1924,
+        "cross_split_duplicate_count": 0,
+        "duplicates": {}
+    },
+    "final_verdict": {
+        "verdict": "WARNING",
+        "critical_reasons": [],
+        "warnings": [
+            "Some atomic sources contain both REAL and FAKE images."
+        ]
+    }
+}

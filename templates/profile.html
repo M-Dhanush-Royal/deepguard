@@ -1,0 +1,354 @@
+{% extends "base.html" %}
+
+{% block title %}Profile &amp; Security{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="profile-root">
+    <div class="profile-container">
+
+        <!-- =========================================================
+             PAGE HEADER
+        ========================================================== -->
+        <header class="profile-header">
+            <div class="profile-header-text">
+                <div class="profile-badge-row">
+                    <div class="profile-protocol-badge">
+                        <span class="protocol-dot"></span>
+                        <span>SECURITY CONSOLE // CONTROL PANEL</span>
+                    </div>
+                    <div class="profile-session-pill">
+                        ● <span>AUTHENTICATED SESSION</span>
+                    </div>
+                </div>
+                <h1 class="profile-title">PROFILE &amp; SECURITY</h1>
+                <p class="profile-subtitle">
+                    Authenticated identity, account protection, and security preferences.
+                </p>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="profile-header-actions">
+                <button type="button" class="profile-btn" id="profileRefreshBtn" onclick="loadUserProfile()" title="Refresh profile telemetry">
+                    <span class="btn-icon">🔄</span> Refresh State
+                </button>
+                <button type="button" class="profile-btn profile-btn-danger" id="profileSignOutBtn" onclick="executeSignOut()" title="Terminate current authenticated session">
+                    <span class="btn-icon">🚪</span> Sign Out
+                </button>
+            </div>
+        </header>
+
+        <!-- =========================================================
+             MAIN CONSOLE WORKSPACE (DUAL-COLUMN CONSOLE)
+        ========================================================== -->
+        <main class="profile-grid">
+
+            <!-- LEFT COLUMN: Identity, Protection Status, Session -->
+            <section class="profile-column-left" aria-label="Identity & Protection Status">
+
+                <!-- 1. AUTHENTICATED IDENTITY -->
+                <div class="console-card" id="cardIdentity">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="card-icon">👤</span>
+                            <h2 class="card-title">AUTHENTICATED IDENTITY</h2>
+                        </div>
+                        <span class="card-badge" id="profileAccountBadge">ACTIVE</span>
+                    </div>
+
+                    <div class="identity-hero">
+                        <div class="identity-avatar" id="profileAvatar">
+                            {{ (current_user.username[0] if current_user.is_authenticated and current_user.username else 'U') | upper }}
+                        </div>
+                        <div class="identity-hero-info">
+                            <h3 class="identity-username" id="profileUsername">
+                                {{ current_user.username if current_user.is_authenticated else '—' }}
+                            </h3>
+                            <p class="identity-email" id="profileEmail">
+                                {{ current_user.email if current_user.is_authenticated else '—' }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="identity-meta-grid">
+                        <div class="meta-field">
+                            <span class="meta-label">ACCOUNT STATUS</span>
+                            <span class="meta-val text-real" id="profileAccountStatus">AUTHENTICATED / ACTIVE</span>
+                        </div>
+
+                        <div class="meta-field">
+                            <span class="meta-label">ACCESS LEVEL</span>
+                            <span class="meta-val mono" id="profileAccessLevel">OPERATOR (PRO 2.0)</span>
+                        </div>
+
+                        <div class="meta-field">
+                            <span class="meta-label">MEMBER SINCE</span>
+                            <span class="meta-val mono" id="profileJoined">
+                                {{ current_user.created_at.strftime('%Y-%m-%d') if current_user.is_authenticated and current_user.created_at else 'System Record' }}
+                            </span>
+                        </div>
+
+                        <div class="meta-field">
+                            <span class="meta-label">LAST LOGIN</span>
+                            <span class="meta-val mono" id="profileLastLogin">
+                                {{ current_user.last_login.strftime('%Y-%m-%d %H:%M') if current_user.is_authenticated and current_user.last_login else 'Current Active Session' }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. PROTECTION STATUS (REAL APPLICATION STATE) -->
+                <div class="console-card" id="cardProtectionStatus">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="card-icon">🛡️</span>
+                            <h2 class="card-title">PROTECTION STATUS</h2>
+                        </div>
+                        <span class="card-badge">LIVE SURVEILLANCE</span>
+                    </div>
+
+                    <div class="status-telemetry-list">
+                        <div class="status-telemetry-row">
+                            <span class="status-row-label">AI SURVEILLANCE ENGINE</span>
+                            <span class="status-indicator-badge active">
+                                <span class="status-dot"></span>
+                                <span>ACTIVE</span>
+                            </span>
+                        </div>
+
+                        <div class="status-telemetry-row">
+                            <span class="status-row-label">REAL-TIME VIDEO PIPELINE</span>
+                            <span class="status-indicator-badge active">
+                                <span class="status-dot"></span>
+                                <span>AVAILABLE</span>
+                            </span>
+                        </div>
+
+                        <div class="status-telemetry-row">
+                            <span class="status-row-label">SECURITY THREAT ALERTS</span>
+                            <span class="status-indicator-badge active">
+                                <span class="status-dot"></span>
+                                <span>ARMED</span>
+                            </span>
+                        </div>
+
+                        <div class="status-telemetry-row">
+                            <span class="status-row-label">AUDIBLE RESPONSE SYSTEM</span>
+                            <span class="status-indicator-badge active" id="statusAudibleBadge">
+                                <span class="status-dot"></span>
+                                <span>ALARM ON</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Critical distinction disclosure -->
+                    <div class="security-distinction-note">
+                        <strong>SURVEILLANCE ASSURANCE:</strong> Muting the audible buzzer only suppresses loudspeaker chime tones. AI facial analysis, temporal consistency monitoring, and visual threat alerts remain <strong>100% active</strong>.
+                    </div>
+                </div>
+
+                <!-- 3. SESSION / ACCESS STATUS -->
+                <div class="console-card" id="cardSessionStatus">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="card-icon">🔐</span>
+                            <h2 class="card-title">CURRENT SESSION</h2>
+                        </div>
+                        <span class="card-badge">ACCESS CONTROL</span>
+                    </div>
+
+                    <div class="session-info-box">
+                        <div class="session-info-row">
+                            <span class="session-label">SESSION STATUS</span>
+                            <span class="session-val text-real">● AUTHENTICATED</span>
+                        </div>
+                        <div class="session-info-row">
+                            <span class="session-label">ACCESS TYPE</span>
+                            <span class="session-val">SECURE HTTP-ONLY SESSION</span>
+                        </div>
+                        <div class="session-info-row">
+                            <span class="session-label">AUTHENTICATION ENGINE</span>
+                            <span class="session-val">FLASK-LOGIN COOKIE VAULT</span>
+                        </div>
+                        <div class="session-info-row">
+                            <span class="session-label">RATE LIMITING</span>
+                            <span class="session-val">BRUTE-FORCE DEFENSE ARMED</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="profile-btn profile-btn-danger" onclick="executeSignOut()" style="width: 100%;">
+                        <span>🚪</span> Terminate Current Session
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- RIGHT COLUMN: Security Preferences & Account Security -->
+            <section class="profile-column-right" aria-label="Security Preferences & Account Security">
+
+                <!-- 4. SECURITY PREFERENCES (AUDIBLE ALARM & BUZZER) -->
+                <div class="console-card" id="cardPreferences">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="card-icon">🔔</span>
+                            <h2 class="card-title">SECURITY PREFERENCES</h2>
+                        </div>
+                        <span class="card-badge">WEB AUDIO API</span>
+                    </div>
+
+                    <!-- Alarm Hero Banner with Shared State -->
+                    <div class="alarm-hero-banner alarm-on" id="alarmHeroBanner">
+                        <div class="alarm-banner-left">
+                            <div class="alarm-state-title" id="alarmStateTitle">
+                                <span class="alarm-state-dot"></span>
+                                <span>ALARM ON</span>
+                            </div>
+                            <p class="alarm-state-subtext" id="alarmStateSubtext">
+                                Audible alarms enabled. Real-time synthesized threat response armed for high-risk detections.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            class="alarm-toggle-control-btn btn-mute"
+                            id="profileAlarmToggleBtn"
+                            onclick="toggleProfileAlarm()"
+                            title="Toggle audible alarm response"
+                        >
+                            <span>🔕</span> MUTE ALARM
+                        </button>
+                    </div>
+
+                    <!-- Audio Synthesizer Verification -->
+                    <div class="audio-test-section">
+                        <div class="audio-test-info">
+                            <span class="audio-test-title">Synthesizer Verification Tones</span>
+                            <span class="audio-test-sub">Test real-time browser Web Audio oscillators independently</span>
+                        </div>
+                        <div class="audio-test-buttons">
+                            <button type="button" class="btn-tone-test" onclick="testWarningTone()" title="Synthesize test warning tone">
+                                <span>⚡</span> Test Warning
+                            </button>
+                            <button type="button" class="btn-tone-test" onclick="testAlarmTone()" title="Synthesize test alarm tone">
+                                <span>🚨</span> Test Buzzer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Technical Detection Parameters -->
+                    <div class="parameter-spec-box">
+                        <div class="spec-line">
+                            <span class="spec-bullet">•</span>
+                            <span>INFERENCE MODEL: Attention-Augmented Spatial Model</span>
+                        </div>
+                        <div class="spec-line">
+                            <span class="spec-bullet">•</span>
+                            <span>DECISION THRESHOLD: 0.080 REAL PROBABILITY</span>
+                        </div>
+                        <div class="spec-line">
+                            <span class="spec-bullet">•</span>
+                            <span>THREE-TIER VERDICTS: REAL / SUSPICIOUS / DEEPFAKE</span>
+                        </div>
+                        <div class="spec-line">
+                            <span class="spec-bullet">•</span>
+                            <span>BUZZER LOGIC: Urgent alarm triggers on DEEPFAKE or HIGH/CRITICAL risk</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. ACCOUNT SECURITY (CHANGE PASSWORD) -->
+                <div class="console-card" id="cardAccountSecurity">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="card-icon">🔒</span>
+                            <h2 class="card-title">ACCOUNT SECURITY</h2>
+                        </div>
+                        <span class="card-badge">PBKDF2-SHA256</span>
+                    </div>
+
+                    <!-- Notification alert -->
+                    <div class="form-alert" id="passwordAlert" role="alert"></div>
+
+                    <form class="password-form" id="changePasswordForm" autocomplete="off">
+                        <div class="form-group">
+                            <label class="form-label" for="currentPassword">Current Password</label>
+                            <input
+                                class="form-input"
+                                type="password"
+                                id="currentPassword"
+                                name="current_password"
+                                required
+                                placeholder="Enter current account password"
+                                autocomplete="current-password"
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="newPassword">New Password</label>
+                            <input
+                                class="form-input"
+                                type="password"
+                                id="newPassword"
+                                name="new_password"
+                                required
+                                minlength="6"
+                                placeholder="Enter new strong password (min 6 chars)"
+                                autocomplete="new-password"
+                            />
+                            <span class="form-hint">Must contain at least 6 characters. Passwords are never stored in plaintext.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="confirmNewPassword">Confirm New Password</label>
+                            <input
+                                class="form-input"
+                                type="password"
+                                id="confirmNewPassword"
+                                name="confirm_new_password"
+                                required
+                                minlength="6"
+                                placeholder="Re-enter new password to confirm"
+                                autocomplete="new-password"
+                            />
+                        </div>
+
+                        <button type="submit" class="profile-btn profile-btn-primary" id="passwordSubmitBtn" style="width: 100%;">
+                            <span>🔐</span> Update Password
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 6. CONTINUOUS SURVEILLANCE & SECURITY DISCLOSURE -->
+                <div class="console-card" id="cardDisclosure">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="card-icon">ℹ️</span>
+                            <h2 class="card-title">SECURITY INFORMATION</h2>
+                        </div>
+                        <span class="card-badge">DEEPGUARD PRO</span>
+                    </div>
+
+                    <div class="disclosure-box">
+                        <span class="disclosure-title">Continuous Biometric Analysis Architecture</span>
+                        <p style="margin: 0;">
+                            DeepGuard continuously inspects connected video input feeds—including local live webcams, uploaded video recordings, and encrypted multi-party video calls. When synthetic media artifacts or temporal inconsistencies are detected, the platform logs cryptographic forensic detection records and generates formal incident reports.
+                        </p>
+                        <p style="margin: 0; color: var(--text-muted); font-size: 11px;">
+                            The audible alarm buzzer can be muted at any time to accommodate noise-sensitive physical environments without degrading or interrupting AI deepfake surveillance.
+                        </p>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,279 @@
+{
+  "phase": "8D",
+  "purpose": "final_validation_operating_point_decision",
+  "model": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase8c_source_generalized_fixed_best.keras",
+  "validation_count": 500,
+  "validation_real": 250,
+  "validation_fake": 250,
+  "test_safety": {
+    "test_images_discovered": 356,
+    "test_data_loaded": false,
+    "test_predictions": false,
+    "test_labels_used": false,
+    "test_threshold_optimized": false
+  },
+  "global_metrics": {
+    "roc_auc": 0.731824,
+    "pr_auc": 0.7757603295372099
+  },
+  "operating_points": {
+    "best_balanced_accuracy": {
+      "threshold": 0.034,
+      "accuracy": 0.712,
+      "precision": 0.8011363636363636,
+      "recall": 0.564,
+      "specificity": 0.86,
+      "f1": 0.6619718309859155,
+      "balanced_accuracy": 0.712,
+      "fpr": 0.14,
+      "fnr": 0.436,
+      "tn": 215,
+      "fp": 35,
+      "fn": 109,
+      "tp": 141
+    },
+    "best_f1": {
+      "threshold": 0.005,
+      "accuracy": 0.594,
+      "precision": 0.5583126550868487,
+      "recall": 0.9,
+      "specificity": 0.288,
+      "f1": 0.6891271056661562,
+      "balanced_accuracy": 0.594,
+      "fpr": 0.712,
+      "fnr": 0.1,
+      "tn": 72,
+      "fp": 178,
+      "fn": 25,
+      "tp": 225
+    },
+    "best_accuracy": {
+      "threshold": 0.034,
+      "accuracy": 0.712,
+      "precision": 0.8011363636363636,
+      "recall": 0.564,
+      "specificity": 0.86,
+      "f1": 0.6619718309859155,
+      "balanced_accuracy": 0.712,
+      "fpr": 0.14,
+      "fnr": 0.436,
+      "tn": 215,
+      "fp": 35,
+      "fn": 109,
+      "tp": 141
+    },
+    "best_precision": {
+      "threshold": 0.165,
+      "accuracy": 0.532,
+      "precision": 1.0,
+      "recall": 0.064,
+      "specificity": 1.0,
+      "f1": 0.12030075187969924,
+      "balanced_accuracy": 0.532,
+      "fpr": 0.0,
+      "fnr": 0.936,
+      "tn": 250,
+      "fp": 0,
+      "fn": 234,
+      "tp": 16
+    },
+    "best_recall": {
+      "threshold": 0.001,
+      "accuracy": 0.498,
+      "precision": 0.49899799599198397,
+      "recall": 0.996,
+      "specificity": 0.0,
+      "f1": 0.664886515353805,
+      "balanced_accuracy": 0.498,
+      "fpr": 1.0,
+      "fnr": 0.004,
+      "tn": 0,
+      "fp": 250,
+      "fn": 1,
+      "tp": 249
+    },
+    "best_specificity": {
+      "threshold": 0.165,
+      "accuracy": 0.532,
+      "precision": 1.0,
+      "recall": 0.064,
+      "specificity": 1.0,
+      "f1": 0.12030075187969924,
+      "balanced_accuracy": 0.532,
+      "fpr": 0.0,
+      "fnr": 0.936,
+      "tn": 250,
+      "fp": 0,
+      "fn": 234,
+      "tp": 16
+    }
+  },
+  "requirements": {
+    "HIGH_RECALL": {
+      "candidate_count": 0,
+      "best_candidate": null
+    },
+    "HIGH_SPECIFICITY": {
+      "candidate_count": 20,
+      "best_candidate": {
+        "threshold": 0.034,
+        "accuracy": 0.712,
+        "precision": 0.8011363636363636,
+        "recall": 0.564,
+        "specificity": 0.86,
+        "f1": 0.6619718309859155,
+        "balanced_accuracy": 0.712,
+        "fpr": 0.14,
+        "fnr": 0.436,
+        "tn": 215,
+        "fp": 35,
+        "fn": 109,
+        "tp": 141
+      }
+    },
+    "BALANCED_TARGET": {
+      "candidate_count": 0,
+      "best_candidate": null
+    }
+  },
+  "source_results": {
+    "866": {
+      "n": 102,
+      "real": 102,
+      "fake": 0,
+      "mean_probability": 0.010128715075552464,
+      "median_probability": 0.008289134129881859,
+      "min_probability": 0.0009125511278398335,
+      "max_probability": 0.037974171340465546,
+      "accuracy": 0.00980392156862745,
+      "roc_auc": null,
+      "real_recall": 0.00980392156862745,
+      "fake_recall": null
+    },
+    "866_878": {
+      "n": 102,
+      "real": 0,
+      "fake": 102,
+      "mean_probability": 0.004351416137069464,
+      "median_probability": 0.0038799820467829704,
+      "min_probability": 0.001716956845484674,
+      "max_probability": 0.010074877180159092,
+      "accuracy": 1.0,
+      "roc_auc": null,
+      "real_recall": null,
+      "fake_recall": 1.0
+    },
+    "878": {
+      "n": 148,
+      "real": 148,
+      "fake": 0,
+      "mean_probability": 0.09331357479095459,
+      "median_probability": 0.0811585783958435,
+      "min_probability": 0.011218498460948467,
+      "max_probability": 0.4521085321903229,
+      "accuracy": 0.9459459459459459,
+      "roc_auc": null,
+      "real_recall": 0.9459459459459459,
+      "fake_recall": null
+    },
+    "878_866": {
+      "n": 148,
+      "real": 0,
+      "fake": 148,
+      "mean_probability": 0.027856823056936264,
+      "median_probability": 0.02053600363433361,
+      "min_probability": 0.004309630952775478,
+      "max_probability": 0.1644747406244278,
+      "accuracy": 0.7635135135135135,
+      "roc_auc": null,
+      "real_recall": null,
+      "fake_recall": 0.7635135135135135
+    }
+  },
+  "source_generalization": {
+    "mean_source_accuracy": 0.6798158452570218,
+    "source_accuracy_std": 0.3966309370804832,
+    "minimum_source_accuracy": 0.00980392156862745,
+    "maximum_source_accuracy": 1.0,
+    "source_probability_std": 0.03537189920676068
+  },
+  "threshold_stability": {
+    "stable_min": 0.026,
+    "stable_max": 0.05
+  },
+  "bootstrap": {
+    "iterations": 1000,
+    "results": {
+      "roc_auc": {
+        "mean": 0.7319638478801185,
+        "ci_low": 0.6850410698024819,
+        "ci_high": 0.7771209317363693
+      },
+      "pr_auc": {
+        "mean": 0.7767022252397129,
+        "ci_low": 0.7231676094638122,
+        "ci_high": 0.8224983126815347
+      },
+      "accuracy": {
+        "mean": 0.711868,
+        "ci_low": 0.67,
+        "ci_high": 0.752
+      },
+      "precision": {
+        "mean": 0.8014219735759854,
+        "ci_low": 0.743431984199141,
+        "ci_high": 0.8599183493698332
+      },
+      "recall": {
+        "mean": 0.5640171443495263,
+        "ci_low": 0.5017988929889299,
+        "ci_high": 0.6274623803009576
+      },
+      "specificity": {
+        "mean": 0.859984372531017,
+        "ci_low": 0.8178137651821862,
+        "ci_high": 0.9029572662152879
+      },
+      "f1": {
+        "mean": 0.6615359397770821,
+        "ci_low": 0.6093316204991333,
+        "ci_high": 0.7125904387473722
+      },
+      "balanced_accuracy": {
+        "mean": 0.7120007584402717,
+        "ci_low": 0.6731111206262309,
+        "ci_high": 0.7489962934787027
+      }
+    }
+  },
+  "decision": {
+    "ranking_verdict": "MODERATE_VALIDATION_DISCRIMINATION",
+    "operating_verdict": "USEFUL_OPERATING_POINT",
+    "stability_verdict": "STABLE_REGION_PRESENT",
+    "recommended_threshold": 0.034,
+    "recommended_metrics": {
+      "threshold": 0.034,
+      "accuracy": 0.712,
+      "precision": 0.8011363636363636,
+      "recall": 0.564,
+      "specificity": 0.86,
+      "f1": 0.6619718309859155,
+      "balanced_accuracy": 0.712,
+      "fpr": 0.14,
+      "fnr": 0.436,
+      "tn": 215,
+      "fp": 35,
+      "fn": 109,
+      "tp": 141
+    },
+    "final_decision": "READY_FOR_FROZEN_TEST_EVALUATION"
+  },
+  "safety": {
+    "training_performed": false,
+    "model_weights_modified": false,
+    "dataset_modified": false,
+    "test_data_loaded": false,
+    "test_predictions": false,
+    "test_threshold_optimized": false
+  }
+}

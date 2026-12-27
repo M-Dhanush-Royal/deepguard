@@ -1,0 +1,87 @@
+{
+    "phase": "8B",
+    "description": "Source-generalized EfficientNetB0 training",
+    "seed": 42,
+    "image_size": [
+        224,
+        224
+    ],
+    "batch_size": 32,
+    "head_epochs": 15,
+    "fine_tune_epochs": 25,
+    "head_learning_rate": 0.001,
+    "fine_tune_learning_rate": 1e-05,
+    "label_convention": {
+        "fake": 0,
+        "real": 1
+    },
+    "model_output_convention": "REAL probability",
+    "train_count": 1068,
+    "validation_count": 500,
+    "test_count_discovered": 356,
+    "test_used": false,
+    "test_predictions": false,
+    "test_threshold_selected": false,
+    "dataset_modified": false,
+    "existing_models_modified": false,
+    "train_sources": [
+        "469",
+        "469_481",
+        "481",
+        "481_469",
+        "585",
+        "585_599",
+        "599",
+        "599_585",
+        "672",
+        "672_720",
+        "720",
+        "720_672"
+    ],
+    "validation_sources": [
+        "866",
+        "866_878",
+        "878",
+        "878_866"
+    ],
+    "test_sources": [
+        "183",
+        "183_253",
+        "253",
+        "253_183"
+    ],
+    "source_overlap": {
+        "train_validation": [],
+        "train_test": [],
+        "validation_test": []
+    },
+    "source_weights": {
+        "469_481": 1.072289156626506,
+        "481_469": 1.072289156626506,
+        "585_599": 1.2361111111111112,
+        "599_585": 1.1125,
+        "672_720": 0.81651376146789,
+        "720_672": 0.8090909090909091,
+        "469": 1.072289156626506,
+        "481": 1.072289156626506,
+        "585": 1.2361111111111112,
+        "599": 1.1125,
+        "672": 0.81651376146789,
+        "720": 0.8557692307692308
+    },
+    "validation_metrics": {
+        "accuracy": 0.5920000076293945,
+        "auc": 0.7006640434265137,
+        "loss": 0.6811376810073853,
+        "pr_auc": 0.741091787815094
+    },
+    "validation_probability": {
+        "real_min": 0.14904268085956573,
+        "real_max": 0.6587947607040405,
+        "real_mean": 0.36085376143455505,
+        "fake_mean": 0.6391462683677673
+    },
+    "best_model": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase8b_source_generalized_best.keras",
+    "final_model": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase8b_source_generalized_final.keras",
+    "csv_log": "D:\\royal\\my projects\\realtimedeepfake\\models\\diagnostics\\phase8b_source_generalized_training.csv"
+}

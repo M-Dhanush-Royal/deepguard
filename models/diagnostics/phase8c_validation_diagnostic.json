@@ -1,0 +1,295 @@
+{
+  "phase": "8C",
+  "purpose": "validation_only_diagnostic",
+  "model": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase8c_source_generalized_fixed_best.keras",
+  "model_convention": {
+    "raw_output": "REAL probability",
+    "fake_probability": "1 - raw_output",
+    "label_convention": {
+      "0": "FAKE",
+      "1": "REAL"
+    }
+  },
+  "validation_count": 500,
+  "validation_real": 250,
+  "validation_fake": 250,
+  "test_safety": {
+    "test_images_discovered": 356,
+    "test_data_loaded": false,
+    "test_predictions": false,
+    "test_labels_used": false,
+    "test_threshold_selected": false
+  },
+  "global_metrics": {
+    "roc_auc": 0.731824,
+    "pr_auc": 0.7757603295372099,
+    "brier_score": 0.4447345935727958,
+    "log_loss": 1.7535324187154924
+  },
+  "probability_audit": {
+    "real_probability_min": 0.0009125511278398335,
+    "real_probability_max": 0.4521085321903229,
+    "real_probability_mean": 0.03882038593292236,
+    "real_probability_median": 0.017010610550642014,
+    "real_class_mean": 0.05937415733933449,
+    "fake_class_mean": 0.018266616389155388,
+    "mean_class_gap": 0.04110754281282425
+  },
+  "best_operating_points": {
+    "balanced_accuracy": {
+      "threshold": 0.034,
+      "accuracy": 0.712,
+      "precision": 0.8011363636363636,
+      "recall": 0.564,
+      "specificity": 0.86,
+      "f1": 0.6619718309859155,
+      "balanced_accuracy": 0.712,
+      "fpr": 0.14,
+      "fnr": 0.436,
+      "tn": 215,
+      "fp": 35,
+      "fn": 109,
+      "tp": 141
+    },
+    "f1": {
+      "threshold": 0.005,
+      "accuracy": 0.594,
+      "precision": 0.5583126550868487,
+      "recall": 0.9,
+      "specificity": 0.288,
+      "f1": 0.6891271056661562,
+      "balanced_accuracy": 0.594,
+      "fpr": 0.712,
+      "fnr": 0.1,
+      "tn": 72,
+      "fp": 178,
+      "fn": 25,
+      "tp": 225
+    },
+    "accuracy": {
+      "threshold": 0.034,
+      "accuracy": 0.712,
+      "precision": 0.8011363636363636,
+      "recall": 0.564,
+      "specificity": 0.86,
+      "f1": 0.6619718309859155,
+      "balanced_accuracy": 0.712,
+      "fpr": 0.14,
+      "fnr": 0.436,
+      "tn": 215,
+      "fp": 35,
+      "fn": 109,
+      "tp": 141
+    },
+    "precision": {
+      "threshold": 0.165,
+      "accuracy": 0.532,
+      "precision": 1.0,
+      "recall": 0.064,
+      "specificity": 1.0,
+      "f1": 0.12030075187969924,
+      "balanced_accuracy": 0.532,
+      "fpr": 0.0,
+      "fnr": 0.936,
+      "tn": 250,
+      "fp": 0,
+      "fn": 234,
+      "tp": 16
+    },
+    "recall": {
+      "threshold": 0.001,
+      "accuracy": 0.498,
+      "precision": 0.49899799599198397,
+      "recall": 0.996,
+      "specificity": 0.0,
+      "f1": 0.664886515353805,
+      "balanced_accuracy": 0.498,
+      "fpr": 1.0,
+      "fnr": 0.004,
+      "tn": 0,
+      "fp": 250,
+      "fn": 1,
+      "tp": 249
+    },
+    "specificity": {
+      "threshold": 0.165,
+      "accuracy": 0.532,
+      "precision": 1.0,
+      "recall": 0.064,
+      "specificity": 1.0,
+      "f1": 0.12030075187969924,
+      "balanced_accuracy": 0.532,
+      "fpr": 0.0,
+      "fnr": 0.936,
+      "tn": 250,
+      "fp": 0,
+      "fn": 234,
+      "tp": 16
+    }
+  },
+  "high_confidence_candidates": [],
+  "local_robustness": {
+    "base_threshold": 0.034,
+    "robust_candidates": []
+  },
+  "source_results": {
+    "866": {
+      "n": 102,
+      "real": 102,
+      "fake": 0,
+      "mean_probability": 0.010128714144229889,
+      "median_probability": 0.008289134129881859,
+      "min_probability": 0.0009125511278398335,
+      "max_probability": 0.037974171340465546,
+      "operating_point": {
+        "threshold": 0.034,
+        "accuracy": 0.00980392156862745,
+        "precision": 1.0,
+        "recall": 0.00980392156862745,
+        "specificity": 0.0,
+        "f1": 0.019417475728155338,
+        "balanced_accuracy": 0.00980392156862745,
+        "fpr": 0.0,
+        "fnr": 0.9901960784313726,
+        "tn": 0,
+        "fp": 0,
+        "fn": 101,
+        "tp": 1
+      },
+      "roc_auc": null
+    },
+    "866_878": {
+      "n": 102,
+      "real": 0,
+      "fake": 102,
+      "mean_probability": 0.004351416137069464,
+      "median_probability": 0.0038799820467829704,
+      "min_probability": 0.001716956845484674,
+      "max_probability": 0.010074877180159092,
+      "operating_point": {
+        "threshold": 0.034,
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "balanced_accuracy": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "tn": 102,
+        "fp": 0,
+        "fn": 0,
+        "tp": 0
+      },
+      "roc_auc": null
+    },
+    "878": {
+      "n": 148,
+      "real": 148,
+      "fake": 0,
+      "mean_probability": 0.09331357479095459,
+      "median_probability": 0.0811585783958435,
+      "min_probability": 0.011218498460948467,
+      "max_probability": 0.4521085321903229,
+      "operating_point": {
+        "threshold": 0.034,
+        "accuracy": 0.9459459459459459,
+        "precision": 1.0,
+        "recall": 0.9459459459459459,
+        "specificity": 0.0,
+        "f1": 0.9722222222222222,
+        "balanced_accuracy": 0.9459459459459459,
+        "fpr": 0.0,
+        "fnr": 0.05405405405405406,
+        "tn": 0,
+        "fp": 0,
+        "fn": 8,
+        "tp": 140
+      },
+      "roc_auc": null
+    },
+    "878_866": {
+      "n": 148,
+      "real": 0,
+      "fake": 148,
+      "mean_probability": 0.027856823056936264,
+      "median_probability": 0.02053600363433361,
+      "min_probability": 0.004309630952775478,
+      "max_probability": 0.1644747406244278,
+      "operating_point": {
+        "threshold": 0.034,
+        "accuracy": 0.7635135135135135,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 0.7635135135135135,
+        "f1": 0.0,
+        "balanced_accuracy": 0.7635135135135135,
+        "fpr": 0.23648648648648649,
+        "fnr": 0.0,
+        "tn": 113,
+        "fp": 35,
+        "fn": 0,
+        "tp": 0
+      },
+      "roc_auc": null
+    }
+  },
+  "bootstrap": {
+    "iterations": 1000,
+    "summary": {
+      "roc_auc": {
+        "mean": 0.7329405878324938,
+        "ci_low": 0.6882267180910825,
+        "ci_high": 0.7761760225139087
+      },
+      "pr_auc": {
+        "mean": 0.7769890773951337,
+        "ci_low": 0.7270317867727176,
+        "ci_high": 0.8229869315782915
+      },
+      "accuracy": {
+        "mean": 0.7129200000000001,
+        "ci_low": 0.672,
+        "ci_high": 0.75
+      },
+      "precision": {
+        "mean": 0.8017109646365821,
+        "ci_low": 0.7443148784355179,
+        "ci_high": 0.8579553859601936
+      },
+      "recall": {
+        "mean": 0.5650443642714572,
+        "ci_low": 0.5020399967215802,
+        "ci_high": 0.6230262502490536
+      },
+      "specificity": {
+        "mean": 0.8605065601891062,
+        "ci_low": 0.8185470022568934,
+        "ci_high": 0.9008343022342331
+      },
+      "f1": {
+        "mean": 0.6623968620651014,
+        "ci_low": 0.608905510116229,
+        "ci_high": 0.7115801713586292
+      },
+      "balanced_accuracy": {
+        "mean": 0.7127754622302817,
+        "ci_low": 0.6763198981059205,
+        "ci_high": 0.7487048824876537
+      }
+    }
+  },
+  "verdict": {
+    "ranking": "MODERATE_VALIDATION_DISCRIMINATION",
+    "operating_point": "USEFUL_VALIDATION_OPERATING_POINT",
+    "threshold_robustness": "NO_STRONG_LOCAL_THRESHOLD_REGION"
+  },
+  "safety": {
+    "training_performed": false,
+    "model_weights_modified": false,
+    "dataset_modified": false,
+    "test_data_loaded": false,
+    "test_predictions": false,
+    "test_threshold_selected": false
+  }
+}

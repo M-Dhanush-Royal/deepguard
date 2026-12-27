@@ -1,0 +1,5 @@
+Source,Class,Count,Baseline_Acc,Advanced_Acc,Baseline_FP,Advanced_FP,Baseline_FN,Advanced_FN,Baseline_Mean_P,Advanced_Mean_P
+183,REAL,78,100.00%,100.00%,0,0,0,0,0.6378,0.6146
+183_253,FAKE,76,0.00%,32.89%,76,51,0,0,0.6571,0.1364
+253,REAL,101,100.00%,100.00%,0,0,0,0,0.9494,0.5478
+253_183,FAKE,101,83.17%,100.00%,17,0,0,0,0.0153,0.0036

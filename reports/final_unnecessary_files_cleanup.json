@@ -1,0 +1,67 @@
+{
+  "timestamp": "2026-09-05T23:25:00Z",
+  "summary": {
+    "CLEANUP": "PASS",
+    "UNNECESSARY_FILES_REMOVED": "YES",
+    "PRODUCTION_FILES_INTACT": "YES",
+    "RESEARCH_FILES_INTACT": "YES",
+    "SUPABASE_INTACT": "YES",
+    "MYSQL_ROLLBACK_INTACT": "YES",
+    "COMPILEALL": "0 ERRORS",
+    "PYTEST": "56 PASSED",
+    "PROJECT_READY_FOR_FINAL_USE": "YES"
+  },
+  "files_removed": [
+    {
+      "path": "deepguard.db",
+      "type": "SQLite database artifact",
+      "size_bytes": 86016,
+      "reason": "Obsolete early prototype SQLite database; confirmed 0 references in active production, test, or research code."
+    },
+    {
+      "path": "scratch/inspect_sqlite.py",
+      "type": "Python debug script",
+      "size_bytes": 575,
+      "reason": "Temporary inspection script created solely to audit deepguard.db schema."
+    },
+    {
+      "path": "scratch/inventory_audit.py",
+      "type": "Python debug script",
+      "size_bytes": 2145,
+      "reason": "Temporary diagnostic script created solely to audit workspace file counts."
+    },
+    {
+      "path": "scratch/mysql_audit_out.json",
+      "type": "JSON dump artifact",
+      "size_bytes": 22250,
+      "reason": "Temporary output dump generated during local MySQL database table column inspection."
+    },
+    {
+      "path": "scratch/cleanup_test_records.py",
+      "type": "Python utility script",
+      "size_bytes": 1975,
+      "reason": "Temporary script with hardcoded test record IDs used during pre-cutover testing."
+    },
+    {
+      "path": "__pycache__ & *.pyc bytecode",
+      "type": "Python bytecode cache",
+      "count": "9 directories, 152 .pyc files",
+      "reason": "Python interpreter cache files; safely removed and re-validated via python -m compileall."
+    }
+  ],
+  "verification": {
+    "compileall": "0 errors",
+    "pytest": "56 passed",
+    "production_database": "Supabase PostgreSQL (aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres via NullPool)",
+    "supabase_status": "PASS (Active & Connected)",
+    "mysql_rollback": "PASS (localhost:3306/deepguard intact via USE_MYSQL=1)",
+    "production_model": "models/saved/advanced/advanced_attention_best.keras",
+    "production_model_sha256": "686ACD661ADE5CD6C80B9DDBE1D1B2D275090BAF5B8C3CA7922E365E51E05B79",
+    "production_model_verified": true,
+    "baseline_model": "models/saved/deepfake_efficientnetb0_phase8c_source_generalized_fixed_best.keras",
+    "baseline_model_sha256": "B790CB138B9217B0BDC2FAFD613D86333DA0F0A2F7CE59F985E4A34DEFCE7BF6",
+    "baseline_model_verified": true,
+    "operating_threshold": 0.08,
+    "threshold_verified": true
+  }
+}

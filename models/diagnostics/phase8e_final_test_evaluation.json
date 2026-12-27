@@ -1,0 +1,88 @@
+{
+  "phase": "8E",
+  "model": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase8c_source_generalized_fixed_best.keras",
+  "frozen_threshold": 0.034,
+  "threshold_source": "Phase 8D validation",
+  "test_count": 356,
+  "test_real": 179,
+  "test_fake": 177,
+  "global_metrics": {
+    "roc_auc": 0.8974213300508158,
+    "pr_auc": 0.9072785080004342,
+    "accuracy": 0.7471910112359551,
+    "precision": 0.6654275092936803,
+    "recall": 1.0,
+    "specificity": 0.4915254237288136,
+    "f1": 0.7991071428571429,
+    "balanced_accuracy": 0.7457627118644068,
+    "fpr": 0.5084745762711864,
+    "fnr": 0.0
+  },
+  "confusion_matrix": {
+    "tn": 87,
+    "fp": 90,
+    "fn": 0,
+    "tp": 179
+  },
+  "probability_analysis": {
+    "real_mean": 0.826876699924469,
+    "fake_mean": 0.2968021333217621,
+    "real_median": 0.9201003313064575,
+    "fake_median": 0.0361279658973217,
+    "gap": 0.5300745666027069
+  },
+  "source_results": {
+    "183": {
+      "n": 78,
+      "real": 78,
+      "fake": 0,
+      "mean_probability": 0.6513440012931824,
+      "median_probability": 0.6790297627449036,
+      "min_probability": 0.24524696171283722,
+      "max_probability": 0.936692476272583,
+      "accuracy": 1.0
+    },
+    "183_253": {
+      "n": 76,
+      "real": 0,
+      "fake": 76,
+      "mean_probability": 0.6717817187309265,
+      "median_probability": 0.6862567663192749,
+      "min_probability": 0.22499699890613556,
+      "max_probability": 0.9444785118103027,
+      "accuracy": 0.0
+    },
+    "253": {
+      "n": 101,
+      "real": 101,
+      "fake": 0,
+      "mean_probability": 0.9624366164207458,
+      "median_probability": 0.9778746366500854,
+      "min_probability": 0.6675122380256653,
+      "max_probability": 0.999519944190979,
+      "accuracy": 1.0
+    },
+    "253_183": {
+      "n": 101,
+      "real": 0,
+      "fake": 101,
+      "mean_probability": 0.014639225788414478,
+      "median_probability": 0.002466730773448944,
+      "min_probability": 0.0006441837176680565,
+      "max_probability": 0.23781007528305054,
+      "accuracy": 0.8613861386138614
+    }
+  },
+  "verdict": {
+    "ranking": "STRONG_TEST_DISCRIMINATION",
+    "accuracy": "GOOD",
+    "final": "PROMISING_SOURCE_GENERALIZED_MODEL"
+  },
+  "safety": {
+    "training_performed": false,
+    "model_weights_modified": false,
+    "dataset_modified": false,
+    "threshold_optimized_test": false,
+    "test_evaluated_once": true
+  }
+}

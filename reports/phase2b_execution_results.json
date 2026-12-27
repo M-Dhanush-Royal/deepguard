@@ -1,0 +1,20 @@
+{
+  "supabase_live_rows": 1339,
+  "table_counts_match": true,
+  "primary_key_integrity": true,
+  "foreign_key_integrity": false,
+  "identity_sequences": true,
+  "model_registry": true,
+  "mysql_unmodified": true,
+  "mysql_counts": {
+    "users": 56,
+    "videos": 90,
+    "detections": 465,
+    "detection_results": 482,
+    "evidence_frames": 12,
+    "incident_reports": 264,
+    "call_history": 4,
+    "reports": 0,
+    "system_logs": 0
+  }
+}

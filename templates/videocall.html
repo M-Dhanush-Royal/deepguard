@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+{% block title %}Secure Video Call{% endblock %}
+
+{% block head %}
+<script defer src="{{ url_for('static', filename='vendor/socket.io.min.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="page-container videocall-page-container">
+    <!-- Compact Page Header -->
+    <header class="videocall-header">
+        <div class="videocall-header-content">
+            <div class="videocall-header-meta">
+                <span class="videocall-brand-pill">
+                    <span class="brand-pill-dot"></span>
+                    <span>AI SURVEILLANCE ARMED</span>
+                </span>
+                <span class="videocall-state-badge state-ready" id="callStateBadge">
+                    <span class="state-dot"></span>
+                    <span id="callStateText">READY</span>
+                </span>
+            </div>
+            <h1 class="videocall-title">SECURE VIDEO CALL</h1>
+            <p class="videocall-subtitle">Real-time deepfake protection during video communication.</p>
+        </div>
+    </header>
+
+    <!-- Lobby View (Active initially) -->
+    <div id="lobbyView" class="videocall-lobby-view">
+        <div class="lobby-grid">
+            <!-- Create Secure Room Card -->
+            <div class="glass-card lobby-card">
+                <h2 class="lobby-card-title">Create Secure Room</h2>
+                <p class="lobby-card-desc">Initialize an encrypted peer-to-peer communication channel with continuous background deepfake surveillance.</p>
+                <div class="lobby-card-action">
+                    <button class="btn btn-primary btn-block" id="createRoomBtn" onclick="createRoom()">
+                        <span>Launch New Room</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Join Secure Room Card -->
+            <div class="glass-card lobby-card">
+                <h2 class="lobby-card-title">Join Existing Room</h2>
+                <p class="lobby-card-desc">Enter the 6-character room token provided by the host to connect with real-time peer authentication.</p>
+                <div class="lobby-card-action">
+                    <div class="join-input-group">
+                        <input class="form-input join-code-field" type="text" id="joinCodeInput" placeholder="ROOM CODE" maxlength="6"
+                            autocomplete="off" spellcheck="false"
+                            onkeypress="if(event.key==='Enter') joinRoom()">
+                        <button class="btn btn-primary" id="joinRoomBtn" onclick="joinRoom()">Join</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Telemetry Specifications -->
+        <div class="glass-card lobby-telemetry-card">
+            <div class="telemetry-card-header">
+                <span class="telemetry-badge-dot"></span>
+                <span class="telemetry-card-heading">ACTIVE ZERO-TRUST PROTOCOLS</span>
+            </div>
+            <div class="telemetry-features-list">
+                <div class="telemetry-feat-item">
+                    <span class="telemetry-feat-bullet">🛡️</span>
+                    <span>End-to-End WebRTC DTLS / SRTP Encryption</span>
+                </div>
+                <div class="telemetry-feat-item">
+                    <span class="telemetry-feat-bullet">🧠</span>
+                    <span>Continuous Temporal Deepfake Inference</span>
+                </div>
+                <div class="telemetry-feat-item">
+                    <span class="telemetry-feat-bullet">🔔</span>
+                    <span>Hardware / Audio Buzzer Security Alarms</span>
+                </div>
+                <div class="telemetry-feat-item">
+                    <span class="telemetry-feat-bullet">⚡</span>
+                    <span>Sub-Second Multi-Face Risk Classification</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call View (Active when in room) -->
+    <div id="callView" class="videocall-active-view" style="display: none;">
+        <!-- In-Call Session Bar -->
+        <div class="call-session-bar glass-card">
+            <div class="session-meta-left">
+                <div class="room-indicator">
+                    <span class="room-label">ROOM</span>
+                    <span id="roomCodeDisplay" class="room-token">—</span>
+                    <button class="btn btn-sm btn-secondary copy-token-btn" onclick="copyRoomCode()" title="Copy room code">
+                        <span>📋</span>
+                        <span>Copy</span>
+                    </button>
+                </div>
+                <div class="connection-indicator" id="connectionIndicator" title="Connection Quality">
+                    <div class="signal-bar bar-1"></div>
+                    <div class="signal-bar bar-2"></div>
+                    <div class="signal-bar bar-3"></div>
+                </div>
+            </div>
+
+            <div class="session-meta-right">
+                <div class="participants-counter" title="Active Participants">
+                    <span class="part-icon">👥</span>
+                    <span class="part-label">PARTICIPANTS:</span>
+                    <span id="participantCount" class="part-count">1</span>
+                </div>
+                <div class="call-timer-badge">
+                    <span class="timer-dot"></span>
+                    <span id="callTimer">00:00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- In-Call Security Detection Alert Banner -->
+        <div id="callDetectionBanner" class="call-detection-banner" style="display: none;" role="alert">
+            <span class="badge-dot"></span>
+            <span id="callDetectionText"></span>
+        </div>
+
+        <!-- Main Call Workspace: Video Stage + Security Panel + Chat -->
+        <div class="call-stage-layout">
+            <!-- Dominant Video Section -->
+            <section class="call-primary-video-stage" aria-label="Main Video Communication Area">
+                <!-- Video Grid -->
+                <div class="video-call-grid" id="videoGrid">
+                    <!-- Local Participant Card -->
+                    <div class="video-call-card glass-card" id="localVideoCard">
+                        <div class="video-call-container">
+                            <video id="localVideo" autoplay muted playsinline></video>
+                            <div class="video-call-label">
+                                <span id="localUsername">You</span>
+                                <span class="call-badge local-badge">YOU</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call Controls Bar -->
+                <div class="call-controls" role="toolbar" aria-label="Call Controls">
+                    <button class="call-control-btn" id="muteBtn" onclick="toggleMute()" title="Toggle Microphone" aria-label="Microphone">
+                        <span id="muteIcon">🎤</span>
+                        <span class="control-label">Mute</span>
+                    </button>
+                    <button class="call-control-btn" id="cameraBtn" onclick="toggleCamera()" title="Toggle Camera" aria-label="Camera">
+                        <span id="cameraIcon">📷</span>
+                        <span class="control-label">Camera</span>
+                    </button>
+                    <button class="call-control-btn" id="screenBtn" onclick="toggleScreenShare()" title="Share Screen" aria-label="Screen Share">
+                        <span id="screenIcon">🖥️</span>
+                        <span class="control-label">Share</span>
+                    </button>
+                    <button class="call-control-btn" id="detectionBtn" onclick="toggleDetection()" title="Toggle Deepfake Detection" aria-label="AI Surveillance">
+                        <span id="detectionIcon">🧠</span>
+                        <span class="control-label">AI Guard</span>
+                    </button>
+                    <button class="call-control-btn" id="alarmBtn" onclick="if(window.DeepGuardBuzzer) DeepGuardBuzzer.toggleMuteUI(this)" title="Toggle Security Alarm Audio" aria-label="Alarm Audio">
+                        <span id="alarmIcon">🔔</span>
+                        <span class="control-label">Alarm</span>
+                    </button>
+                    <button class="call-control-btn" id="chatToggleBtn" onclick="toggleChatPanel()" title="Toggle Chat" aria-label="Chat">
+                        <span>💬</span>
+                        <span class="control-label">Chat</span>
+                        <span class="chat-unread-badge" id="chatUnreadBadge" style="display:none;">0</span>
+                    </button>
+                    <button class="call-control-btn end-call" onclick="endCall()" title="End Call" aria-label="End Call">
+                        <span>📞</span>
+                        <span class="control-label">End Call</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Compact Call Security & Monitoring Panel -->
+            <aside class="call-security-panel glass-card" id="callDetectionPanel" aria-label="Call Security Monitoring">
+                <div class="security-panel-header">
+                    <div class="panel-header-title">
+                        <span class="security-shield-icon">🛡️</span>
+                        <h3>CALL SECURITY</h3>
+                    </div>
+                    <span class="security-live-status-pill" id="callDetectionStatus">Active</span>
+                </div>
+
+                <!-- Live Metrics Summary -->
+                <div class="security-metrics-grid">
+                    <div class="security-metric-card">
+                        <span class="metric-num" id="callFrameCount">0</span>
+                        <span class="metric-name">FRAMES SCANNED</span>
+                    </div>
+                    <div class="security-metric-card">
+                        <span class="metric-num text-danger" id="callAlertCount">0</span>
+                        <span class="metric-name">SECURITY ALERTS</span>
+                    </div>
+                </div>
+
+                <!-- Threat Probability Gauge -->
+                <div class="security-gauge-box">
+                    <div class="gauge-header">
+                        <span class="gauge-title">THREAT RISK PROBABILITY</span>
+                        <span id="callGaugeValue" class="gauge-value">—</span>
+                    </div>
+                    <div class="gauge-track">
+                        <div class="gauge-fill low" id="callGaugeFill" style="width: 0%;"></div>
+                    </div>
+                    <div class="gauge-scale-legend">
+                        <span>0% (REAL)</span>
+                        <span>50%</span>
+                        <span>100% (DEEPFAKE)</span>
+                    </div>
+                </div>
+
+                <!-- Participants Security Status -->
+                <div class="participant-security-section">
+                    <h4 class="section-micro-heading">PARTICIPANT SECURITY</h4>
+                    <div class="participant-security-list" id="participantSecurityList">
+                        <!-- Local participant entry -->
+                        <div class="participant-sec-row" id="participantRowLocal">
+                            <div class="sec-row-info">
+                                <span class="sec-participant-name" id="secLocalName">You</span>
+                                <span class="sec-participant-type">LOCAL FEED</span>
+                            </div>
+                            <div class="sec-row-status">
+                                <span class="status-chip chip-real">
+                                    <span class="chip-dot"></span>
+                                    <span>REAL</span>
+                                </span>
+                                <span class="risk-chip chip-low">LOW</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Security Alert Box -->
+                <div class="security-alert-box" id="securityAlertBox">
+                    <div class="alert-box-header">
+                        <span class="alert-box-icon">⚠️</span>
+                        <span class="alert-box-heading">INCIDENT MONITOR</span>
+                    </div>
+                    <div class="alert-box-body" id="securityAlertDetail">
+                        <p class="alert-box-empty">No active security threats detected. Live monitoring armed.</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Chat Sidebar (Integrated) -->
+            <aside class="chat-sidebar" id="chatSidebar" aria-label="Call Chat">
+                <div class="chat-header">
+                    <h3>💬 Room Chat</h3>
+                    <button class="chat-close-btn" onclick="toggleChatPanel()" title="Close Chat">✕</button>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-empty">
+                        <span style="font-size: 32px;">💬</span>
+                        <p>No messages yet. Say hello!</p>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input class="chat-input" type="text" id="chatInput" placeholder="Type a message..."
+                        onkeypress="if(event.key==='Enter') sendChatMessage()" maxlength="500">
+                    <button class="chat-send-btn" onclick="sendChatMessage()" title="Send message">
+                        ➤
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/videocall.js') }}"></script>
+{% endblock %}

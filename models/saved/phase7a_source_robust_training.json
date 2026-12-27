@@ -1,0 +1,89 @@
+{
+    "phase": "7A",
+    "title": "Controlled Source-Robust Retraining",
+    "status": "TRAINING_COMPLETE",
+    "project": "D:\\royal\\my projects\\realtimedeepfake",
+    "dataset": {
+        "path": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2",
+        "train": {
+            "files": 1068,
+            "real": 531,
+            "fake": 537
+        },
+        "validation": {
+            "files": 500,
+            "real": 250,
+            "fake": 250
+        },
+        "test": {
+            "files": 356,
+            "used_for_training": false,
+            "used_for_threshold_selection": false
+        }
+    },
+    "class_mapping": {
+        "REAL": 0,
+        "FAKE": 1,
+        "tensorflow_directory_mapping": {
+            "fake": 0,
+            "real": 1
+        },
+        "label_normalization": "normalized_label = 1 - tensorflow_label"
+    },
+    "configuration": {
+        "image_size": [
+            224,
+            224
+        ],
+        "batch_size": 32,
+        "initial_epochs": 12,
+        "fine_tune_epochs": 8,
+        "head_learning_rate": 0.001,
+        "fine_learning_rate": 1e-05,
+        "fine_tune_layers": 40,
+        "seed": 42
+    },
+    "augmentation": [
+        "RandomFlip(horizontal)",
+        "RandomRotation(0.05)",
+        "RandomZoom(0.10)",
+        "RandomTranslation(0.05)",
+        "RandomContrast(0.10)"
+    ],
+    "class_weight": {
+        "0": 1.0056497175141244,
+        "1": 0.994413407821229
+    },
+    "efficientnet": {
+        "architecture": "EfficientNetB0",
+        "weights": "imagenet",
+        "include_top": false,
+        "internal_preprocessing": true
+    },
+    "validation_results": {
+        "accuracy": 0.5,
+        "auc": 0.5796480178833008,
+        "loss": 1.6153876781463623,
+        "precision": 0.5,
+        "recall": 1.0
+    },
+    "models": {
+        "phase6j_reference": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase6j_final.keras",
+        "phase7a_best": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase7a_best.keras",
+        "phase7a_final": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase7a_final.keras"
+    },
+    "threshold": {
+        "selected": false,
+        "value": null,
+        "source": null
+    },
+    "test_evaluation": {
+        "performed": false
+    },
+    "training_safety": {
+        "phase6j_modified": false,
+        "dataset_modified": false,
+        "test_used_for_training": false,
+        "test_used_for_threshold_selection": false
+    }
+}

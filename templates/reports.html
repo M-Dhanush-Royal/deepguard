@@ -1,0 +1,462 @@
+{% extends "base.html" %}
+
+{% block title %}Security Incident Center{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/reports.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="reports-root">
+    <div class="reports-container">
+
+        <!-- =========================================================
+             PAGE HEADER
+        ========================================================== -->
+        <header class="reports-header">
+            <div class="reports-header-text">
+                <div class="reports-badge-row">
+                    <div class="reports-protocol-badge">
+                        <span class="protocol-dot"></span>
+                        <span>SOC FORENSICS // INCIDENT RESPONSE</span>
+                    </div>
+                    <div class="reports-count-badge" id="headerCountBadge">
+                        [ <span id="headerIncidentCount">0</span> INCIDENTS LOGGED ]
+                    </div>
+                </div>
+                <h1 class="reports-title">SECURITY INCIDENT CENTER</h1>
+                <p class="reports-subtitle">
+                    Investigation, evidence, and incident reporting for detected security threats.
+                </p>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="reports-header-actions">
+                <button type="button" class="reports-btn" id="reportsRefreshBtn" onclick="loadIncidentReports(true)" title="Refresh incident database">
+                    <span class="btn-icon">🔄</span> Refresh Queue
+                </button>
+                <a href="/history" class="reports-btn" id="reportsHistoryBtn" title="Navigate to chronological event history">
+                    <span class="btn-icon">⏱</span> Event History
+                </a>
+                <button type="button" class="reports-btn reports-btn-primary" id="printReportBtn" onclick="printSelectedIncident()" title="Print formal incident brief">
+                    <span class="btn-icon">🖨</span> Print Brief
+                </button>
+            </div>
+        </header>
+
+        <!-- =========================================================
+             INCIDENT OVERVIEW (SUPPORTED TELEMETRY DERIVED FROM DB)
+        ========================================================== -->
+        <section class="reports-telemetry-strip" aria-label="Security Incident Telemetry">
+
+            <!-- Total Incidents -->
+            <div class="telemetry-card">
+                <div class="dg-kpi-row">
+                    <span class="dg-kpi-icon tone-indigo" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </span>
+                    <span class="dg-kpi-chip tone-indigo" id="telTotalPercent">100%</span>
+                </div>
+                <span class="telemetry-label">TOTAL INCIDENTS</span>
+                <div class="telemetry-value" id="statTotalIncidents">0</div>
+                <div class="telemetry-sub">Formal incident records</div>
+                <div class="dg-kpi-bar tone-indigo"><span></span></div>
+            </div>
+
+            <!-- Deepfake Threats -->
+            <div class="telemetry-card state-deepfake">
+                <div class="dg-kpi-row">
+                    <span class="dg-kpi-icon tone-red" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" x2="9" y1="9" y2="15"/><line x1="9" x2="15" y1="9" y2="15"/></svg>
+                    </span>
+                    <span class="dg-kpi-chip tone-red">Confirmed</span>
+                </div>
+                <span class="telemetry-label">CONFIRMED DEEPFAKES</span>
+                <div class="telemetry-value text-deepfake" id="statDeepfakeIncidents">0</div>
+                <div class="telemetry-sub">Synthetic media confirmed</div>
+                <div class="dg-kpi-bar tone-red"><span></span></div>
+            </div>
+
+            <!-- Suspicious Anomalies -->
+            <div class="telemetry-card state-suspicious">
+                <div class="dg-kpi-row">
+                    <span class="dg-kpi-icon tone-amber" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+                    </span>
+                    <span class="dg-kpi-chip tone-amber">Review</span>
+                </div>
+                <span class="telemetry-label">SUSPICIOUS ANOMALIES</span>
+                <div class="telemetry-value text-suspicious" id="statSuspiciousIncidents">0</div>
+                <div class="telemetry-sub">Medium-risk alerts</div>
+                <div class="dg-kpi-bar tone-amber"><span></span></div>
+            </div>
+
+            <!-- High / Critical Threats -->
+            <div class="telemetry-card state-highrisk">
+                <div class="dg-kpi-row">
+                    <span class="dg-kpi-icon tone-red" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    </span>
+                    <span class="dg-kpi-chip tone-red">Priority</span>
+                </div>
+                <span class="telemetry-label">HIGH / CRITICAL</span>
+                <div class="telemetry-value text-danger" id="statHighRiskIncidents">0</div>
+                <div class="telemetry-sub">Immediate security priority</div>
+                <div class="dg-kpi-bar tone-red"><span></span></div>
+            </div>
+
+            <!-- Evidence Archived -->
+            <div class="telemetry-card state-evidence">
+                <div class="dg-kpi-row">
+                    <span class="dg-kpi-icon tone-green" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                    </span>
+                    <span class="dg-kpi-chip tone-green">Archived</span>
+                </div>
+                <span class="telemetry-label">EVIDENCE ARCHIVED</span>
+                <div class="telemetry-value text-real" id="statEvidenceIncidents">0</div>
+                <div class="telemetry-sub">Annotated frame captures</div>
+                <div class="dg-kpi-bar tone-green"><span></span></div>
+            </div>
+
+        </section>
+
+        <!-- =========================================================
+             FORENSIC SEARCH & FILTER TOOLBAR
+        ========================================================== -->
+        <section class="reports-toolbar-section">
+            <div class="reports-toolbar">
+
+                <!-- Search Input -->
+                <div class="reports-search-wrapper">
+                    <span class="reports-search-icon" aria-hidden="true">⌕</span>
+                    <input
+                        type="text"
+                        id="incidentSearchInput"
+                        class="reports-search-input"
+                        placeholder="Search by incident ID, target, channel, reasoning, filename..."
+                        autocomplete="off"
+                        spellcheck="false"
+                    />
+                    <button type="button" class="reports-search-clear" id="incidentSearchClear" onclick="clearIncidentSearch()" title="Clear search" style="display:none;">✕</button>
+                </div>
+
+                <!-- Verdict Filter Pills -->
+                <div class="reports-filter-group" role="group" aria-label="Incident Verdict Filters">
+                    <span class="filter-group-label">VERDICT:</span>
+                    <button type="button" class="filter-pill active" data-verdict="ALL" onclick="setIncidentVerdictFilter('ALL')">ALL</button>
+                    <button type="button" class="filter-pill pill-deepfake" data-verdict="DEEPFAKE" onclick="setIncidentVerdictFilter('DEEPFAKE')">🔴 DEEPFAKE</button>
+                    <button type="button" class="filter-pill pill-suspicious" data-verdict="SUSPICIOUS" onclick="setIncidentVerdictFilter('SUSPICIOUS')">🟠 SUSPICIOUS</button>
+                    <button type="button" class="filter-pill pill-real" data-verdict="REAL" onclick="setIncidentVerdictFilter('REAL')">🟢 REAL</button>
+                </div>
+
+                <!-- Channel / Source Dropdown -->
+                <div class="reports-select-wrapper">
+                    <label for="incidentChannelFilter" class="select-label">CHANNEL:</label>
+                    <select id="incidentChannelFilter" class="reports-select" onchange="onIncidentFilterChange()">
+                        <option value="ALL">ALL CHANNELS</option>
+                        <option value="webcam">WEBCAM</option>
+                        <option value="upload">UPLOAD</option>
+                        <option value="videocall">VIDEO CALL</option>
+                    </select>
+                </div>
+
+                <!-- Severity / Risk Dropdown -->
+                <div class="reports-select-wrapper">
+                    <label for="incidentRiskFilter" class="select-label">SEVERITY:</label>
+                    <select id="incidentRiskFilter" class="reports-select" onchange="onIncidentFilterChange()">
+                        <option value="ALL">ALL SEVERITIES</option>
+                        <option value="CRITICAL">CRITICAL</option>
+                        <option value="HIGH">HIGH</option>
+                        <option value="MEDIUM">MEDIUM</option>
+                        <option value="LOW">LOW</option>
+                    </select>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             MAIN WORKSPACE: INVESTIGATION QUEUE + FORMAL INCIDENT REPORT
+        ========================================================== -->
+        <main class="reports-workspace">
+
+            <!-- LEFT: Incident Queue / List -->
+            <section class="reports-queue-column" aria-label="Incident Investigation Queue">
+
+                <div class="queue-column-header">
+                    <div class="queue-title-group">
+                        <span class="queue-title-dot"></span>
+                        <h2 class="queue-title">INVESTIGATION QUEUE</h2>
+                    </div>
+                    <div class="queue-meta-status">
+                        <span id="queueRecordCount">Loading incidents...</span>
+                    </div>
+                </div>
+
+                <!-- Subtle Radar Loading State -->
+                <div class="reports-state-card" id="incidentsLoading" style="display: none;">
+                    <div class="reports-radar-spinner"></div>
+                    <div class="reports-state-title">RETRIEVING SECURITY INCIDENTS</div>
+                    <p class="reports-state-desc">Accessing encrypted incident vault and forensic assessments...</p>
+                </div>
+
+                <!-- Error State -->
+                <div class="reports-state-card reports-state-error" id="incidentsError" style="display: none;">
+                    <div class="reports-state-icon">⚠️</div>
+                    <div class="reports-state-title">INCIDENT DATA UNAVAILABLE</div>
+                    <p class="reports-state-desc" id="incidentsErrorMessage">Unable to reach the DeepGuard incident API.</p>
+                    <button type="button" class="reports-btn" onclick="loadIncidentReports()">
+                        <span>🔄</span> Retry Connection
+                    </button>
+                </div>
+
+                <!-- Empty State (Strictly Truthful) -->
+                <div class="reports-state-card reports-state-empty" id="incidentsEmpty" style="display: none;">
+                    <div class="reports-state-icon">🛡️</div>
+                    <div class="reports-state-title">NO SECURITY INCIDENTS</div>
+                    <p class="reports-state-desc">No qualifying security incidents are currently available in the system.</p>
+                </div>
+
+                <!-- Incident Cards Feed -->
+                <div class="incident-queue-list" id="incidentQueueList" role="feed" aria-busy="false">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <!-- Queue Pagination -->
+                <div class="reports-pagination" id="reportsPagination" style="display: none;">
+                    <div class="pagination-info" id="paginationInfo">Showing 0-0 of 0 incidents</div>
+                    <div class="pagination-controls">
+                        <button type="button" class="pagination-btn" id="paginationPrevBtn" onclick="changeIncidentPage(-1)">
+                            ◀ PREV
+                        </button>
+                        <span class="pagination-page-indicator" id="paginationPageIndicator">PAGE 1 / 1</span>
+                        <button type="button" class="pagination-btn" id="paginationNextBtn" onclick="changeIncidentPage(1)">
+                            NEXT ▶
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- RIGHT: Formal Security Incident Report Document -->
+            <aside class="reports-document-column" aria-label="Formal Incident Investigation Document">
+                <div class="formal-incident-document" id="formalIncidentDocument">
+
+                    <!-- Document Top Bar -->
+                    <div class="document-top-bar">
+                        <div class="document-badge-row">
+                            <span class="security-seal">🛡️</span>
+                            <span class="document-classification">OFFICIAL SECURITY INCIDENT RECORD</span>
+                        </div>
+                        <span class="document-ref-pill" id="docIncidentRef">#INC-SELECT</span>
+                    </div>
+
+                    <!-- Placeholder when no incident is selected -->
+                    <div class="document-placeholder" id="documentPlaceholder">
+                        <div class="placeholder-crosshair">✛</div>
+                        <div class="placeholder-title">NO INCIDENT SELECTED</div>
+                        <p class="placeholder-desc">Select an incident from the investigation queue to view the complete formal security report, biometric assessment, timeline, and forensic evidence.</p>
+                    </div>
+
+                    <!-- Populated Incident Report Body -->
+                    <div class="document-body" id="documentBody" style="display: none;">
+
+                        <!-- Top Incident Security Summary Banner -->
+                        <div class="incident-summary-banner" id="docSummaryBanner">
+                            <div class="summary-banner-left">
+                                <div class="banner-eyebrow">FORMAL INCIDENT STATUS</div>
+                                <div class="banner-verdict-title" id="docVerdictTitle">DEEPFAKE DETECTED</div>
+                                <div class="banner-meta-line" id="docSummaryMetaLine">
+                                    <span id="docMetaChannel">VIDEO CALL</span> &bull; <span id="docMetaTarget">PERSON 01</span> &bull; <span id="docMetaTimestamp">—</span>
+                                </div>
+                            </div>
+                            <div class="summary-banner-right">
+                                <span class="summary-risk-badge" id="docSeverityBadge">CRITICAL</span>
+                                <span class="summary-status-pill" id="docStatusPill">CONFIRMED INCIDENT</span>
+                            </div>
+                        </div>
+
+                        <!-- 1. INCIDENT IDENTIFICATION -->
+                        <section class="doc-section">
+                            <div class="section-header">
+                                <span class="section-num">01</span>
+                                <h3 class="section-title">INCIDENT IDENTIFICATION</h3>
+                            </div>
+                            <div class="doc-grid">
+                                <div class="doc-cell">
+                                    <span class="cell-label">INCIDENT REFERENCE</span>
+                                    <span class="cell-value mono" id="docIdRef">—</span>
+                                </div>
+                                <div class="doc-cell">
+                                    <span class="cell-label">LINKED DETECTION EVENT</span>
+                                    <span class="cell-value mono" id="docDetectionRef">—</span>
+                                </div>
+                                <div class="doc-cell">
+                                    <span class="cell-label">SOURCE CHANNEL</span>
+                                    <span class="cell-value" id="docChannel">—</span>
+                                </div>
+                                <div class="doc-cell">
+                                    <span class="cell-label">LOGGED TIMESTAMP</span>
+                                    <span class="cell-value mono" id="docTimestamp">—</span>
+                                </div>
+                                <div class="doc-cell">
+                                    <span class="cell-label">INVESTIGATION STATUS</span>
+                                    <span class="cell-value text-real" id="docInvestigationStatus">CONFIRMED INCIDENT</span>
+                                </div>
+                                <div class="doc-cell">
+                                    <span class="cell-label">CLASSIFICATION TIER</span>
+                                    <span class="cell-value" id="docTier">—</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 2. AFFECTED TARGET -->
+                        <section class="doc-section">
+                            <div class="section-header">
+                                <span class="section-num">02</span>
+                                <h3 class="section-title">AFFECTED TARGET &amp; BIOMETRICS</h3>
+                            </div>
+                            <div class="doc-grid">
+                                <div class="doc-cell">
+                                    <span class="cell-label">AFFECTED PERSON / PARTICIPANT</span>
+                                    <span class="cell-value" id="docTargetPerson">—</span>
+                                </div>
+                                <div class="doc-cell">
+                                    <span class="cell-label">FACES INVOLVED</span>
+                                    <span class="cell-value mono" id="docFacesDetected">1 FACE</span>
+                                </div>
+                                <div class="doc-cell full-width">
+                                    <span class="cell-label">SOURCE FILENAME / STREAM ORIGIN</span>
+                                    <span class="cell-value mono text-truncate" id="docFilename">—</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 3. SECURITY ASSESSMENT & MODEL METRICS -->
+                        <section class="doc-section">
+                            <div class="section-header">
+                                <span class="section-num">03</span>
+                                <h3 class="section-title">SECURITY ASSESSMENT &amp; MODEL METRICS</h3>
+                            </div>
+                            <div class="doc-grid">
+                                <div class="doc-cell">
+                                    <span class="cell-label">VERDICT CLASSIFICATION</span>
+                                    <span class="cell-value" id="docVerdictValue">—</span>
+                                </div>
+                                <div class="doc-cell">
+                                    <span class="cell-label">RISK LEVEL &amp; SCORE</span>
+                                    <span class="cell-value mono" id="docRiskScoreValue">—</span>
+                                </div>
+                                <div class="doc-cell">
+                                    <span class="cell-label">SYNTHETIC PROBABILITY</span>
+                                    <span class="cell-value mono" id="docFakeProbValue">—</span>
+                                </div>
+                                <div class="doc-cell">
+                                    <span class="cell-label">MODEL CERTAINTY</span>
+                                    <span class="cell-value mono" id="docConfidenceValue">—</span>
+                                </div>
+                                <div class="doc-cell">
+                                    <span class="cell-label">TEMPORAL CONSISTENCY</span>
+                                    <span class="cell-value mono" id="docTemporalValue">—</span>
+                                </div>
+                                <div class="doc-cell">
+                                    <span class="cell-label">ANALYSIS ENGINE &amp; MODEL</span>
+                                    <span class="cell-value mono" id="docModelInfo">Attention-Augmented Spatial Model</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 4. INCIDENT TIMELINE -->
+                        <section class="doc-section">
+                            <div class="section-header">
+                                <span class="section-num">04</span>
+                                <h3 class="section-title">INCIDENT TIMELINE</h3>
+                            </div>
+                            <div class="incident-timeline-wrapper" id="docIncidentTimeline">
+                                <!-- Populated dynamically from real timestamps -->
+                            </div>
+                        </section>
+
+                        <!-- 5. FORENSIC REASONING -->
+                        <section class="doc-section">
+                            <div class="section-header">
+                                <span class="section-num">05</span>
+                                <h3 class="section-title">FORENSIC ASSESSMENT &amp; REASONING</h3>
+                            </div>
+                            <div class="doc-reasoning-box" id="docReasoningBox">
+                                Forensic reasoning not available.
+                            </div>
+                        </section>
+
+                        <!-- 6. FORENSIC EVIDENCE VAULT -->
+                        <section class="doc-section">
+                            <div class="section-header">
+                                <span class="section-num">06</span>
+                                <h3 class="section-title">FORENSIC EVIDENCE VAULT</h3>
+                            </div>
+                            <div class="evidence-vault-box" id="docEvidenceBox">
+                                <div class="evidence-vault-info">
+                                    <div class="evidence-vault-title" id="docEvidenceStatusTitle">EVIDENCE CAPTURED</div>
+                                    <p class="evidence-vault-sub" id="docEvidenceSubtext">Annotated visual frame evidence archived in vault.</p>
+                                </div>
+                                <button
+                                    type="button"
+                                    class="reports-btn reports-btn-primary"
+                                    id="docViewEvidenceBtn"
+                                    onclick="triggerIncidentEvidenceModal()"
+                                >
+                                    <span>🔍</span> VIEW EVIDENCE
+                                </button>
+                            </div>
+                        </section>
+
+                        <!-- Document Footer Actions -->
+                        <div class="document-footer-actions">
+                            <button type="button" class="reports-btn" onclick="traceInEventHistory()">
+                                <span>⏱</span> Trace in History
+                            </button>
+                            <button type="button" class="reports-btn reports-btn-primary" onclick="printSelectedIncident()">
+                                <span>🖨</span> Print Incident Document
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </aside>
+
+        </main>
+
+        <!-- =========================================================
+             STEP 10 FORENSIC EVIDENCE INSPECTION MODAL (REUSED)
+        ========================================================== -->
+        <div id="evidenceModal" class="reports-modal-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="modalEvidenceTitle">
+            <div class="reports-modal-card">
+                <div class="reports-modal-header">
+                    <div>
+                        <h3 id="modalEvidenceTitle" class="reports-modal-title">INCIDENT EVIDENCE</h3>
+                        <div class="evidence-modal-sub">Forensic visual frame captured during deepfake detection.</div>
+                    </div>
+                    <button type="button" class="reports-modal-close" onclick="closeEvidenceModal()" title="Close evidence modal">✕</button>
+                </div>
+
+                <div id="modalEvidenceBody">
+                    <div class="reports-modal-img-wrapper">
+                        <img id="modalEvidenceImg" src="" alt="Forensic Incident Evidence" />
+                        <div class="evidence-img-crosshair"></div>
+                    </div>
+                    <div id="modalEvidenceMeta" class="reports-modal-meta-grid">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+{% endblock %}

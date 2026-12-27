@@ -1,0 +1,37 @@
+{
+  "phase": "7O",
+  "model": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase6j_final.keras",
+  "train_count": 1068,
+  "validation_count": 500,
+  "feature_layer": "global_average_pooling2d",
+  "feature_dimension": 1280,
+  "train_validation_euclidean": 0.7530557513237,
+  "train_validation_cosine": 0.3911830186843872,
+  "train_real_fake_distance": 0.2994236648082733,
+  "validation_real_fake_distance": 0.21950112283229828,
+  "mean_train_source_distance": 0.7527414912527258,
+  "source_class_distance_ratio": 2.5139679314750243,
+  "domain_shift_verdict": "STRONG_FEATURE_DOMAIN_SHIFT",
+  "source_dominance": "SOURCE_VARIATION_EXCEEDS_CLASS_VARIATION",
+  "final_diagnosis": "STRONG_FEATURE_SPACE_DOMAIN_SHIFT",
+  "train_sources": [
+    "469",
+    "469_481",
+    "481",
+    "481_469",
+    "585",
+    "585_599",
+    "599",
+    "599_585",
+    "672",
+    "672_720",
+    "720",
+    "720_672"
+  ],
+  "validation_sources": [
+    "866",
+    "866_878",
+    "878",
+    "878_866"
+  ]
+}

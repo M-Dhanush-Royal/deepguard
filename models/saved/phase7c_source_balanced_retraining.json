@@ -1,0 +1,50 @@
+{
+  "phase": "7C",
+  "purpose": "source_balanced_robust_retraining",
+  "dataset": {
+    "train": 1068,
+    "validation": 500,
+    "test": 356
+  },
+  "class_mapping": {
+    "directory_fake": 0,
+    "directory_real": 1,
+    "model_fake_probability": 1,
+    "normalized_real": 0,
+    "normalized_fake": 1
+  },
+  "validation": {
+    "accuracy": 0.5,
+    "roc_auc": 0.787712,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666,
+    "confusion_matrix": [
+      [
+        0,
+        250
+      ],
+      [
+        0,
+        250
+      ]
+    ],
+    "real_mean_probability": 0.9695914578437805,
+    "fake_mean_probability": 0.9885039999485016,
+    "separation": 0.018912542104721042,
+    "predicted_real": 0,
+    "predicted_fake": 500
+  },
+  "diagnosis": "MODERATE_VALIDATION_GENERALIZATION",
+  "threshold": {
+    "selected": false,
+    "value": null
+  },
+  "test_used": false,
+  "existing_models_modified": false,
+  "models": {
+    "best": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase7c_best.keras",
+    "final": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase7c_final.keras"
+  },
+  "history": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\phase7c_training_history.json"
+}

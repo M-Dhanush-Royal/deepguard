@@ -1,0 +1,653 @@
+{
+    "phase": "6P",
+    "title": "Corrected Source-Wise Generalization Analysis",
+    "project": "D:\\royal\\my projects\\realtimedeepfake",
+    "dataset": "D:\\royal\\my projects\\realtimedeepfake\\dataset\\split_v2",
+    "models": {
+        "phase_6a": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_best.keras",
+        "phase_6j": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\deepfake_efficientnetb0_phase6j_best.keras"
+    },
+    "input_pipeline": {
+        "image_size": [
+            224,
+            224
+        ],
+        "batch_size": 32,
+        "shuffle": false,
+        "manual_rescaling": false,
+        "normalization": "None applied outside model",
+        "source": "train_model.py"
+    },
+    "class_mapping": {
+        "0": "REAL",
+        "1": "FAKE"
+    },
+    "thresholds": {
+        "default": 0.5,
+        "phase_6j_validation": 0.78
+    },
+    "validation": {
+        "file_count": 500,
+        "real_count": 250,
+        "fake_count": 250,
+        "source_structure": {
+            "number_of_sources": 4,
+            "mixed_sources": [],
+            "mixed_source_count": 0
+        },
+        "sources": [
+            "face_866_878_frame",
+            "face_866_frame",
+            "face_878_866_frame",
+            "face_878_frame"
+        ],
+        "frame_metrics": {
+            "phase_6a_0.50": {
+                "threshold": 0.5,
+                "accuracy": 0.5,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666,
+                "balanced_accuracy": 0.5,
+                "roc_auc": 0.7739199999999999,
+                "brier_score": 0.2843625322517786,
+                "confusion_matrix": [
+                    [
+                        0,
+                        250
+                    ],
+                    [
+                        0,
+                        250
+                    ]
+                ],
+                "samples": 500
+            },
+            "phase_6j_0.50": {
+                "threshold": 0.5,
+                "accuracy": 0.5,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666,
+                "balanced_accuracy": 0.5,
+                "roc_auc": 0.783744,
+                "brier_score": 0.32407945344134914,
+                "confusion_matrix": [
+                    [
+                        0,
+                        250
+                    ],
+                    [
+                        0,
+                        250
+                    ]
+                ],
+                "samples": 500
+            },
+            "phase_6j_0.78": {
+                "threshold": 0.78,
+                "accuracy": 0.728,
+                "precision": 0.6583333333333333,
+                "recall": 0.948,
+                "f1": 0.7770491803278688,
+                "balanced_accuracy": 0.728,
+                "roc_auc": 0.783744,
+                "brier_score": 0.32407945344134914,
+                "confusion_matrix": [
+                    [
+                        127,
+                        123
+                    ],
+                    [
+                        13,
+                        237
+                    ]
+                ],
+                "samples": 500
+            }
+        },
+        "source_results": {
+            "phase_6a_0.50": [
+                {
+                    "source": "face_866_878_frame",
+                    "class": "fake",
+                    "label": 1,
+                    "frames": 102,
+                    "mean_probability": 0.7712635760213814,
+                    "std_probability": 0.04467756230284273,
+                    "min_probability": 0.6265959739685059,
+                    "max_probability": 0.8478405475616455,
+                    "threshold": 0.5,
+                    "source_prediction": "FAKE",
+                    "source_correct": true,
+                    "frame_accuracy": 1.0,
+                    "frame_error_rate": 0.0
+                },
+                {
+                    "source": "face_866_frame",
+                    "class": "real",
+                    "label": 0,
+                    "frames": 102,
+                    "mean_probability": 0.8395187521682066,
+                    "std_probability": 0.02011116892598377,
+                    "min_probability": 0.7810823321342468,
+                    "max_probability": 0.8889802694320679,
+                    "threshold": 0.5,
+                    "source_prediction": "FAKE",
+                    "source_correct": false,
+                    "frame_accuracy": 0.0,
+                    "frame_error_rate": 1.0
+                },
+                {
+                    "source": "face_878_866_frame",
+                    "class": "fake",
+                    "label": 1,
+                    "frames": 148,
+                    "mean_probability": 0.6791999025924785,
+                    "std_probability": 0.039958463639978695,
+                    "min_probability": 0.5929006338119507,
+                    "max_probability": 0.8219888210296631,
+                    "threshold": 0.5,
+                    "source_prediction": "FAKE",
+                    "source_correct": true,
+                    "frame_accuracy": 1.0,
+                    "frame_error_rate": 0.0
+                },
+                {
+                    "source": "face_878_frame",
+                    "class": "real",
+                    "label": 0,
+                    "frames": 148,
+                    "mean_probability": 0.74027654246704,
+                    "std_probability": 0.03085991980534227,
+                    "min_probability": 0.6208733320236206,
+                    "max_probability": 0.8063129186630249,
+                    "threshold": 0.5,
+                    "source_prediction": "FAKE",
+                    "source_correct": false,
+                    "frame_accuracy": 0.0,
+                    "frame_error_rate": 1.0
+                }
+            ],
+            "phase_6j_0.50": [
+                {
+                    "source": "face_866_878_frame",
+                    "class": "fake",
+                    "label": 1,
+                    "frames": 102,
+                    "mean_probability": 0.8545987489176732,
+                    "std_probability": 0.046481933635929756,
+                    "min_probability": 0.6951520442962646,
+                    "max_probability": 0.9236157536506653,
+                    "threshold": 0.5,
+                    "source_prediction": "FAKE",
+                    "source_correct": true,
+                    "frame_accuracy": 1.0,
+                    "frame_error_rate": 0.0
+                },
+                {
+                    "source": "face_866_frame",
+                    "class": "real",
+                    "label": 0,
+                    "frames": 102,
+                    "mean_probability": 0.9113370419717303,
+                    "std_probability": 0.015186142254753841,
+                    "min_probability": 0.8486645221710205,
+                    "max_probability": 0.9450079202651978,
+                    "threshold": 0.5,
+                    "source_prediction": "FAKE",
+                    "source_correct": false,
+                    "frame_accuracy": 0.0,
+                    "frame_error_rate": 1.0
+                },
+                {
+                    "source": "face_878_866_frame",
+                    "class": "fake",
+                    "label": 1,
+                    "frames": 148,
+                    "mean_probability": 0.7421400075828707,
+                    "std_probability": 0.05160814676838015,
+                    "min_probability": 0.6013951301574707,
+                    "max_probability": 0.9006666541099548,
+                    "threshold": 0.5,
+                    "source_prediction": "FAKE",
+                    "source_correct": true,
+                    "frame_accuracy": 1.0,
+                    "frame_error_rate": 0.0
+                },
+                {
+                    "source": "face_878_frame",
+                    "class": "real",
+                    "label": 0,
+                    "frames": 148,
+                    "mean_probability": 0.8273745779250119,
+                    "std_probability": 0.03493925500022362,
+                    "min_probability": 0.6906312704086304,
+                    "max_probability": 0.9002379179000854,
+                    "threshold": 0.5,
+                    "source_prediction": "FAKE",
+                    "source_correct": false,
+                    "frame_accuracy": 0.0,
+                    "frame_error_rate": 1.0
+                }
+            ],
+            "phase_6j_0.78": [
+                {
+                    "source": "face_866_878_frame",
+                    "class": "fake",
+                    "label": 1,
+                    "frames": 102,
+                    "mean_probability": 0.8545987489176732,
+                    "std_probability": 0.046481933635929756,
+                    "min_probability": 0.6951520442962646,
+                    "max_probability": 0.9236157536506653,
+                    "threshold": 0.78,
+                    "source_prediction": "FAKE",
+                    "source_correct": true,
+                    "frame_accuracy": 0.9117647058823529,
+                    "frame_error_rate": 0.08823529411764708
+                },
+                {
+                    "source": "face_866_frame",
+                    "class": "real",
+                    "label": 0,
+                    "frames": 102,
+                    "mean_probability": 0.9113370419717303,
+                    "std_probability": 0.015186142254753841,
+                    "min_probability": 0.8486645221710205,
+                    "max_probability": 0.9450079202651978,
+                    "threshold": 0.78,
+                    "source_prediction": "FAKE",
+                    "source_correct": false,
+                    "frame_accuracy": 0.0,
+                    "frame_error_rate": 1.0
+                },
+                {
+                    "source": "face_878_866_frame",
+                    "class": "fake",
+                    "label": 1,
+                    "frames": 148,
+                    "mean_probability": 0.7421400075828707,
+                    "std_probability": 0.05160814676838015,
+                    "min_probability": 0.6013951301574707,
+                    "max_probability": 0.9006666541099548,
+                    "threshold": 0.78,
+                    "source_prediction": "REAL",
+                    "source_correct": false,
+                    "frame_accuracy": 0.20270270270270271,
+                    "frame_error_rate": 0.7972972972972973
+                },
+                {
+                    "source": "face_878_frame",
+                    "class": "real",
+                    "label": 0,
+                    "frames": 148,
+                    "mean_probability": 0.8273745779250119,
+                    "std_probability": 0.03493925500022362,
+                    "min_probability": 0.6906312704086304,
+                    "max_probability": 0.9002379179000854,
+                    "threshold": 0.78,
+                    "source_prediction": "FAKE",
+                    "source_correct": false,
+                    "frame_accuracy": 0.08783783783783784,
+                    "frame_error_rate": 0.9121621621621622
+                }
+            ]
+        },
+        "source_summaries": {
+            "phase_6a_0.50": {
+                "total_sources": 4,
+                "correct_sources": 2,
+                "incorrect_sources": 2,
+                "perfect_sources": 2,
+                "imperfect_sources": 2,
+                "source_accuracy": 0.5
+            },
+            "phase_6j_0.50": {
+                "total_sources": 4,
+                "correct_sources": 2,
+                "incorrect_sources": 2,
+                "perfect_sources": 2,
+                "imperfect_sources": 2,
+                "source_accuracy": 0.5
+            },
+            "phase_6j_0.78": {
+                "total_sources": 4,
+                "correct_sources": 1,
+                "incorrect_sources": 3,
+                "perfect_sources": 0,
+                "imperfect_sources": 4,
+                "source_accuracy": 0.25
+            }
+        },
+        "source_probability_separation": {
+            "phase_6a_0.50": {
+                "mean_real_source_probability": 0.7898976473176234,
+                "mean_fake_source_probability": 0.72523173930693,
+                "source_probability_separation": -0.06466590801069338
+            },
+            "phase_6j_0.50": {
+                "mean_real_source_probability": 0.8693558099483711,
+                "mean_fake_source_probability": 0.7983693782502719,
+                "source_probability_separation": -0.07098643169809926
+            },
+            "phase_6j_0.78": {
+                "mean_real_source_probability": 0.8693558099483711,
+                "mean_fake_source_probability": 0.7983693782502719,
+                "source_probability_separation": -0.07098643169809926
+            }
+        }
+    },
+    "test": {
+        "file_count": 356,
+        "real_count": 179,
+        "fake_count": 177,
+        "source_structure": {
+            "number_of_sources": 4,
+            "mixed_sources": [],
+            "mixed_source_count": 0
+        },
+        "sources": [
+            "face_183_253_frame",
+            "face_183_frame",
+            "face_253_183_frame",
+            "face_253_frame"
+        ],
+        "frame_metrics": {
+            "phase_6a_0.50": {
+                "threshold": 0.5,
+                "accuracy": 0.8651685393258427,
+                "precision": 0.9271523178807947,
+                "recall": 0.7909604519774012,
+                "f1": 0.8536585365853658,
+                "balanced_accuracy": 0.8647539690054604,
+                "roc_auc": 0.9637029321718272,
+                "brier_score": 0.14283556710852513,
+                "confusion_matrix": [
+                    [
+                        168,
+                        11
+                    ],
+                    [
+                        37,
+                        140
+                    ]
+                ],
+                "samples": 356
+            },
+            "phase_6j_0.50": {
+                "threshold": 0.5,
+                "accuracy": 0.8764044943820225,
+                "precision": 0.9403973509933775,
+                "recall": 0.8022598870056498,
+                "f1": 0.8658536585365854,
+                "balanced_accuracy": 0.8759902786983556,
+                "roc_auc": 0.9758229965596692,
+                "brier_score": 0.11032363464340761,
+                "confusion_matrix": [
+                    [
+                        170,
+                        9
+                    ],
+                    [
+                        35,
+                        142
+                    ]
+                ],
+                "samples": 356
+            },
+            "phase_6j_0.78": {
+                "threshold": 0.78,
+                "accuracy": 0.5561797752808989,
+                "precision": 1.0,
+                "recall": 0.10734463276836158,
+                "f1": 0.19387755102040816,
+                "balanced_accuracy": 0.5536723163841808,
+                "roc_auc": 0.9758229965596692,
+                "brier_score": 0.11032363464340761,
+                "confusion_matrix": [
+                    [
+                        179,
+                        0
+                    ],
+                    [
+                        158,
+                        19
+                    ]
+                ],
+                "samples": 356
+            }
+        },
+        "source_results": {
+            "phase_6a_0.50": [
+                {
+                    "source": "face_183_253_frame",
+                    "class": "fake",
+                    "label": 1,
+                    "frames": 76,
+                    "mean_probability": 0.424723251869804,
+                    "std_probability": 0.06856933318546667,
+                    "min_probability": 0.3110975921154022,
+                    "max_probability": 0.6677277088165283,
+                    "threshold": 0.5,
+                    "source_prediction": "REAL",
+                    "source_correct": false,
+                    "frame_accuracy": 0.13157894736842105,
+                    "frame_error_rate": 0.868421052631579
+                },
+                {
+                    "source": "face_183_frame",
+                    "class": "real",
+                    "label": 0,
+                    "frames": 78,
+                    "mean_probability": 0.5145542176488118,
+                    "std_probability": 0.08784428906967548,
+                    "min_probability": 0.16013778746128082,
+                    "max_probability": 0.6850355863571167,
+                    "threshold": 0.5,
+                    "source_prediction": "FAKE",
+                    "source_correct": false,
+                    "frame_accuracy": 0.44871794871794873,
+                    "frame_error_rate": 0.5512820512820513
+                },
+                {
+                    "source": "face_253_183_frame",
+                    "class": "fake",
+                    "label": 1,
+                    "frames": 101,
+                    "mean_probability": 0.16964853916427877,
+                    "std_probability": 0.060290715351417355,
+                    "min_probability": 0.08123917877674103,
+                    "max_probability": 0.5518283247947693,
+                    "threshold": 0.5,
+                    "source_prediction": "REAL",
+                    "source_correct": false,
+                    "frame_accuracy": 0.009900990099009901,
+                    "frame_error_rate": 0.9900990099009901
+                },
+                {
+                    "source": "face_253_frame",
+                    "class": "real",
+                    "label": 0,
+                    "frames": 101,
+                    "mean_probability": 0.6095399053970186,
+                    "std_probability": 0.06834218358293695,
+                    "min_probability": 0.48865678906440735,
+                    "max_probability": 0.8124021887779236,
+                    "threshold": 0.5,
+                    "source_prediction": "FAKE",
+                    "source_correct": false,
+                    "frame_accuracy": 0.039603960396039604,
+                    "frame_error_rate": 0.9603960396039604
+                }
+            ],
+            "phase_6j_0.50": [
+                {
+                    "source": "face_183_253_frame",
+                    "class": "fake",
+                    "label": 1,
+                    "frames": 76,
+                    "mean_probability": 0.3501686761645894,
+                    "std_probability": 0.100115286251695,
+                    "min_probability": 0.19826364517211914,
+                    "max_probability": 0.7206355333328247,
+                    "threshold": 0.5,
+                    "source_prediction": "REAL",
+                    "source_correct": false,
+                    "frame_accuracy": 0.10526315789473684,
+                    "frame_error_rate": 0.8947368421052632
+                },
+                {
+                    "source": "face_183_frame",
+                    "class": "real",
+                    "label": 0,
+                    "frames": 78,
+                    "mean_probability": 0.4990985381106536,
+                    "std_probability": 0.11306323610193862,
+                    "min_probability": 0.07179783284664154,
+                    "max_probability": 0.7221499681472778,
+                    "threshold": 0.5,
+                    "source_prediction": "REAL",
+                    "source_correct": true,
+                    "frame_accuracy": 0.47435897435897434,
+                    "frame_error_rate": 0.5256410256410257
+                },
+                {
+                    "source": "face_253_183_frame",
+                    "class": "fake",
+                    "label": 1,
+                    "frames": 101,
+                    "mean_probability": 0.0837447705245254,
+                    "std_probability": 0.06046817558999797,
+                    "min_probability": 0.023470863699913025,
+                    "max_probability": 0.5417733192443848,
+                    "threshold": 0.5,
+                    "source_prediction": "REAL",
+                    "source_correct": false,
+                    "frame_accuracy": 0.009900990099009901,
+                    "frame_error_rate": 0.9900990099009901
+                },
+                {
+                    "source": "face_253_frame",
+                    "class": "real",
+                    "label": 0,
+                    "frames": 101,
+                    "mean_probability": 0.707732083773849,
+                    "std_probability": 0.07844884053444141,
+                    "min_probability": 0.5454222559928894,
+                    "max_probability": 0.9009596109390259,
+                    "threshold": 0.5,
+                    "source_prediction": "FAKE",
+                    "source_correct": false,
+                    "frame_accuracy": 0.0,
+                    "frame_error_rate": 1.0
+                }
+            ],
+            "phase_6j_0.78": [
+                {
+                    "source": "face_183_253_frame",
+                    "class": "fake",
+                    "label": 1,
+                    "frames": 76,
+                    "mean_probability": 0.3501686761645894,
+                    "std_probability": 0.100115286251695,
+                    "min_probability": 0.19826364517211914,
+                    "max_probability": 0.7206355333328247,
+                    "threshold": 0.78,
+                    "source_prediction": "REAL",
+                    "source_correct": false,
+                    "frame_accuracy": 0.0,
+                    "frame_error_rate": 1.0
+                },
+                {
+                    "source": "face_183_frame",
+                    "class": "real",
+                    "label": 0,
+                    "frames": 78,
+                    "mean_probability": 0.4990985381106536,
+                    "std_probability": 0.11306323610193862,
+                    "min_probability": 0.07179783284664154,
+                    "max_probability": 0.7221499681472778,
+                    "threshold": 0.78,
+                    "source_prediction": "REAL",
+                    "source_correct": true,
+                    "frame_accuracy": 1.0,
+                    "frame_error_rate": 0.0
+                },
+                {
+                    "source": "face_253_183_frame",
+                    "class": "fake",
+                    "label": 1,
+                    "frames": 101,
+                    "mean_probability": 0.0837447705245254,
+                    "std_probability": 0.06046817558999797,
+                    "min_probability": 0.023470863699913025,
+                    "max_probability": 0.5417733192443848,
+                    "threshold": 0.78,
+                    "source_prediction": "REAL",
+                    "source_correct": false,
+                    "frame_accuracy": 0.0,
+                    "frame_error_rate": 1.0
+                },
+                {
+                    "source": "face_253_frame",
+                    "class": "real",
+                    "label": 0,
+                    "frames": 101,
+                    "mean_probability": 0.707732083773849,
+                    "std_probability": 0.07844884053444141,
+                    "min_probability": 0.5454222559928894,
+                    "max_probability": 0.9009596109390259,
+                    "threshold": 0.78,
+                    "source_prediction": "REAL",
+                    "source_correct": true,
+                    "frame_accuracy": 0.8118811881188119,
+                    "frame_error_rate": 0.18811881188118806
+                }
+            ]
+        },
+        "source_summaries": {
+            "phase_6a_0.50": {
+                "total_sources": 4,
+                "correct_sources": 0,
+                "incorrect_sources": 4,
+                "perfect_sources": 0,
+                "imperfect_sources": 4,
+                "source_accuracy": 0.0
+            },
+            "phase_6j_0.50": {
+                "total_sources": 4,
+                "correct_sources": 1,
+                "incorrect_sources": 3,
+                "perfect_sources": 0,
+                "imperfect_sources": 4,
+                "source_accuracy": 0.25
+            },
+            "phase_6j_0.78": {
+                "total_sources": 4,
+                "correct_sources": 2,
+                "incorrect_sources": 2,
+                "perfect_sources": 1,
+                "imperfect_sources": 3,
+                "source_accuracy": 0.5
+            }
+        },
+        "source_probability_separation": {
+            "phase_6a_0.50": {
+                "mean_real_source_probability": 0.5620470615229152,
+                "mean_fake_source_probability": 0.2971858955170414,
+                "source_probability_separation": -0.2648611660058738
+            },
+            "phase_6j_0.50": {
+                "mean_real_source_probability": 0.6034153109422513,
+                "mean_fake_source_probability": 0.2169567233445574,
+                "source_probability_separation": -0.3864585875976939
+            },
+            "phase_6j_0.78": {
+                "mean_real_source_probability": 0.6034153109422513,
+                "mean_fake_source_probability": 0.2169567233445574,
+                "source_probability_separation": -0.3864585875976939
+            }
+        }
+    }
+}

@@ -1,0 +1,193 @@
+{
+  "phase": "10D-v2",
+  "timestamp": "2026-10-06T16:18:20.604632",
+  "eval_method": "face_crops",
+  "backup_correct": 7,
+  "orig_correct": 7,
+  "ens_correct": 8,
+  "total": 8,
+  "fp_866_fixed": {
+    "backup": false,
+    "orig": true,
+    "ens": true
+  },
+  "ens_regressions_vs_backup": [],
+  "videos": {
+    "866.mp4": {
+      "gt": "REAL",
+      "expected": "REAL",
+      "n_crops": 30,
+      "backup": {
+        "verdict": "DEEPFAKE",
+        "mean_fake": 0.9758,
+        "correct": false
+      },
+      "orig10c": {
+        "verdict": "REAL",
+        "mean_fake": 0.1867,
+        "correct": true
+      },
+      "ensemble": {
+        "verdict": "REAL",
+        "mean_fake": 0.1867,
+        "correct": true,
+        "mean_p_orig": 0.8133,
+        "mean_p_gen": 0.5636
+      }
+    },
+    "878.mp4": {
+      "gt": "REAL",
+      "expected": "REAL",
+      "n_crops": 30,
+      "backup": {
+        "verdict": "REAL",
+        "mean_fake": 0.8807,
+        "correct": true
+      },
+      "orig10c": {
+        "verdict": "REAL",
+        "mean_fake": 0.0018,
+        "correct": true
+      },
+      "ensemble": {
+        "verdict": "REAL",
+        "mean_fake": 0.0018,
+        "correct": true,
+        "mean_p_orig": 0.9982,
+        "mean_p_gen": 0.9284
+      }
+    },
+    "481.mp4": {
+      "gt": "REAL",
+      "expected": "REAL",
+      "n_crops": 30,
+      "backup": {
+        "verdict": "REAL",
+        "mean_fake": 0.0003,
+        "correct": true
+      },
+      "orig10c": {
+        "verdict": "REAL",
+        "mean_fake": 0.0006,
+        "correct": true
+      },
+      "ensemble": {
+        "verdict": "REAL",
+        "mean_fake": 0.0006,
+        "correct": true,
+        "mean_p_orig": 0.9994,
+        "mean_p_gen": 0.9982
+      }
+    },
+    "599.mp4": {
+      "gt": "REAL",
+      "expected": "REAL",
+      "n_crops": 30,
+      "backup": {
+        "verdict": "REAL",
+        "mean_fake": 0.0009,
+        "correct": true
+      },
+      "orig10c": {
+        "verdict": "REAL",
+        "mean_fake": 0.0203,
+        "correct": true
+      },
+      "ensemble": {
+        "verdict": "REAL",
+        "mean_fake": 0.0203,
+        "correct": true,
+        "mean_p_orig": 0.9797,
+        "mean_p_gen": 0.996
+      }
+    },
+    "866_878.mp4": {
+      "gt": "FAKE",
+      "expected": "DEEPFAKE",
+      "n_crops": 30,
+      "backup": {
+        "verdict": "DEEPFAKE",
+        "mean_fake": 0.9941,
+        "correct": true
+      },
+      "orig10c": {
+        "verdict": "DEEPFAKE",
+        "mean_fake": 0.9857,
+        "correct": true
+      },
+      "ensemble": {
+        "verdict": "DEEPFAKE",
+        "mean_fake": 0.9857,
+        "correct": true,
+        "mean_p_orig": 0.0143,
+        "mean_p_gen": 0.1443
+      }
+    },
+    "878_866.mp4": {
+      "gt": "FAKE",
+      "expected": "DEEPFAKE",
+      "n_crops": 30,
+      "backup": {
+        "verdict": "DEEPFAKE",
+        "mean_fake": 0.9594,
+        "correct": true
+      },
+      "orig10c": {
+        "verdict": "DEEPFAKE",
+        "mean_fake": 0.9951,
+        "correct": true
+      },
+      "ensemble": {
+        "verdict": "DEEPFAKE",
+        "mean_fake": 0.9951,
+        "correct": true,
+        "mean_p_orig": 0.0049,
+        "mean_p_gen": 0.6965
+      }
+    },
+    "481_469.mp4": {
+      "gt": "FAKE",
+      "expected": "DEEPFAKE",
+      "n_crops": 30,
+      "backup": {
+        "verdict": "DEEPFAKE",
+        "mean_fake": 0.9987,
+        "correct": true
+      },
+      "orig10c": {
+        "verdict": "DEEPFAKE",
+        "mean_fake": 0.9972,
+        "correct": true
+      },
+      "ensemble": {
+        "verdict": "DEEPFAKE",
+        "mean_fake": 0.9972,
+        "correct": true,
+        "mean_p_orig": 0.0028,
+        "mean_p_gen": 0.0053
+      }
+    },
+    "599_585.mp4": {
+      "gt": "FAKE",
+      "expected": "DEEPFAKE",
+      "n_crops": 30,
+      "backup": {
+        "verdict": "DEEPFAKE",
+        "mean_fake": 0.9992,
+        "correct": true
+      },
+      "orig10c": {
+        "verdict": "REAL",
+        "mean_fake": 0.913,
+        "correct": false
+      },
+      "ensemble": {
+        "verdict": "DEEPFAKE",
+        "mean_fake": 0.913,
+        "correct": true,
+        "mean_p_orig": 0.087,
+        "mean_p_gen": 0.0045
+      }
+    }
+  }
+}

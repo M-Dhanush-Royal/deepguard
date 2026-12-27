@@ -1,0 +1,109 @@
+{
+  "phase": "8C",
+  "description": "Source-generalized EfficientNetB0 training using sample weights without dataset duplication.",
+  "seed": 42,
+  "dataset": {
+    "train_records": 1068,
+    "validation_records": 500,
+    "test_images_discovered": 356,
+    "test_data_loaded": false,
+    "test_predictions": false,
+    "test_labels_used": false
+  },
+  "model": {
+    "architecture": "EfficientNetB0",
+    "input_size": [
+      224,
+      224
+    ],
+    "parameters": 4213668,
+    "output_convention": "REAL probability; 0=FAKE, 1=REAL"
+  },
+  "training": {
+    "batch_size": 32,
+    "head_epochs": 15,
+    "fine_tune_epochs": 20,
+    "head_learning_rate": 0.001,
+    "fine_tune_learning_rate": 1e-05,
+    "source_weighting": "sample_weight",
+    "physical_dataset_duplication": false,
+    "train_records_after_weighting": 1068,
+    "steps_per_epoch": 34
+  },
+  "train_distribution": {
+    "real": 531,
+    "fake": 537,
+    "total": 1068
+  },
+  "validation_distribution": {
+    "real": 250,
+    "fake": 250,
+    "total": 500
+  },
+  "source_weights": {
+    "469_481": 1.072289156626506,
+    "481_469": 1.072289156626506,
+    "585_599": 1.2361111111111112,
+    "599_585": 1.1125,
+    "672_720": 0.8165137614678899,
+    "720_672": 0.8090909090909091,
+    "469": 1.072289156626506,
+    "481": 1.072289156626506,
+    "585": 1.2361111111111112,
+    "599": 1.1125,
+    "672": 0.8165137614678899,
+    "720": 0.8557692307692307
+  },
+  "validation_metrics": {
+    "keras_metrics": {
+      "accuracy": 0.5,
+      "auc": 0.7162799835205078,
+      "loss": 1.7468461990356445,
+      "pr_auc": 0.7645739316940308
+    },
+    "roc_auc": 0.715088,
+    "pr_auc": 0.7653321452174358,
+    "accuracy": 0.5,
+    "real_probability_mean": 0.06384642422199249,
+    "fake_probability_mean": 0.020353497937321663
+  },
+  "source_validation_metrics": {
+    "866": {
+      "n": 102,
+      "mean": 0.009363118559122086,
+      "median": 0.007333064917474985,
+      "min": 0.0007826302899047732,
+      "max": 0.03839074820280075
+    },
+    "866_878": {
+      "n": 102,
+      "mean": 0.004224884789437056,
+      "median": 0.0037752529606223106,
+      "min": 0.0016064238734543324,
+      "max": 0.009692728519439697
+    },
+    "878": {
+      "n": 148,
+      "mean": 0.10139573365449905,
+      "median": 0.08785973489284515,
+      "min": 0.010901426896452904,
+      "max": 0.4517863392829895
+    },
+    "878_866": {
+      "n": 148,
+      "mean": 0.03146916627883911,
+      "median": 0.023225121200084686,
+      "min": 0.005350037012249231,
+      "max": 0.17102476954460144
+    }
+  },
+  "safety": {
+    "training_performed": true,
+    "new_model_created": true,
+    "existing_models_modified": false,
+    "dataset_modified": false,
+    "test_data_loaded": false,
+    "test_predictions": false,
+    "test_threshold_selected": false
+  }
+}

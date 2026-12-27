@@ -1,0 +1,1384 @@
+/**
+ * DeepGuard — Security Incident Center Stylesheet
+ * Step 14 — Formal Cybersecurity Incident Reports
+ * Strictly conforms to DeepGuard Color Palette:
+ * Base: #000000, #070707, #0F0F10, #1D1D1F, #27272A, #FFFFFF, #E5E5E5, #8E8E93
+ * States: REAL #10B981, SUSPICIOUS #F59E0B, DEEPFAKE/HIGH/CRITICAL #EF4444
+ * Absolutely NO cyan, purple, blue, pink, or rainbow gradients.
+ */
+
+:root {
+    --bg-base: #000000;
+    --bg-panel: #070707;
+    --bg-surface: #0F0F10;
+    --bg-surface-elevated: #151518;
+    --border-subtle: #1D1D1F;
+    --border-medium: #27272A;
+    --border-strong: #3F3F46;
+    --text-primary: #FFFFFF;
+    --text-secondary: #E5E5E5;
+    --text-muted: #8E8E93;
+    --text-dim: #52525B;
+
+    --color-real: #10B981;
+    --color-real-bg: rgba(16, 185, 129, 0.12);
+    --color-real-border: rgba(16, 185, 129, 0.35);
+
+    --color-suspicious: #F59E0B;
+    --color-suspicious-bg: rgba(245, 158, 11, 0.12);
+    --color-suspicious-border: rgba(245, 158, 11, 0.35);
+
+    --color-danger: #EF4444;
+    --color-danger-bg: rgba(239, 68, 68, 0.12);
+    --color-danger-border: rgba(239, 68, 68, 0.35);
+
+    --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, Menlo, Monaco, monospace;
+}
+
+/* ============================================================
+   ROOT & CONTAINER
+============================================================ */
+
+.reports-root {
+    min-height: calc(100vh - 65px);
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    padding: 24px 20px 60px 20px;
+    box-sizing: border-box;
+}
+
+.reports-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ============================================================
+   PAGE HEADER
+============================================================ */
+
+.reports-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.reports-header-text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.reports-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.reports-protocol-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+}
+
+.protocol-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-danger);
+    box-shadow: 0 0 6px var(--color-danger);
+}
+
+.reports-count-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+}
+
+.reports-title {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+    text-transform: uppercase;
+}
+
+.reports-subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+
+.reports-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+
+.reports-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+    font-family: inherit;
+}
+
+.reports-btn:hover {
+    background-color: var(--bg-surface-elevated);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+}
+
+.reports-btn-primary {
+    background-color: var(--bg-surface-elevated);
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+.reports-btn-primary:hover {
+    background-color: #FFFFFF;
+    color: #000000;
+    border-color: #FFFFFF;
+}
+
+.btn-icon {
+    font-size: 13px;
+}
+
+/* ============================================================
+   TELEMETRY STRIP (DERIVED STRICTLY FROM REAL DB DATA)
+============================================================ */
+
+.reports-telemetry-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.telemetry-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: border-color 0.2s ease;
+}
+
+.telemetry-card:hover {
+    border-color: var(--border-medium);
+}
+
+.telemetry-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.telemetry-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.telemetry-pill-mono {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-dim);
+}
+
+.state-indicator-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.state-indicator-dot.real {
+    background-color: var(--color-real);
+    box-shadow: 0 0 6px var(--color-real);
+}
+
+.state-indicator-dot.suspicious {
+    background-color: var(--color-suspicious);
+    box-shadow: 0 0 6px var(--color-suspicious);
+}
+
+.state-indicator-dot.deepfake,
+.state-indicator-dot.highrisk {
+    background-color: var(--color-danger);
+    box-shadow: 0 0 6px var(--color-danger);
+}
+
+.state-indicator-dot.pulse {
+    animation: pulseDanger 2s infinite ease-in-out;
+}
+
+@keyframes pulseDanger {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.telemetry-value {
+    font-family: var(--font-mono);
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.1;
+    margin-top: 4px;
+}
+
+.telemetry-sub {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 2px;
+}
+
+.text-real { color: var(--color-real) !important; }
+.text-suspicious { color: var(--color-suspicious) !important; }
+.text-deepfake { color: var(--color-danger) !important; }
+.text-danger { color: var(--color-danger) !important; }
+
+/* ============================================================
+   TOOLBAR: SEARCH & FILTERS
+============================================================ */
+
+.reports-toolbar-section {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 12px 16px;
+}
+
+.reports-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.reports-search-wrapper {
+    flex: 1;
+    min-width: 240px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.reports-search-icon {
+    position: absolute;
+    left: 12px;
+    color: var(--text-muted);
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.reports-search-input {
+    width: 100%;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    border-radius: 6px;
+    padding: 8px 32px 8px 34px;
+    color: var(--text-primary);
+    font-size: 12px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.reports-search-input:focus {
+    border-color: var(--text-secondary);
+}
+
+.reports-search-clear {
+    position: absolute;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.reports-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-group-label,
+.select-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+}
+
+.filter-pill {
+    padding: 6px 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    border-radius: 4px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.filter-pill:hover {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+}
+
+.filter-pill.active {
+    background: #FFFFFF;
+    color: #000000;
+    border-color: #FFFFFF;
+}
+
+.filter-pill.pill-deepfake.active {
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+.filter-pill.pill-suspicious.active {
+    background: var(--color-suspicious-bg);
+    color: var(--color-suspicious);
+    border-color: var(--color-suspicious);
+}
+
+.filter-pill.pill-real.active {
+    background: var(--color-real-bg);
+    color: var(--color-real);
+    border-color: var(--color-real);
+}
+
+.reports-select-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.reports-select {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    border-radius: 6px;
+    padding: 7px 12px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-family: var(--font-mono);
+    outline: none;
+    cursor: pointer;
+}
+
+.reports-select:focus {
+    border-color: var(--text-secondary);
+}
+
+/* ============================================================
+   MAIN WORKSPACE (INVESTIGATION QUEUE + FORMAL REPORT)
+============================================================ */
+
+.reports-workspace {
+    display: grid;
+    grid-template-columns: 1fr 540px;
+    gap: 20px;
+    align-items: start;
+}
+
+/* Left: Queue Column */
+.reports-queue-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.queue-column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 8px;
+}
+
+.queue-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.queue-title-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-danger);
+}
+
+.queue-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.queue-meta-status {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* State Cards (Loading, Empty, Error) */
+.reports-state-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 48px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.reports-state-icon {
+    font-size: 32px;
+}
+
+.reports-state-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+    text-transform: uppercase;
+}
+
+.reports-state-desc {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-muted);
+    max-width: 380px;
+    line-height: 1.5;
+}
+
+.reports-state-error .reports-state-title {
+    color: var(--color-danger);
+}
+
+.reports-radar-spinner {
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--border-medium);
+    border-top-color: var(--color-danger);
+    border-radius: 50%;
+    animation: radarSpin 0.9s linear infinite;
+    margin-bottom: 4px;
+}
+
+@keyframes radarSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* Incident Queue Feed */
+.incident-queue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Individual Incident Card */
+.incident-card {
+    position: relative;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+}
+
+.incident-card:hover {
+    background: var(--bg-surface);
+    border-color: var(--border-medium);
+}
+
+.incident-card.selected {
+    border-color: #FFFFFF;
+    background: var(--bg-surface);
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.06);
+}
+
+.incident-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
+    background-color: var(--border-medium);
+}
+
+.incident-card.verdict-deepfake::before {
+    background-color: var(--color-danger);
+}
+
+.incident-card.verdict-suspicious::before {
+    background-color: var(--color-suspicious);
+}
+
+.incident-card.verdict-real::before {
+    background-color: var(--color-real);
+}
+
+.incident-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.incident-top-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.incident-id-badge {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+}
+
+.incident-channel-badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-medium);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+}
+
+.incident-top-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.incident-timestamp {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.incident-card-body {
+    display: grid;
+    grid-template-columns: 1.4fr 1.2fr 1fr auto;
+    gap: 12px;
+    align-items: center;
+}
+
+.incident-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.field-sublabel {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+}
+
+.field-val-target {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 170px;
+}
+
+/* Verdict Pills */
+.verdict-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    width: fit-content;
+}
+
+.verdict-pill.deepfake {
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger-border);
+}
+
+.verdict-pill.suspicious {
+    background: var(--color-suspicious-bg);
+    color: var(--color-suspicious);
+    border: 1px solid var(--color-suspicious-border);
+}
+
+.verdict-pill.real {
+    background: var(--color-real-bg);
+    color: var(--color-real);
+    border: 1px solid var(--color-real-border);
+}
+
+/* Risk Badges */
+.severity-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    width: fit-content;
+}
+
+.severity-badge.low {
+    background: var(--bg-surface);
+    color: var(--color-real);
+    border: 1px solid var(--color-real-border);
+}
+
+.severity-badge.medium {
+    background: var(--bg-surface);
+    color: var(--color-suspicious);
+    border: 1px solid var(--color-suspicious-border);
+}
+
+.severity-badge.high,
+.severity-badge.critical {
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger-border);
+}
+
+.incident-card-action {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.incident-view-btn {
+    padding: 5px 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    border-radius: 4px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+}
+
+.incident-view-btn:hover {
+    background: var(--bg-surface-elevated);
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+/* Pagination */
+.reports-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pagination-info {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pagination-btn {
+    padding: 6px 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    border-radius: 4px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-family: var(--font-mono);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: var(--bg-surface-elevated);
+    border-color: var(--text-primary);
+    color: var(--text-primary);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pagination-page-indicator {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    padding: 0 4px;
+}
+
+/* ============================================================
+   RIGHT: FORMAL INCIDENT DOCUMENT
+============================================================ */
+
+.reports-document-column {
+    position: sticky;
+    top: 85px;
+}
+
+.formal-incident-document {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-height: 520px;
+}
+
+.document-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.document-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.security-seal {
+    font-size: 14px;
+}
+
+.document-classification {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.document-ref-pill {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-danger);
+}
+
+/* Placeholder */
+.document-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 20px;
+    gap: 12px;
+}
+
+.placeholder-crosshair {
+    font-size: 28px;
+    color: var(--text-dim);
+}
+
+.placeholder-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.placeholder-desc {
+    margin: 0;
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.5;
+    max-width: 280px;
+}
+
+/* Populated Document Body */
+.document-body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Top Incident Summary Banner */
+.incident-summary-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border-radius: 6px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+}
+
+.incident-summary-banner.deepfake {
+    background: var(--color-danger-bg);
+    border-color: var(--color-danger-border);
+}
+
+.incident-summary-banner.suspicious {
+    background: var(--color-suspicious-bg);
+    border-color: var(--color-suspicious-border);
+}
+
+.incident-summary-banner.real {
+    background: var(--color-real-bg);
+    border-color: var(--color-real-border);
+}
+
+.summary-banner-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.banner-eyebrow {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.banner-verdict-title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.banner-meta-line {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.summary-banner-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.summary-risk-badge {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+}
+
+.summary-status-pill {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--color-real);
+    font-family: var(--font-mono);
+}
+
+/* Sections */
+.doc-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--text-dim);
+}
+
+.section-title {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+/* Grid within section */
+.doc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.doc-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 8px 10px;
+}
+
+.doc-cell.full-width {
+    grid-column: 1 / -1;
+}
+
+.cell-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+}
+
+.cell-value {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.cell-value.mono {
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+}
+
+.text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 4. Incident Timeline */
+.incident-timeline-wrapper {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.timeline-step-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.timeline-step-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-dim);
+    flex-shrink: 0;
+}
+
+.timeline-step-dot.active {
+    background: var(--color-danger);
+    box-shadow: 0 0 6px var(--color-danger);
+}
+
+.timeline-step-dot.passed {
+    background: var(--color-real);
+}
+
+.timeline-step-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    min-width: 130px;
+}
+
+.timeline-step-time {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-left: auto;
+}
+
+/* 5. Reasoning */
+.doc-reasoning-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    max-height: 110px;
+    overflow-y: auto;
+}
+
+/* 6. Evidence Vault */
+.evidence-vault-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.evidence-vault-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.evidence-vault-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-primary);
+}
+
+.evidence-vault-sub {
+    margin: 0;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* Footer Actions */
+.document-footer-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+/* ============================================================
+   STEP 10 FORENSIC EVIDENCE MODAL (REUSED)
+============================================================ */
+
+.reports-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.reports-modal-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-medium);
+    border-radius: 10px;
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+}
+
+.reports-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.reports-modal-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--text-primary);
+    text-transform: uppercase;
+}
+
+.reports-modal-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+    transition: color 0.15s ease;
+}
+
+.reports-modal-close:hover {
+    color: var(--text-primary);
+}
+
+.reports-modal-img-wrapper {
+    position: relative;
+    background: #000000;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    max-height: 420px;
+    overflow: hidden;
+}
+
+.reports-modal-img-wrapper img {
+    max-width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    display: block;
+}
+
+.reports-modal-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 18px 20px;
+    background: var(--bg-surface);
+}
+
+.dash-modal-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dash-modal-meta-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+}
+
+.dash-modal-meta-value {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* ============================================================
+   RESPONSIVE & PRINT STYLES
+============================================================ */
+
+@media (max-width: 1200px) {
+    .reports-telemetry-strip {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .reports-workspace {
+        grid-template-columns: 1fr 440px;
+    }
+}
+
+@media (max-width: 900px) {
+    .reports-telemetry-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .reports-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .reports-document-column {
+        position: static;
+        order: 2;
+    }
+
+    .incident-card-body {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .incident-card-action {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .reports-root {
+        padding: 16px 12px 40px 12px;
+    }
+
+    .reports-telemetry-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .reports-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .reports-filter-group {
+        flex-wrap: wrap;
+    }
+
+    .incident-card-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .incident-card-body {
+        grid-template-columns: 1fr;
+    }
+
+    .doc-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reports-modal-meta-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Clean Print Brief Stylesheet */
+@media print {
+    body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+    }
+
+    .navbar,
+    .footer,
+    .reports-header-actions,
+    .reports-toolbar-section,
+    .reports-queue-column,
+    .reports-modal-overlay,
+    .document-footer-actions {
+        display: none !important;
+    }
+
+    .reports-root {
+        padding: 0 !important;
+        background: #FFFFFF !important;
+    }
+
+    .reports-workspace {
+        display: block !important;
+    }
+
+    .formal-incident-document {
+        border: 1px solid #333333 !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        padding: 20px !important;
+        box-shadow: none !important;
+    }
+
+    .doc-cell,
+    .incident-summary-banner,
+    .incident-timeline-wrapper,
+    .doc-reasoning-box,
+    .evidence-vault-box {
+        background: #F4F4F5 !important;
+        border: 1px solid #E4E4E7 !important;
+        color: #000000 !important;
+    }
+
+    .cell-value,
+    .banner-verdict-title,
+    .section-title {
+        color: #000000 !important;
+    }
+}

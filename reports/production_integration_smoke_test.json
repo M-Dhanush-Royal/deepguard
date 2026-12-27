@@ -1,0 +1,953 @@
+{
+  "model_path": "D:\\royal\\my projects\\realtimedeepfake\\models\\saved\\advanced\\advanced_attention_best.keras",
+  "model_sha256": "686ACD661ADE5CD6C80B9DDBE1D1B2D275090BAF5B8C3CA7922E365E51E05B79",
+  "baseline_sha256": "B790CB138B9217B0BDC2FAFD613D86333DA0F0A2F7CE59F985E4A34DEFCE7BF6",
+  "threshold": 0.08,
+  "smoke_tests": {
+    "smoke_real_frame": {
+      "detection_id": 1056,
+      "faces_detected": 1,
+      "person_tracks": [
+        {
+          "fake_count": 0,
+          "frame_count": 1,
+          "last_bbox": [
+            35,
+            36,
+            151,
+            151
+          ],
+          "last_label": "REAL",
+          "person_id": 0,
+          "real_count": 1,
+          "running_fake_probability": 0.3439,
+          "verdict": "SUSPICIOUS"
+        }
+      ],
+      "predictions": [
+        {
+          "analysis_mode": "standard",
+          "bbox": [
+            35,
+            36,
+            151,
+            151
+          ],
+          "confidence": 0.6561,
+          "face_index": 0,
+          "face_metadata": {
+            "area": 22801,
+            "face_id": 0,
+            "position_score": 0.9929
+          },
+          "fake_probability": 0.3439,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.6561,
+          "threshold": 0.08,
+          "verdict": "SUSPICIOUS"
+        }
+      ],
+      "risk_components": {
+        "fake_contribution": 0.1719,
+        "multiface_contribution": 0.0,
+        "temporal_contribution": 0.0,
+        "uncertainty_contribution": 0.0
+      },
+      "risk_level": "LOW",
+      "risk_score": 0.1719,
+      "temporal_consistency": 1.0,
+      "temporal_metrics": {
+        "consistency_score": 1.0,
+        "flip_rate": 0.0,
+        "mean_fake_probability": 0.3439,
+        "probability_variance": 0.0,
+        "sample_count": 1
+      },
+      "timestamp": "2026-09-05 23:15:03",
+      "verdict": "SUSPICIOUS",
+      "verdict_flags": [],
+      "verdict_reasoning": "fake_probability 0.3439 >= SUSPICIOUS threshold 0.1"
+    },
+    "smoke_fake_frame": {
+      "detection_id": 1057,
+      "faces_detected": 1,
+      "person_tracks": [
+        {
+          "fake_count": 1,
+          "frame_count": 2,
+          "last_bbox": [
+            35,
+            37,
+            149,
+            149
+          ],
+          "last_label": "FAKE",
+          "person_id": 0,
+          "real_count": 1,
+          "running_fake_probability": 0.6707,
+          "verdict": "DEEPFAKE"
+        }
+      ],
+      "predictions": [
+        {
+          "analysis_mode": "standard",
+          "bbox": [
+            35,
+            37,
+            149,
+            149
+          ],
+          "confidence": 0.9976,
+          "face_index": 0,
+          "face_metadata": {
+            "area": 22201,
+            "face_id": 0,
+            "position_score": 0.9886
+          },
+          "fake_probability": 0.9976,
+          "is_demo": false,
+          "label": "FAKE",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.0024,
+          "threshold": 0.08,
+          "verdict": "DEEPFAKE"
+        }
+      ],
+      "risk_components": {
+        "fake_contribution": 0.4988,
+        "multiface_contribution": 0.0,
+        "temporal_contribution": 0.25,
+        "uncertainty_contribution": 0.0
+      },
+      "risk_level": "CRITICAL",
+      "risk_score": 0.7488,
+      "temporal_consistency": 0.0,
+      "temporal_metrics": {
+        "consistency_score": 0.0,
+        "flip_rate": 1.0,
+        "mean_fake_probability": 0.6707,
+        "probability_variance": 0.1068,
+        "sample_count": 2
+      },
+      "timestamp": "2026-09-05 23:15:04",
+      "verdict": "DEEPFAKE",
+      "verdict_flags": [
+        "INCONSISTENT",
+        "PERSON_DEEPFAKE"
+      ],
+      "verdict_reasoning": "fake_probability 0.9976 >= FAKE threshold 0.4; temporal consistency 0.00 < threshold 0.5; 1 person(s) flagged as DEEPFAKE"
+    },
+    "smoke_multi_frame": {
+      "detection_id": 1058,
+      "faces_detected": 2,
+      "person_tracks": [
+        {
+          "fake_count": 1,
+          "frame_count": 1,
+          "last_bbox": [
+            293,
+            52,
+            162,
+            162
+          ],
+          "last_label": "FAKE",
+          "person_id": 1,
+          "real_count": 0,
+          "running_fake_probability": 0.9975,
+          "verdict": "DEEPFAKE"
+        },
+        {
+          "fake_count": 1,
+          "frame_count": 3,
+          "last_bbox": [
+            61,
+            51,
+            161,
+            161
+          ],
+          "last_label": "REAL",
+          "person_id": 0,
+          "real_count": 2,
+          "running_fake_probability": 0.6223,
+          "verdict": "DEEPFAKE"
+        }
+      ],
+      "predictions": [
+        {
+          "analysis_mode": "standard",
+          "bbox": [
+            293,
+            52,
+            162,
+            162
+          ],
+          "confidence": 0.9975,
+          "face_index": 0,
+          "face_metadata": {
+            "area": 26244,
+            "face_id": 0,
+            "position_score": 0.7637
+          },
+          "fake_probability": 0.9975,
+          "is_demo": false,
+          "label": "FAKE",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.0025,
+          "threshold": 0.08,
+          "verdict": "DEEPFAKE"
+        },
+        {
+          "analysis_mode": "standard",
+          "bbox": [
+            61,
+            51,
+            161,
+            161
+          ],
+          "confidence": 0.4747,
+          "face_index": 1,
+          "face_metadata": {
+            "area": 25921,
+            "face_id": 1,
+            "position_score": 0.7785
+          },
+          "fake_probability": 0.5253,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.4747,
+          "threshold": 0.08,
+          "verdict": "DEEPFAKE"
+        }
+      ],
+      "risk_components": {
+        "fake_contribution": 0.4988,
+        "multiface_contribution": 0.1,
+        "temporal_contribution": 0.0,
+        "uncertainty_contribution": 0.0
+      },
+      "risk_level": "HIGH",
+      "risk_score": 0.5988,
+      "temporal_consistency": 1.0,
+      "temporal_metrics": {
+        "consistency_score": 1.0,
+        "flip_rate": 0.0,
+        "mean_fake_probability": 0.9975,
+        "probability_variance": 0.0,
+        "sample_count": 1
+      },
+      "timestamp": "2026-09-05 23:15:06",
+      "verdict": "DEEPFAKE",
+      "verdict_flags": [
+        "PERSON_DEEPFAKE"
+      ],
+      "verdict_reasoning": "fake_probability 0.9975 >= FAKE threshold 0.4; 2 person(s) flagged as DEEPFAKE"
+    },
+    "smoke_upload_video": {
+      "analyzed_frames": 39,
+      "faces_detected": 40,
+      "fake_detections": 0,
+      "filename": "183.mp4",
+      "overall_confidence": 0.6777,
+      "overall_fake_probability": 0.3223,
+      "overall_real_probability": 0.6777,
+      "real_detections": 40,
+      "results": [
+        {
+          "bbox": [
+            468,
+            136,
+            330,
+            330
+          ],
+          "confidence": 0.8216,
+          "face_index": 0,
+          "fake_probability": 0.1784,
+          "frame_number": 0,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.8216,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            509,
+            128,
+            318,
+            318
+          ],
+          "confidence": 0.5984,
+          "face_index": 0,
+          "fake_probability": 0.4016,
+          "frame_number": 10,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.5984,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            559,
+            109,
+            314,
+            314
+          ],
+          "confidence": 0.3233,
+          "face_index": 0,
+          "fake_probability": 0.6767,
+          "frame_number": 20,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.3233,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            593,
+            98,
+            327,
+            327
+          ],
+          "confidence": 0.5877,
+          "face_index": 0,
+          "fake_probability": 0.4123,
+          "frame_number": 30,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.5877,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            592,
+            105,
+            320,
+            320
+          ],
+          "confidence": 0.6207,
+          "face_index": 0,
+          "fake_probability": 0.3793,
+          "frame_number": 40,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.6207,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            590,
+            109,
+            313,
+            313
+          ],
+          "confidence": 0.7966,
+          "face_index": 0,
+          "fake_probability": 0.2034,
+          "frame_number": 50,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.7966,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            588,
+            106,
+            316,
+            316
+          ],
+          "confidence": 0.828,
+          "face_index": 0,
+          "fake_probability": 0.172,
+          "frame_number": 60,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.828,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            587,
+            107,
+            313,
+            313
+          ],
+          "confidence": 0.6487,
+          "face_index": 0,
+          "fake_probability": 0.3513,
+          "frame_number": 70,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.6487,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            588,
+            107,
+            310,
+            310
+          ],
+          "confidence": 0.7461,
+          "face_index": 0,
+          "fake_probability": 0.2539,
+          "frame_number": 80,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.7461,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            589,
+            108,
+            306,
+            306
+          ],
+          "confidence": 0.6419,
+          "face_index": 0,
+          "fake_probability": 0.3581,
+          "frame_number": 90,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.6419,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            586,
+            109,
+            307,
+            307
+          ],
+          "confidence": 0.5371,
+          "face_index": 0,
+          "fake_probability": 0.4629,
+          "frame_number": 100,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.5371,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            583,
+            105,
+            299,
+            299
+          ],
+          "confidence": 0.8984,
+          "face_index": 0,
+          "fake_probability": 0.1016,
+          "frame_number": 110,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.8984,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            577,
+            113,
+            290,
+            290
+          ],
+          "confidence": 0.712,
+          "face_index": 0,
+          "fake_probability": 0.288,
+          "frame_number": 120,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.712,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            567,
+            112,
+            294,
+            294
+          ],
+          "confidence": 0.698,
+          "face_index": 0,
+          "fake_probability": 0.302,
+          "frame_number": 130,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.698,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            560,
+            114,
+            270,
+            270
+          ],
+          "confidence": 0.4793,
+          "face_index": 0,
+          "fake_probability": 0.5207,
+          "frame_number": 140,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.4793,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            559,
+            107,
+            285,
+            285
+          ],
+          "confidence": 0.8933,
+          "face_index": 0,
+          "fake_probability": 0.1067,
+          "frame_number": 150,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.8933,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            556,
+            110,
+            277,
+            277
+          ],
+          "confidence": 0.761,
+          "face_index": 0,
+          "fake_probability": 0.239,
+          "frame_number": 160,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.761,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            570,
+            109,
+            299,
+            299
+          ],
+          "confidence": 0.6463,
+          "face_index": 0,
+          "fake_probability": 0.3537,
+          "frame_number": 170,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.6463,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            578,
+            106,
+            306,
+            306
+          ],
+          "confidence": 0.5657,
+          "face_index": 0,
+          "fake_probability": 0.4343,
+          "frame_number": 180,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.5657,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            560,
+            101,
+            294,
+            294
+          ],
+          "confidence": 0.9515,
+          "face_index": 0,
+          "fake_probability": 0.0485,
+          "frame_number": 190,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.9515,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            565,
+            98,
+            302,
+            302
+          ],
+          "confidence": 0.9102,
+          "face_index": 0,
+          "fake_probability": 0.0898,
+          "frame_number": 200,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.9102,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            545,
+            98,
+            299,
+            299
+          ],
+          "confidence": 0.844,
+          "face_index": 0,
+          "fake_probability": 0.156,
+          "frame_number": 210,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.844,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            547,
+            105,
+            287,
+            287
+          ],
+          "confidence": 0.9428,
+          "face_index": 0,
+          "fake_probability": 0.0572,
+          "frame_number": 220,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.9428,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            557,
+            107,
+            286,
+            286
+          ],
+          "confidence": 0.9315,
+          "face_index": 0,
+          "fake_probability": 0.0685,
+          "frame_number": 230,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.9315,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            566,
+            108,
+            284,
+            284
+          ],
+          "confidence": 0.9199,
+          "face_index": 0,
+          "fake_probability": 0.0801,
+          "frame_number": 240,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.9199,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            564,
+            108,
+            283,
+            283
+          ],
+          "confidence": 0.7598,
+          "face_index": 0,
+          "fake_probability": 0.2402,
+          "frame_number": 250,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.7598,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            561,
+            99,
+            290,
+            290
+          ],
+          "confidence": 0.965,
+          "face_index": 0,
+          "fake_probability": 0.035,
+          "frame_number": 260,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.965,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            559,
+            107,
+            281,
+            281
+          ],
+          "confidence": 0.9485,
+          "face_index": 0,
+          "fake_probability": 0.0515,
+          "frame_number": 270,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.9485,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            549,
+            113,
+            295,
+            295
+          ],
+          "confidence": 0.6782,
+          "face_index": 0,
+          "fake_probability": 0.3218,
+          "frame_number": 280,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.6782,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            556,
+            104,
+            302,
+            302
+          ],
+          "confidence": 0.6582,
+          "face_index": 0,
+          "fake_probability": 0.3418,
+          "frame_number": 290,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.6582,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            559,
+            98,
+            325,
+            325
+          ],
+          "confidence": 0.4969,
+          "face_index": 0,
+          "fake_probability": 0.5031,
+          "frame_number": 300,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.4969,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            565,
+            100,
+            326,
+            326
+          ],
+          "confidence": 0.2046,
+          "face_index": 0,
+          "fake_probability": 0.7954,
+          "frame_number": 310,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.2046,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            557,
+            102,
+            309,
+            309
+          ],
+          "confidence": 0.306,
+          "face_index": 0,
+          "fake_probability": 0.694,
+          "frame_number": 320,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.306,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            558,
+            126,
+            293,
+            293
+          ],
+          "confidence": 0.646,
+          "face_index": 0,
+          "fake_probability": 0.354,
+          "frame_number": 330,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.646,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            554,
+            126,
+            306,
+            306
+          ],
+          "confidence": 0.2049,
+          "face_index": 0,
+          "fake_probability": 0.7951,
+          "frame_number": 340,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.2049,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            548,
+            114,
+            299,
+            299
+          ],
+          "confidence": 0.728,
+          "face_index": 0,
+          "fake_probability": 0.272,
+          "frame_number": 350,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.728,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            544,
+            112,
+            304,
+            304
+          ],
+          "confidence": 0.4684,
+          "face_index": 0,
+          "fake_probability": 0.5316,
+          "frame_number": 360,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.4684,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            535,
+            116,
+            301,
+            301
+          ],
+          "confidence": 0.4441,
+          "face_index": 0,
+          "fake_probability": 0.5559,
+          "frame_number": 370,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.4441,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            515,
+            125,
+            288,
+            288
+          ],
+          "confidence": 0.7109,
+          "face_index": 0,
+          "fake_probability": 0.2891,
+          "frame_number": 380,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.7109,
+          "threshold": 0.08
+        },
+        {
+          "bbox": [
+            577,
+            88,
+            375,
+            375
+          ],
+          "confidence": 0.5831,
+          "face_index": 1,
+          "fake_probability": 0.4169,
+          "frame_number": 380,
+          "is_demo": false,
+          "label": "REAL",
+          "model_convention": "REAL_PROBABILITY",
+          "real_probability": 0.5831,
+          "threshold": 0.08
+        }
+      ],
+      "status": "success",
+      "timestamp": "2026-09-05 23:15:17",
+      "total_frames": 39,
+      "verdict": "SUSPICIOUS"
+    }
+  },
+  "dashboard_stats": {
+    "fake_detections": 30,
+    "safe_detections": 24,
+    "suspicious_detections": 43,
+    "total_detections": 98,
+    "total_incidents": 73,
+    "total_videos": 52
+  }
+}

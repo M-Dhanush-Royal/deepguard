@@ -1,0 +1,203 @@
+{
+  "phase": "7R",
+  "description": "Validation operating-point analysis",
+  "prediction_convention": "RAW_OUTPUT_IS_FAKE_PROBABILITY",
+  "real_probability_formula": "1 - raw_output",
+  "label_convention": {
+    "0": "FAKE",
+    "1": "REAL"
+  },
+  "validation_count": 500,
+  "real_count": 250,
+  "fake_count": 250,
+  "roc_auc": 0.787792,
+  "pr_auc": 0.7580598876605147,
+  "raw_probability_statistics": {
+    "min": 0.0024509087670594454,
+    "max": 0.05022682622075081,
+    "mean": 0.010622743517160416,
+    "median": 0.008872376754879951
+  },
+  "real_probability_statistics": {
+    "min": 0.9497731924057007,
+    "max": 0.9975491166114807,
+    "mean": 0.9893772602081299,
+    "median": 0.991127610206604
+  },
+  "class_probability_statistics": {
+    "real_mean": 0.9923352003097534,
+    "fake_mean": 0.9864192008972168,
+    "real_median": 0.9929083585739136,
+    "fake_median": 0.9880086183547974,
+    "gap": 0.005915999412536621
+  },
+  "best_operating_points": {
+    "BEST_BALANCED_ACCURACY": {
+      "threshold": 0.9895205354785919,
+      "accuracy": 0.726,
+      "precision": 0.6816720257234726,
+      "recall": 0.848,
+      "specificity": 0.604,
+      "f1": 0.7557932263814616,
+      "balanced_accuracy": 0.726,
+      "fpr": 0.396,
+      "fnr": 0.152,
+      "tn": 151,
+      "fp": 99,
+      "fn": 38,
+      "tp": 212
+    },
+    "BEST_F1": {
+      "threshold": 0.9878341848659515,
+      "accuracy": 0.712,
+      "precision": 0.6472222222222223,
+      "recall": 0.932,
+      "specificity": 0.492,
+      "f1": 0.7639344262295082,
+      "balanced_accuracy": 0.712,
+      "fpr": 0.508,
+      "fnr": 0.068,
+      "tn": 123,
+      "fp": 127,
+      "fn": 17,
+      "tp": 233
+    },
+    "BEST_ACCURACY": {
+      "threshold": 0.9895205354785919,
+      "accuracy": 0.726,
+      "precision": 0.6816720257234726,
+      "recall": 0.848,
+      "specificity": 0.604,
+      "f1": 0.7557932263814616,
+      "balanced_accuracy": 0.726,
+      "fpr": 0.396,
+      "fnr": 0.152,
+      "tn": 151,
+      "fp": 99,
+      "fn": 38,
+      "tp": 212
+    },
+    "BEST_PRECISION": {
+      "threshold": 0.9973500204658509,
+      "accuracy": 0.502,
+      "precision": 1.0,
+      "recall": 0.004,
+      "specificity": 1.0,
+      "f1": 0.00796812749003984,
+      "balanced_accuracy": 0.502,
+      "fpr": 0.0,
+      "fnr": 0.996,
+      "tn": 250,
+      "fp": 0,
+      "fn": 249,
+      "tp": 1
+    },
+    "BEST_RECALL": {
+      "threshold": 0.9397731924057007,
+      "accuracy": 0.5,
+      "precision": 0.5,
+      "recall": 1.0,
+      "specificity": 0.0,
+      "f1": 0.6666666666666666,
+      "balanced_accuracy": 0.5,
+      "fpr": 1.0,
+      "fnr": 0.0,
+      "tn": 0,
+      "fp": 250,
+      "fn": 0,
+      "tp": 250
+    },
+    "BEST_SPECIFICITY": {
+      "threshold": 0.9973500204658509,
+      "accuracy": 0.502,
+      "precision": 1.0,
+      "recall": 0.004,
+      "specificity": 1.0,
+      "f1": 0.00796812749003984,
+      "balanced_accuracy": 0.502,
+      "fpr": 0.0,
+      "fnr": 0.996,
+      "tn": 250,
+      "fp": 0,
+      "fn": 249,
+      "tp": 1
+    }
+  },
+  "recommended_validation_candidate": {
+    "threshold": 0.9895205354785919,
+    "accuracy": 0.726,
+    "precision": 0.6816720257234726,
+    "recall": 0.848,
+    "specificity": 0.604,
+    "f1": 0.7557932263814616,
+    "balanced_accuracy": 0.726,
+    "fpr": 0.396,
+    "fnr": 0.152,
+    "tn": 151,
+    "fp": 99,
+    "fn": 38,
+    "tp": 212
+  },
+  "high_confidence_candidates": [],
+  "source_probability_analysis": [
+    {
+      "source": "866",
+      "n": 102,
+      "real_n": 102,
+      "fake_n": 0,
+      "mean": 0.993967579275954,
+      "median": 0.9944260120391846,
+      "min": 0.9497731924057007,
+      "max": 0.9975491166114807,
+      "real_mean": 0.993967579275954,
+      "fake_mean": null
+    },
+    {
+      "source": "866_878",
+      "n": 102,
+      "real_n": 0,
+      "fake_n": 102,
+      "mean": 0.9906567340972376,
+      "median": 0.9909549951553345,
+      "min": 0.9836516380310059,
+      "max": 0.9967018365859985,
+      "real_mean": null,
+      "fake_mean": 0.9906567340972376
+    },
+    {
+      "source": "878",
+      "n": 148,
+      "real_n": 148,
+      "fake_n": 0,
+      "mean": 0.9912102653368099,
+      "median": 0.9914029836654663,
+      "min": 0.9810750484466553,
+      "max": 0.9961766004562378,
+      "real_mean": 0.9912102653368099,
+      "fake_mean": null
+    },
+    {
+      "source": "878_866",
+      "n": 148,
+      "real_n": 0,
+      "fake_n": 148,
+      "mean": 0.9834988374967832,
+      "median": 0.984050065279007,
+      "min": 0.9677541851997375,
+      "max": 0.9973428845405579,
+      "real_mean": null,
+      "fake_mean": 0.9834988374967832
+    }
+  ],
+  "source_mean_std": 0.0038662565090739035,
+  "source_mean_range": 0.010468741779170787,
+  "safety": {
+    "training": false,
+    "model_modified": false,
+    "dataset_modified": false,
+    "test_loaded": false,
+    "test_predictions": false,
+    "test_threshold_selected": false
+  },
+  "next_step": "Review validation operating point before any test-set evaluation."
+}

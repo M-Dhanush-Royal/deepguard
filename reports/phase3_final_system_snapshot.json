@@ -1,0 +1,146 @@
+{
+  "project": "DeepGuard",
+  "title": "Real-Time Deepfake Detection for Secure Video Communication",
+  "stage": "Phase 3.1 \u2014 Final System Snapshot & Reproducibility Freeze",
+  "timestamp": "2026-09-05T17:00:00Z",
+  "environment": {
+    "python_version": "3.10.11",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count_logical": 16,
+    "ram_total_gb": 15.69,
+    "ram_available_gb": 1.98,
+    "dependencies": {
+      "tensorflow": "2.19.0",
+      "opencv": "4.11.0",
+      "numpy": "2.1.3",
+      "psycopg2": "2.9.12 (dt dec pq3 ext lo64)",
+      "pymysql": "1.4.6",
+      "flask": "3.1.0",
+      "sqlalchemy": "2.0.52"
+    },
+    "gpu": {
+      "available": false,
+      "count": 0,
+      "devices": []
+    }
+  },
+  "models": {
+    "production_model": {
+      "name": "advanced_attention_best",
+      "architecture": "EfficientNetB0 + Multi-Scale CBAM Attention",
+      "path": "models/saved/advanced/advanced_attention_best.keras",
+      "threshold": 0.08,
+      "threshold_expected": 0.08,
+      "sha256": "686ACD661ADE5CD6C80B9DDBE1D1B2D275090BAF5B8C3CA7922E365E51E05B79",
+      "sha256_expected": "686ACD661ADE5CD6C80B9DDBE1D1B2D275090BAF5B8C3CA7922E365E51E05B79",
+      "status": "PASS"
+    },
+    "baseline_model": {
+      "name": "phase8c_source_generalized_fixed_best",
+      "architecture": "EfficientNetB0 Backbone",
+      "path": "models/saved/deepfake_efficientnetb0_phase8c_source_generalized_fixed_best.keras",
+      "threshold": 0.034,
+      "sha256": "B790CB138B9217B0BDC2FAFD613D86333DA0F0A2F7CE59F985E4A34DEFCE7BF6",
+      "status": "PASS"
+    }
+  },
+  "databases": {
+    "supabase": {
+      "engine": "Supabase PostgreSQL 17.6 (Supavisor Transaction Pooler)",
+      "poolclass": "NullPool",
+      "counts": {
+        "users": 54,
+        "videos": 86,
+        "detections": 455,
+        "detection_results": 474,
+        "evidence_frames": 12,
+        "incident_reports": 254,
+        "call_history": 4
+      },
+      "total_rows": 1339,
+      "status": "PASS"
+    },
+    "mysql": {
+      "engine": "MySQL 8.x / MariaDB (Rollback Target)",
+      "counts": {
+        "users": 57,
+        "videos": 92,
+        "detections": 470,
+        "detection_results": 486,
+        "evidence_frames": 12,
+        "incident_reports": 269,
+        "call_history": 4
+      },
+      "total_rows": 1390,
+      "modified": false,
+      "status": "PASS"
+    }
+  },
+  "configuration": {
+    "detection_threshold": 0.08,
+    "model_output_convention": "REAL_PROBABILITY",
+    "input_size": [
+      224,
+      224
+    ],
+    "frame_sample_rate": 10,
+    "frame_window_size": 5,
+    "min_analyzed_frames": 3,
+    "face_confidence_threshold": 0.5,
+    "face_tracking_iou_threshold": 0.4,
+    "uncertainty_thresholds": {
+      "low": 0.024,
+      "high": 0.114
+    },
+    "verdict_thresholds": {
+      "real_max": 0.1,
+      "fake_min": 0.4,
+      "consistency_high": 0.85,
+      "consistency_low": 0.5
+    },
+    "risk_weights": {
+      "fake_probability": 0.5,
+      "temporal_consistency": 0.25,
+      "uncertainty": 0.15,
+      "multi_face": 0.1
+    },
+    "risk_levels": {
+      "low": 0.2,
+      "medium": 0.45,
+      "high": 0.7
+    },
+    "max_evidence_frames": 5
+  },
+  "sha256_manifest": {
+    "config.py": "199531097CB55F318B6DD168583A55357FBB671236F8EDEACD95A0FC0C9BE4D5",
+    "app.py": "4679F6D7189BFB515D5917DE516EA942248042826BA150291569A70F71822CDA",
+    "migrate_schema.py": "EE7DAB4D8A2DAE3F8E283A221082E7FCA51076DD14E71D676706DFD42524DA6C",
+    "models/models.py": "1B3F53A20EB833AF0567D413F09E8B370857F270B5970A4C5DB850845359E806",
+    "models/detector.py": "2456EE62FFA45AA1E3ED5DFAAEC00B77559BC026A1FAFA1F2B9C1128E8AC5D4C",
+    "models/face_extractor.py": "229679AC4B4376D0AE1FD2A6EF7B2CBF6E19D4ABEA837FB4FF31EE0C543EAB2E",
+    "models/face_tracker.py": "341F490FBB88B8E6376D1E9628A323A0DB6D23CE5581A79DE977F84E32EEF495",
+    "models/temporal_analyzer.py": "38F0F2F3F9EE6A052442CE80BE8FA8B1FA193F48576E49CD1F9F7395230FD2D4",
+    "models/verdict_engine.py": "DB5C93BCB992FCFB073D05B676A3680AEB74603C43FB56D9BCE388F997A157B6",
+    "models/risk_assessor.py": "53FF59F81172C5E33C8DB6E0AC17EF96A86B53165262C754DC16F13E477EEBEB",
+    "routes/api.py": "45955997E773BCEBF5527FE6955094C50A6C77FB112D99C8EE474375484AE3F1",
+    "routes/auth.py": "AB23960BB917514DF35A6B4794CA2E7832B5260F3F45F312B5057C15136CC93F",
+    "routes/socket_events.py": "157FCD4368AF423483578807A5E33B5055E133A9D2AB1DC56361DAC4675EC66F",
+    "routes/views.py": "64D8A98F787B2A572606522698A2F7384E7D5CD1D3FCD37E97A8FE0868EB61C3",
+    "utils/helpers.py": "16934EE4838BC1394CE87A4098EB4FC63926F7A5730D5B9F5FC0F19FA3E26B98",
+    "utils/security.py": "AD1141F8A4BC49EDC9D59EC776160E09723AB594155D74E6B7934C62E09973DF",
+    "models/saved/advanced/advanced_attention_best.keras": "686ACD661ADE5CD6C80B9DDBE1D1B2D275090BAF5B8C3CA7922E365E51E05B79",
+    "models/saved/deepfake_efficientnetb0_phase8c_source_generalized_fixed_best.keras": "B790CB138B9217B0BDC2FAFD613D86333DA0F0A2F7CE59F985E4A34DEFCE7BF6",
+    "reports/supabase_phase2b_data_migration.sql": "3603B94BF2358BC85279B63607F304A96F6C128EA2BFB57942C25A8FA61CFB62",
+    "reports/supabase_schema_provisioning.sql": "6FE6A137DD704AEB087696E99467BF70527040F36BB38C5372A60D439AF6F684"
+  },
+  "quality_gates": {
+    "compileall": "0 errors",
+    "pytest": "56 passed",
+    "system_snapshot": "PASS",
+    "model_freeze": "PASS",
+    "database_freeze": "PASS",
+    "reproducibility": "PASS",
+    "ready_for_final_experiments": "YES"
+  }
+}

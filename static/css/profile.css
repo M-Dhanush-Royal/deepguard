@@ -1,0 +1,817 @@
+/**
+ * DeepGuard — Profile & Security Settings Stylesheet
+ * Step 15 — Cybersecurity Console & Security Preferences
+ * Strictly conforms to DeepGuard Color Palette:
+ * Base: #000000, #070707, #0F0F10, #1D1D1F, #27272A, #FFFFFF, #E5E5E5, #8E8E93
+ * States: REAL/ACTIVE #10B981, SUSPICIOUS/WARNING #F59E0B, DEEPFAKE/HIGH/CRITICAL #EF4444, MUTED/INACTIVE #52525B
+ * Absolutely NO cyan, purple, blue, pink, or rainbow gradients.
+ */
+
+:root {
+    --bg-base: #000000;
+    --bg-panel: #070707;
+    --bg-surface: #0F0F10;
+    --bg-surface-elevated: #151518;
+    --border-subtle: #1D1D1F;
+    --border-medium: #27272A;
+    --border-strong: #3F3F46;
+    --text-primary: #FFFFFF;
+    --text-secondary: #E5E5E5;
+    --text-muted: #8E8E93;
+    --text-dim: #52525B;
+
+    --color-real: #10B981;
+    --color-real-bg: rgba(16, 185, 129, 0.12);
+    --color-real-border: rgba(16, 185, 129, 0.35);
+
+    --color-suspicious: #F59E0B;
+    --color-suspicious-bg: rgba(245, 158, 11, 0.12);
+    --color-suspicious-border: rgba(245, 158, 11, 0.35);
+
+    --color-danger: #EF4444;
+    --color-danger-bg: rgba(239, 68, 68, 0.12);
+    --color-danger-border: rgba(239, 68, 68, 0.35);
+
+    --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, Menlo, Monaco, monospace;
+}
+
+/* ============================================================
+   ROOT & LAYOUT
+============================================================ */
+
+.profile-root {
+    min-height: calc(100vh - 65px);
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    padding: 24px 20px 60px 20px;
+    box-sizing: border-box;
+}
+
+.profile-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ============================================================
+   PAGE HEADER
+============================================================ */
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.profile-header-text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.profile-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.profile-protocol-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+}
+
+.protocol-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-real);
+    box-shadow: 0 0 6px var(--color-real);
+}
+
+.profile-session-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-real);
+    letter-spacing: 0.05em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.profile-title {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+    text-transform: uppercase;
+}
+
+.profile-subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+
+.profile-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+
+.profile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+    font-family: inherit;
+}
+
+.profile-btn:hover:not(:disabled) {
+    background-color: var(--bg-surface-elevated);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+}
+
+.profile-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.profile-btn-primary {
+    background-color: var(--bg-surface-elevated);
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+.profile-btn-primary:hover:not(:disabled) {
+    background-color: #FFFFFF;
+    color: #000000;
+    border-color: #FFFFFF;
+}
+
+.profile-btn-danger {
+    background-color: var(--bg-surface);
+    border-color: var(--color-danger-border);
+    color: #F87171;
+}
+
+.profile-btn-danger:hover:not(:disabled) {
+    background-color: var(--color-danger-bg);
+    border-color: var(--color-danger);
+    color: #FFFFFF;
+}
+
+.btn-icon {
+    font-size: 13px;
+}
+
+/* ============================================================
+   MAIN GRID (DUAL-COLUMN CONSOLE)
+============================================================ */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.profile-column-left,
+.profile-column-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ============================================================
+   CONSOLE CARDS
+============================================================ */
+
+.console-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: border-color 0.2s ease;
+}
+
+.console-card:hover {
+    border-color: var(--border-medium);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.card-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-icon {
+    font-size: 14px;
+}
+
+.card-title {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.card-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+/* ============================================================
+   1. AUTHENTICATED IDENTITY CARD
+============================================================ */
+
+.identity-hero {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 4px;
+}
+
+.identity-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--bg-surface-elevated);
+    border: 2px solid var(--border-medium);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    flex-shrink: 0;
+}
+
+.identity-hero-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow: hidden;
+}
+
+.identity-username {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.identity-email {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.identity-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.meta-field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 8px 10px;
+}
+
+.meta-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.meta-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+}
+
+.meta-val {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.meta-val.mono {
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+}
+
+.meta-val.text-real {
+    color: var(--color-real);
+    font-weight: 700;
+}
+
+/* ============================================================
+   2. PROTECTION STATUS (REAL APPLICATION TELEMETRY)
+============================================================ */
+
+.status-telemetry-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.status-telemetry-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+}
+
+.status-row-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.status-indicator-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.status-indicator-badge.active {
+    background: var(--color-real-bg);
+    color: var(--color-real);
+    border: 1px solid var(--color-real-border);
+}
+
+.status-indicator-badge.muted {
+    background: var(--bg-panel);
+    color: var(--text-muted);
+    border: 1px solid var(--border-medium);
+}
+
+.status-indicator-badge.warning {
+    background: var(--color-suspicious-bg);
+    color: var(--color-suspicious);
+    border: 1px solid var(--color-suspicious-border);
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.security-distinction-note {
+    background: var(--bg-surface);
+    border-left: 3px solid var(--color-real);
+    padding: 10px 12px;
+    border-radius: 0 6px 6px 0;
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.security-distinction-note strong {
+    color: var(--text-secondary);
+}
+
+/* ============================================================
+   3. ACTIVE SESSION CARD
+============================================================ */
+
+.session-info-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 12px;
+}
+
+.session-info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+}
+
+.session-label {
+    color: var(--text-muted);
+}
+
+.session-val {
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+/* ============================================================
+   4. SECURITY PREFERENCES (ALARM & BUZZER)
+============================================================ */
+
+.alarm-hero-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-radius: 6px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    transition: all 0.2s ease;
+}
+
+.alarm-hero-banner.alarm-on {
+    background: var(--color-real-bg);
+    border-color: var(--color-real-border);
+}
+
+.alarm-hero-banner.alarm-muted {
+    background: var(--bg-surface);
+    border-color: var(--border-medium);
+}
+
+.alarm-banner-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.alarm-state-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.alarm-hero-banner.alarm-on .alarm-state-title {
+    color: var(--color-real);
+}
+
+.alarm-hero-banner.alarm-muted .alarm-state-title {
+    color: var(--text-muted);
+}
+
+.alarm-state-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.alarm-hero-banner.alarm-on .alarm-state-dot {
+    box-shadow: 0 0 8px var(--color-real);
+}
+
+.alarm-state-subtext {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    max-width: 440px;
+}
+
+.alarm-toggle-control-btn {
+    padding: 8px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s ease;
+    font-family: inherit;
+}
+
+.alarm-toggle-control-btn.btn-mute {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+}
+
+.alarm-toggle-control-btn.btn-mute:hover {
+    background: #FFFFFF;
+    color: #000000;
+}
+
+.alarm-toggle-control-btn.btn-unmute {
+    background: var(--color-real-bg);
+    border: 1px solid var(--color-real);
+    color: var(--color-real);
+}
+
+.alarm-toggle-control-btn.btn-unmute:hover {
+    background: var(--color-real);
+    color: #000000;
+}
+
+/* Test Tone Synthesizer */
+.audio-test-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.audio-test-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.audio-test-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.audio-test-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.audio-test-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-tone-test {
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-medium);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-tone-test:hover {
+    background: var(--bg-surface-elevated);
+    border-color: var(--text-primary);
+    color: var(--text-primary);
+}
+
+/* Parameter Spec Box */
+.parameter-spec-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.spec-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.spec-bullet {
+    color: var(--text-dim);
+}
+
+/* ============================================================
+   5. ACCOUNT SECURITY (CHANGE PASSWORD)
+============================================================ */
+
+.form-alert {
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    display: none;
+}
+
+.form-alert.success {
+    background: var(--color-real-bg);
+    border: 1px solid var(--color-real-border);
+    color: var(--color-real);
+    display: block;
+}
+
+.form-alert.error {
+    background: var(--color-danger-bg);
+    border: 1px solid var(--color-danger-border);
+    color: var(--color-danger);
+    display: block;
+}
+
+.password-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.form-input {
+    width: 100%;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    border-radius: 6px;
+    padding: 10px 14px;
+    color: var(--text-primary);
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease;
+}
+
+.form-input:focus {
+    border-color: var(--text-secondary);
+}
+
+.form-hint {
+    font-size: 10px;
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+}
+
+/* ============================================================
+   6. SECURITY DISCLOSURE SECTION
+============================================================ */
+
+.disclosure-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.disclosure-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-primary);
+    text-transform: uppercase;
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+============================================================ */
+
+@media (max-width: 992px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .alarm-hero-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .alarm-toggle-control-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .profile-root {
+        padding: 16px 12px 40px 12px;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-header-actions {
+        width: 100%;
+    }
+
+    .profile-header-actions .profile-btn {
+        flex: 1;
+    }
+
+    .identity-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .identity-meta-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .audio-test-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .audio-test-buttons {
+        width: 100%;
+    }
+
+    .audio-test-buttons button {
+        flex: 1;
+    }
+}
